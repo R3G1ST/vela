@@ -22,6 +22,27 @@ Vela — современный интерфейс Remote Play для PlayStatio
    Либо: попробуйте открыть Vela, затем Системные настройки →
    Конфиденциальность и безопасность → «Всё равно открыть».
 
+   **Если не помогает ничего из этого**, установите пакет с флагом
+   недоверенного источника и снимите карантин вручную:
+
+   ```bash
+   sudo installer -pkg ~/Downloads/Vela-1.0.2.pkg -target / -allowUntrusted
+   sudo xattr -cr /Applications/Vela.app
+   sudo codesign --force --deep --sign - /Applications/Vela.app
+   open /Applications/Vela.app
+   ```
+
+   Крайний случай — запуск бинарника напрямую, минуя LaunchServices:
+
+   ```bash
+   /Applications/Vela.app/Contents/MacOS/Vela
+   ```
+
+   В DMG для этого лежит **«Vela — запустить.command»**.
+
+   Полностью отключить Gatekeeper (не рекомендуется, влияет на всю
+   систему): `sudo spctl --master-disable`.
+
 Скачивайте только с официальной страницы релизов — сторонние сборки
 могут быть изменены.
 

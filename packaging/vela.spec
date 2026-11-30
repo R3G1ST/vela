@@ -52,12 +52,12 @@ coll = COLLECT(
 app = BUNDLE(
     coll,
     name="Vela.app",
-    icon=None,
+    icon=os.path.join(ROOT, "packaging", "vela.icns"),
     bundle_identifier="local.vela.app",
     info_plist={
         "CFBundleName": "Vela",
         "CFBundleDisplayName": "Vela",
-        "CFBundleShortVersionString": "1.0.1",
+        "CFBundleShortVersionString": "1.0.2",
         "NSHighResolutionCapable": True,
         "LSMinimumSystemVersion": "12.0",
     },

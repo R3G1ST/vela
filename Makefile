@@ -51,6 +51,9 @@ check: test shots shots-check
 lint:
 	$(BIN)/python -m compileall -q vela tests tools
 
+icon:
+	$(PYTHON) tools/make_icon.py
+
 package:
 	$(BIN)/python -m PyInstaller --noconfirm --clean packaging/vela.spec
 
