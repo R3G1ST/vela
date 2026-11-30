@@ -7,6 +7,7 @@ from .consoles import ConsoleListModel
 from .diagnostics import Diagnostics
 from .discovery import Discovery
 from .launcher import Launcher
+from .logging_setup import get_logger
 from .psn import PsnAccount
 from .settings import Settings
 
@@ -26,6 +27,7 @@ class AppController(QObject):
         self._psn = PsnAccount(self)
         self._launcher = Launcher(self)
         self._diagnostics = Diagnostics(self)
+        self._log = get_logger("senor.app")
 
         self._discovery.finished.connect(self._on_discovery_finished)
         self._launcher.failed.connect(self.toast.emit)
@@ -73,6 +75,7 @@ class AppController(QObject):
             self.toast.emit("Укажите название консоли")
             return False
         item = self._consoles.add(name, model_name or "PS5", address)
+        self._log.info("добавлена консоль %r (%s, %s)", name, model_name, address)
         self.toast.emit(f"Консоль «{name}» добавлена")
         self._settings.save()
         return bool(item)
@@ -81,6 +84,7 @@ class AppController(QObject):
     def removeConsole(self, row: int) -> None:
         item = self._consoles.at(row)
         self._consoles.remove_at(row)
+        self._log.info("удалена консоль row=%s", row)
         if item:
             self.toast.emit(f"Консоль «{item.name}» удалена")
 
@@ -118,6 +122,7 @@ class AppController(QObject):
 
     @Slot()
     def scan(self) -> None:
+        self._log.info("поиск консолей")
         self._discovery.scan()
 
     def _on_discovery_finished(self, count: int, demo: bool) -> None:
@@ -126,6 +131,7 @@ class AppController(QObject):
             for row in range(self._consoles.count)
         }
         added = 0
+        self._log.info("поиск завершён: найдено=%s demo=%s", count, demo)
         for entry in self._discovery.take_result():
             if entry.get("address") in existing:
                 continue

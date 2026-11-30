@@ -10,6 +10,7 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
 from .backend.app import APP_VERSION, AppController
+from .backend.logging_setup import setup_logging
 
 UI_DIR = Path(__file__).resolve().parent / "ui"
 
@@ -24,6 +25,8 @@ def create_engine(controller: AppController) -> QQmlApplicationEngine:
 
 def main() -> int:
     os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
+    log = setup_logging()
+    log.info("Senor %s: запуск", APP_VERSION)
     app = QGuiApplication(sys.argv)
     app.setOrganizationName("Senor")
     app.setApplicationName("Senor")
@@ -32,6 +35,7 @@ def main() -> int:
     controller = AppController()
     engine = create_engine(controller)
     if not engine.rootObjects():
+        log.error("Не удалось загрузить QML-интерфейс")
         print("Не удалось загрузить QML-интерфейс", file=sys.stderr)
         return 1
     return app.exec()
