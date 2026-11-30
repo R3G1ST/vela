@@ -41,6 +41,7 @@ class AppController(QObject):
         self._log = get_logger("vela.app")
         self._engine = None
         self._psn_busy = False
+        self._pending_play = False
         self._psn_thread = None
         self.psnRefreshed.connect(self._apply_psn_refresh)
         self.psnRefreshFailed.connect(self._fail_psn_refresh)
@@ -239,7 +240,12 @@ class AppController(QObject):
             self.streamRequested.emit()
             return
         if not item.address:
-            self.toast.emit(QCoreApplication.translate("backend", 'Укажите адрес консоли, чтобы запустить стрим'))
+            if item.mac:
+                self._pending_play = True
+                self.toast.emit("Ищу консоль в сети…")
+                self.scan()
+            else:
+                self.toast.emit(QCoreApplication.translate("backend", 'Укажите адрес консоли, чтобы запустить стрим'))
             return
         self._settings.lastConsole = item.id
         self._log.info("запуск стрима: %s (%s)", item.name, item.address)
@@ -287,6 +293,14 @@ class AppController(QObject):
             added += 1
         if added:
             self._consoles._save()
+        if self._pending_play:
+            self._pending_play = False
+            current = self._consoles.current
+            if current and current.address:
+                QTimer.singleShot(0, self.play)
+            else:
+                self.toast.emit("Консоль не ответила. Проверьте, что она включена и в той же сети.")
+            return
         if count == 0:
             self.toast.emit(QCoreApplication.translate("backend", 'Консоли не найдены'))
         elif added:

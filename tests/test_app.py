@@ -51,3 +51,25 @@ def test_chiaki_name_persists(config_dir):
     again = ConsoleListModel()
     assert again.at(0).chiakiName == "PS5-Home"
     assert again.at(0).streamName == "PS5-Home"
+
+
+def test_play_waits_for_discovery(config_dir, app, monkeypatch):
+    monkeypatch.setenv("VELA_CHIAKI_BIN", "/bin/true")
+    controller = AppController()
+    controller._consoles.add("PS5-273", "PS5", "", chiaki_name="PS5-273", mac="904748845764")
+
+    scans = []
+    monkeypatch.setattr(AppController, "scan", lambda self: scans.append(True))
+    controller.play()
+    assert scans == [True]
+    assert controller._pending_play is True
+
+    controller.consoles.current.update(address="192.168.1.42")
+    toasts = []
+    controller.toast.connect(toasts.append)
+    controller._on_discovery_finished(0, False)
+    from PySide6.QtCore import QCoreApplication
+
+    QCoreApplication.processEvents()
+    assert controller._pending_play is False
+    assert any("Запуск" in t for t in toasts)
