@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from PySide6.QtCore import Property, QObject, QTimer, Signal, Slot
 
-from .consoles import ConsoleListModel
+from .consoles import ConsoleListModel, is_valid_address
 from .diagnostics import Diagnostics
 from .discovery import Discovery
 from .launcher import Launcher
@@ -80,6 +80,16 @@ class AppController(QObject):
         if not name:
             self.toast.emit("Укажите название консоли")
             return False
+        if not is_valid_address(address):
+            self.toast.emit("Некорректный адрес: нужен IP или имя хоста")
+            return False
+        normalized = address.lower()
+        if normalized:
+            for row in range(self._consoles.count):
+                existing = self._consoles.at(row)
+                if existing and existing.address.strip().lower() == normalized:
+                    self.toast.emit(f"Консоль с адресом {address} уже добавлена")
+                    return False
         item = self._consoles.add(name, model_name or "PS5", address)
         self._log.info("добавлена консоль %r (%s, %s)", name, model_name, address)
         self.toast.emit(f"Консоль «{name}» добавлена")

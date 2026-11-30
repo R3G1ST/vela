@@ -1,6 +1,8 @@
 """Модель консолей: объект Console и список ConsoleListModel."""
 from __future__ import annotations
 
+import ipaddress
+import re
 import uuid
 from typing import Any, Iterable
 
@@ -9,6 +11,24 @@ from PySide6.QtCore import QAbstractListModel, QModelIndex, Property, QObject, Q
 from .store import load_json, save_json
 
 STATUSES = ("online", "standby", "offline", "unknown")
+
+HOST_RE = re.compile(r"^(?=.{1,253}$)([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)*[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$")
+
+
+def is_valid_address(address: str) -> bool:
+    """Пустой адрес допустим (консоль без адреса), иначе IPv4 или хост."""
+    address = address.strip()
+    if not address:
+        return True
+    try:
+        ipaddress.ip_address(address)
+        return True
+    except ValueError:
+        pass
+    # Похоже на IPv4, но невалидно (999.1.1.1) — не путаем с именем хоста.
+    if re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", address):
+        return False
+    return bool(HOST_RE.match(address))
 
 
 class Console(QObject):
