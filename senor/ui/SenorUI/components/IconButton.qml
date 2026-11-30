@@ -12,6 +12,9 @@ Item {
     implicitWidth: 48
     implicitHeight: 48
     activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: tip !== "" ? tip : icon
+    Accessible.onPressAction: clicked()
 
     Rectangle {
         anchors.fill: parent

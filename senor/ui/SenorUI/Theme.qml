@@ -21,7 +21,7 @@ QtObject {
 
     readonly property color text:        isLight ? "#101722"  : "#F3F6FB"
     readonly property color textDim:     isLight ? "#55627A"  : "#9AA7BA"
-    readonly property color textFaint:   isLight ? "#8B97A9"  : "#6B788C"
+    readonly property color textFaint:   isLight ? "#6B7789"  : "#6B788C"
 
     readonly property color accent:      isLight ? "#1F7FE0"  : "#3B9CFF"
     readonly property color accentHi:    isLight ? "#1668B8"  : "#63B4FF"

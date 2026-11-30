@@ -16,6 +16,9 @@ Item {
     implicitHeight: compact ? 34 : 42
     implicitWidth: row.implicitWidth + (compact ? 24 : 34)
     activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: text
+    Accessible.onPressAction: clicked()
     opacity: enabled ? 1.0 : 0.45
 
     readonly property bool hot: mouse.containsMouse || activeFocus

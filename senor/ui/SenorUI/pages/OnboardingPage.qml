@@ -145,6 +145,8 @@ Item {
                         border.width: 1
                         border.color: activeFocus ? Theme.accent : Theme.stroke
                         activeFocusOnTab: true
+                        Accessible.role: Accessible.Button
+                        Accessible.name: qsTr("Найти консоли в сети")
                         Text {
                             anchors.centerIn: parent
                             text: App.discovery.busy ? qsTr("Отменить поиск") : qsTr("Найти консоли в сети")

@@ -94,6 +94,10 @@ Item {
                     border.color: activeFocus ? Theme.accentHi
                                 : App.logs.level === modelData.key ? Theme.accent : Theme.strokeSoft
                     activeFocusOnTab: true
+                    Accessible.role: Accessible.RadioButton
+                    Accessible.name: modelData.label
+                    Accessible.checked: App.logs.level === modelData.key
+                    Accessible.onPressAction: App.logs.level = modelData.key
                     Text {
                         id: levelLabel
                         anchors.centerIn: parent

@@ -219,6 +219,7 @@ EN = {
     "PSN": "PSN",
     "Ничего не найдено": "Nothing found",
     "Оформление": "Appearance",
+    "Переключатель": "Toggle",
     "Тёмная": "Dark",
     "Светлая": "Light",
     "Тема применяется сразу": "The theme is applied immediately",

@@ -83,6 +83,9 @@ Item {
                     border.width: 1
                     border.color: activeFocus ? Theme.accent : (active ? Theme.accent : Theme.strokeSoft)
                     activeFocusOnTab: true
+                    Accessible.role: Accessible.Button
+                    Accessible.name: entry.name
+                    Accessible.onPressAction: App.selectConsole(index)
 
                     Row {
                         id: chipRow
@@ -411,6 +414,9 @@ Item {
                                 color: activeFocus ? Theme.accentSoft
                                      : hover.containsMouse ? Theme.surfaceAlt : "transparent"
                                 activeFocusOnTab: true
+                                Accessible.role: Accessible.Button
+                                Accessible.name: modelData.label
+                                Accessible.onPressAction: triggerAction()
 
                                 Row {
                                     anchors.left: parent.left

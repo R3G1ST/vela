@@ -385,6 +385,10 @@ Item {
                                         border.color: activeFocus ? Theme.accentHi
                                                     : App.settings.preset === modelData.key ? Theme.accent : Theme.strokeSoft
                                         activeFocusOnTab: true
+                                        Accessible.role: Accessible.RadioButton
+                                        Accessible.name: modelData.title
+                                        Accessible.checked: App.settings.preset === modelData.key
+                                        Accessible.onPressAction: root.applyPreset(index)
 
                                         Column {
                                             anchors.left: parent.left

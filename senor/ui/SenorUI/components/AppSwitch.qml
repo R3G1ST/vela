@@ -10,6 +10,10 @@ Item {
     implicitWidth: 46
     implicitHeight: 26
     activeFocusOnTab: true
+    Accessible.role: Accessible.CheckBox
+    Accessible.name: qsTr("Переключатель")
+    Accessible.checked: checked
+    Accessible.onToggleAction: { checked = !checked; toggled() }
 
     Rectangle {
         anchors.fill: parent
