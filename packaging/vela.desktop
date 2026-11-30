@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Vela
+Comment=Remote Play для PlayStation 5/4
+Exec=Vela
+Icon=vela
+Terminal=false
+Type=Application
+Categories=Game;Network;
+Keywords=playstation;remote play;ps5;ps4;chiaki;

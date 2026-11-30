@@ -57,7 +57,7 @@
 | ID | Задача | P | Статус |
 |---|---|---|---|
 | E6-01 | PyInstaller-сборка macOS/Windows/Linux | P1 | done |
-| E6-02 | AppImage и Flatpak | P1 | blocked (нужен Linux-стенд) |
+| E6-02 | Linux: tar.gz + AppImage, Flatpak | P1 | prepared (blocked: Linux-стенд) |
 | E6-03 | Проверка обновлений и ссылка на релиз | P2 | done |
 | E6-04 | DMG и PKG без подписи, раздача через GitHub Releases | P1 | done |
 
