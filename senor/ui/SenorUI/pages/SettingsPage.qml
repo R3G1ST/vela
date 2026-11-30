@@ -382,7 +382,9 @@ Item {
                                         radius: Theme.radiusMd
                                         color: App.settings.preset === modelData.key ? Theme.accentSoft : Theme.surfaceAlt
                                         border.width: 1
-                                        border.color: App.settings.preset === modelData.key ? Theme.accent : Theme.strokeSoft
+                                        border.color: activeFocus ? Theme.accentHi
+                                                    : App.settings.preset === modelData.key ? Theme.accent : Theme.strokeSoft
+                                        activeFocusOnTab: true
 
                                         Column {
                                             anchors.left: parent.left
@@ -419,6 +421,9 @@ Item {
                                             }
                                         }
                                         TapHandler { onTapped: root.applyPreset(index) }
+                                        Keys.onReturnPressed: root.applyPreset(index)
+                                        Keys.onEnterPressed: root.applyPreset(index)
+                                        Keys.onSpacePressed: root.applyPreset(index)
                                     }
                                 }
                             }

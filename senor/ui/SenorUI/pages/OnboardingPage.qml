@@ -141,9 +141,10 @@ Item {
                         Layout.fillWidth: true
                         height: 54
                         radius: Theme.radiusMd
-                        color: "transparent"
+                        color: activeFocus ? Theme.accentSoft : "transparent"
                         border.width: 1
-                        border.color: Theme.stroke
+                        border.color: activeFocus ? Theme.accent : Theme.stroke
+                        activeFocusOnTab: true
                         Text {
                             anchors.centerIn: parent
                             text: App.discovery.busy ? qsTr("Отменить поиск") : qsTr("Найти консоли в сети")
@@ -153,6 +154,8 @@ Item {
                         TapHandler {
                             onTapped: App.discovery.busy ? App.cancelScan() : root.scanRequested()
                         }
+                        Keys.onReturnPressed: App.discovery.busy ? App.cancelScan() : root.scanRequested()
+                        Keys.onEnterPressed: App.discovery.busy ? App.cancelScan() : root.scanRequested()
                     }
                 }
 

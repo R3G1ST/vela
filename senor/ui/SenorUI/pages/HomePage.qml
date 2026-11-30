@@ -81,7 +81,8 @@ Item {
                     color: active ? Theme.accentSoft
                          : hover.containsMouse ? Theme.surfaceAlt : Theme.surface
                     border.width: 1
-                    border.color: active ? Theme.accent : Theme.strokeSoft
+                    border.color: activeFocus ? Theme.accent : (active ? Theme.accent : Theme.strokeSoft)
+                    activeFocusOnTab: true
 
                     Row {
                         id: chipRow
@@ -102,6 +103,9 @@ Item {
                     }
                     HoverHandler { id: hover }
                     TapHandler { onTapped: App.selectConsole(index) }
+                    Keys.onReturnPressed: App.selectConsole(index)
+                    Keys.onEnterPressed: App.selectConsole(index)
+                    Keys.onSpacePressed: App.selectConsole(index)
                 }
             }
 
@@ -404,7 +408,9 @@ Item {
                                 Layout.fillWidth: true
                                 height: 52
                                 radius: Theme.radiusMd
-                                color: hover.containsMouse ? Theme.surfaceAlt : "transparent"
+                                color: activeFocus ? Theme.accentSoft
+                                     : hover.containsMouse ? Theme.surfaceAlt : "transparent"
+                                activeFocusOnTab: true
 
                                 Row {
                                     anchors.left: parent.left
@@ -429,6 +435,14 @@ Item {
                                     }
                                 }
                                 HoverHandler { id: hover }
+                                Keys.onReturnPressed: triggerAction()
+                                Keys.onEnterPressed: triggerAction()
+                                Keys.onSpacePressed: triggerAction()
+                                function triggerAction() {
+                                    if (index === 0) App.scan();
+                                    else if (index === 1) diagnosticsDialog.open();
+                                    else if (index === 3) root.logsClicked();
+                                }
                                 TapHandler {
                                     onTapped: {
                                         if (index === 0) App.scan();

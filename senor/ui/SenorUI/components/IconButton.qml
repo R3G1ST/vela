@@ -41,6 +41,9 @@ Item {
 
     HoverHandler { id: mouse }
     TapHandler { onTapped: root.clicked() }
+    Keys.onReturnPressed: root.clicked()
+    Keys.onEnterPressed: root.clicked()
+    Keys.onSpacePressed: root.clicked()
 
     Rectangle {
         id: tipBubble

@@ -12,6 +12,7 @@ from PySide6.QtQml import QQmlApplicationEngine
 from .backend.app import APP_VERSION, AppController
 from .backend.logging_setup import setup_logging
 from . import i18n
+from .backend.navigation import install as install_navigation
 
 UI_DIR = Path(__file__).resolve().parent / "ui"
 
@@ -44,6 +45,7 @@ def main() -> int:
         log.error("Не удалось загрузить QML-интерфейс")
         print("Не удалось загрузить QML-интерфейс", file=sys.stderr)
         return 1
+    install_navigation(engine.rootObjects()[0], app)
     return app.exec()
 
 

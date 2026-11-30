@@ -40,11 +40,71 @@ ApplicationWindow {
     function show(p) {
         page = p;
         if (p === "onboarding") onboardingStep = 0;
+        Qt.callLater(app.focusFirst);
+    }
+
+    function goBack() {
+        if (page !== "home")
+            app.show("home");
+    }
+
+    function textFocused() {
+        const item = app.activeFocusItem;
+        return !!(item && item.hasOwnProperty("cursorPosition"));
+    }
+
+    // Собираем видимые фокусируемые элементы в порядке дерева.
+    // QQuickItem.nextItemInFocusChain из TextField возвращает сам себя,
+    // поэтому используем собственный обход.
+    function focusables() {
+        const list = [];
+        function walk(item) {
+            if (!item || !item.visible || !item.enabled)
+                return;
+            if (item.activeFocusOnTab)
+                list.push(item);
+            const kids = item.children || [];
+            for (let i = 0; i < kids.length; ++i)
+                walk(kids[i]);
+        }
+        walk(app.contentItem);
+        return list;
+    }
+
+    function focusedIndex(items) {
+        let item = app.activeFocusItem;
+        while (item) {
+            const idx = items.indexOf(item);
+            if (idx >= 0)
+                return idx;
+            item = item.parent;
+        }
+        return -1;
+    }
+
+    function moveFocus(direction) {
+        const items = app.focusables();
+        if (items.length === 0)
+            return;
+        let idx = app.focusedIndex(items);
+        if (idx < 0)
+            idx = 0;
+        const next = items[(idx + direction + items.length) % items.length];
+        next.forceActiveFocus(Qt.TabFocusReason);
+    }
+
+    function focusFirst() {
+        const items = app.focusables();
+        if (items.length > 0)
+            items[0].forceActiveFocus(Qt.TabFocusReason);
     }
 
     property int onboardingStep: 0
 
-    Component.onCompleted: Theme.mode = App.settings.theme
+    Component.onCompleted: {
+        Theme.mode = App.settings.theme;
+        Qt.callLater(app.focusFirst);
+    }
 
     Connections {
         target: App.settings
@@ -135,4 +195,5 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+3"; onActivated: app.show("stream") }
     Shortcut { sequence: "Ctrl+4"; onActivated: app.show("psn") }
     Shortcut { sequence: "Ctrl+0"; onActivated: app.show("onboarding") }
+
 }

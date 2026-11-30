@@ -91,7 +91,9 @@ Item {
                     color: App.logs.level === modelData.key ? Theme.accentSoft
                          : (levelHover.containsMouse ? Theme.surfaceAlt : Theme.surface)
                     border.width: 1
-                    border.color: App.logs.level === modelData.key ? Theme.accent : Theme.strokeSoft
+                    border.color: activeFocus ? Theme.accentHi
+                                : App.logs.level === modelData.key ? Theme.accent : Theme.strokeSoft
+                    activeFocusOnTab: true
                     Text {
                         id: levelLabel
                         anchors.centerIn: parent
@@ -101,6 +103,9 @@ Item {
                     }
                     HoverHandler { id: levelHover }
                     TapHandler { onTapped: App.logs.level = modelData.key }
+                    Keys.onReturnPressed: App.logs.level = modelData.key
+                    Keys.onEnterPressed: App.logs.level = modelData.key
+                    Keys.onSpacePressed: App.logs.level = modelData.key
                 }
             }
 
