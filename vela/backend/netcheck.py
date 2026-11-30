@@ -1,6 +1,7 @@
 """Сетевая диагностика: интерфейсы, ARP, доступность консоли."""
 from __future__ import annotations
 
+import os
 import socket
 import subprocess
 from typing import Any
@@ -37,6 +38,18 @@ def arp_table() -> list[str]:
     return [line.strip() for line in output.splitlines() if "at" in line]
 
 
+def tcp_error(host: str, port: int = 9295, timeout: float = 0.5) -> int:
+    """Код ошибки connect(2); 0 — успех, 65 — EHOSTUNREACH (часто TCC)."""
+    if not host:
+        return 65
+    sock = socket.socket()
+    sock.settimeout(timeout)
+    try:
+        return sock.connect_ex((host, port))
+    finally:
+        sock.close()
+
+
 def tcp_probe(host: str, port: int = 9295, timeout: float = 0.5) -> bool:
     if not host:
         return False
@@ -62,7 +75,10 @@ def build_report(consoles: Any) -> str:
     lines.append("")
 
     arp = arp_table()
-    lines.append(f"ARP-записей: {len(arp)}")
+    if not arp and os.geteuid() != 0:
+        lines.append("ARP: недоступен без прав администратора (ограничение macOS 26)")
+    else:
+        lines.append(f"ARP-записей: {len(arp)}")
     for line in arp[:15]:
         lines.append(f"  {line}")
     lines.append("")
@@ -77,11 +93,16 @@ def build_report(consoles: Any) -> str:
                 continue
             mac = (item.mac or "").lower()
             mac_seen = bool(mac) and any(mac.replace(":", "") in line.replace(":", "").lower() for line in arp)
-            reachable = tcp_probe(item.address) if item.address else False
+            err = tcp_error(item.address) if item.address else None
             lines.append(f"  {item.name}: IP {item.address or '—'}, MAC {mac or '—'}")
             lines.append(f"    MAC в ARP: {'да' if mac_seen else 'нет'}")
             if item.address:
-                lines.append(f"    Порт 9295: {'открыт' if reachable else 'недоступен'}")
+                if err == 0:
+                    lines.append("    Порт 9295: открыт")
+                elif err == 65:
+                    lines.append("    Порт 9295: недоступен — macOS блокирует локальную сеть (разрешите Vela)")
+                else:
+                    lines.append(f"    Порт 9295: недоступен (ошибка {err})")
     lines.append("")
     lines.append("Если MAC не в ARP и порт недоступен:")
     lines.append("  • консоль выключена или в спящем режиме без сети;")

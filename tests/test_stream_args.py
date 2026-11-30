@@ -31,3 +31,11 @@ def test_console_chiaki_name_used(config_dir):
     assert item.streamName == "PS5-Living"
     other = model.add("Спальня", "PS4", "192.168.1.43")
     assert other.streamName == "Спальня"
+
+
+def test_exit_on_stream_exit_option():
+    from vela.backend.launcher import build_stream_args
+
+    args = build_stream_args("chiaki", "PS5", "10.0.0.5", exit_on_stream_exit=True)
+    assert "--exit-app-on-stream-exit" in args
+    assert args.index("--exit-app-on-stream-exit") < args.index("stream")

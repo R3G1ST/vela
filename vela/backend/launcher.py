@@ -117,6 +117,7 @@ def build_stream_args(
     profile: str = "",
     fullscreen: bool = False,
     opengl: bool = False,
+    exit_on_stream_exit: bool = False,
 ) -> list[str] | None:
     """Собирает команду `chiaki stream`, совместимую с chiaki-ng.
 
@@ -135,6 +136,8 @@ def build_stream_args(
         args.append("--fullscreen")
     if opengl:
         args.append("--opengl")
+    if exit_on_stream_exit:
+        args.append("--exit-app-on-stream-exit")
     args += ["stream", name, address]
     return args
 
@@ -162,6 +165,7 @@ class Launcher(QObject):
     launched = Signal(str)
     failed = Signal(str)
     changed = Signal()
+    streamFinished = Signal(int)
 
     def __init__(self, settings: Settings | None = None, parent: QObject | None = None) -> None:
         super().__init__(parent)
@@ -237,6 +241,7 @@ class Launcher(QObject):
             profile=self._settings.streamProfile if self._settings else "",
             fullscreen=bool(self._settings.fullscreen) if self._settings else False,
             opengl=(self._settings.renderer == "opengl") if self._settings else False,
+            exit_on_stream_exit=True,
         )
         if args is None:
             self.failed.emit(QCoreApplication.translate("backend", 'Не удалось собрать команду запуска'))
@@ -255,7 +260,12 @@ class Launcher(QObject):
         self.launched.emit(QCoreApplication.translate("backend", 'Запуск chiaki-ng для «%1»').replace("%1", stream_name))
         self._monitor_thread = threading.Thread(target=self._watch, args=(proc,), daemon=True)
         self._monitor_thread.start()
+        threading.Thread(target=self._wait_stream, args=(proc,), daemon=True).start()
         return True
+
+    def _wait_stream(self, proc: subprocess.Popen) -> None:
+        code = proc.wait()
+        self.streamFinished.emit(code)
 
     def _watch(self, proc: subprocess.Popen) -> None:
         """Ловит быстрый выход с ошибкой (например, консоль не зарегистрирована)."""

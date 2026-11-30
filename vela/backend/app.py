@@ -27,6 +27,8 @@ class AppController(QObject):
     psnRefreshFailed = Signal(str)
     psnBusyChanged = Signal()
     networkReported = Signal(str)
+    streamStarted = Signal()
+    streamFinished = Signal(int)
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
@@ -66,6 +68,7 @@ class AppController(QObject):
         self._discovery.cancelled.connect(lambda: self.toast.emit(QCoreApplication.translate("backend", 'Поиск отменён')))
         self._launcher.failed.connect(self.toast.emit)
         self._launcher.launched.connect(self.toast.emit)
+        self._launcher.streamFinished.connect(self.streamFinished.emit)
         # Тихо подхватываем токен PSN из chiaki-ng при первом запуске.
         if not self._psn.hasToken:
             self._import_psn(quiet=True)
@@ -254,7 +257,8 @@ class AppController(QObject):
             return
         self._settings.lastConsole = item.id
         self._log.info("запуск стрима: %s (%s)", item.name, item.address)
-        self._launcher.launch(item)
+        if self._launcher.launch(item):
+            self.streamStarted.emit()
 
     @Slot()
     def scan(self) -> None:
