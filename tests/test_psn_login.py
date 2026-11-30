@@ -13,7 +13,7 @@ def test_account_id_little_endian():
 def test_code_from_redirect():
     url = psn_login.REDIRECT + "?code=abc123&cid=xyz"
     assert psn_login.code_from_redirect(url) == "abc123"
-    assert psn_login.code_from_redirect("https://example.com/?code=x") is None
+    assert psn_login.code_from_redirect("https://example.com/?code=x") == "x"
     assert psn_login.code_from_redirect(psn_login.REDIRECT) is None
 
 
@@ -52,3 +52,18 @@ def test_exchange_code_parses_response(monkeypatch):
     assert data["refresh_token"] == "ref-1"
     assert data["account_id"] == psn_login.account_id_from_user_id("1234567890123456789")
     assert len(calls) == 2
+
+
+def test_code_from_partial_and_bare():
+    assert psn_login.code_from_redirect("ode=abc123&cid=1") == "abc123"
+    assert psn_login.code_from_redirect("code=abc123") == "abc123"
+    assert psn_login.code_from_redirect("abcdefgh") == "abcdefgh"
+    assert psn_login.code_from_redirect("не код") is None
+
+
+def test_describe_error_http(monkeypatch):
+    import urllib.error
+
+    err = urllib.error.HTTPError("http://x", 400, "Bad Request", {}, None)
+    text = psn_login.describe_error(err)
+    assert "HTTP 400" in text

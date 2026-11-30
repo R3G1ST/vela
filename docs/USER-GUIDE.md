@@ -64,6 +64,15 @@ open /Applications/Vela.app
    Кнопка **«Обновить токен»** продлевает его по refresh-токену без
    повторного входа.
 
+   Если окно входа не сработало, есть резервный путь: скопируйте адрес
+   страницы после входа и выполните
+
+   ```bash
+   /Applications/Vela.app/Contents/MacOS/Vela --psn-code "https://remoteplay.dl.playstation.net/remoteplay/redirect?code=..."
+   ```
+
+   Vela сохранит токен и напишет `PSN OK`.
+
 ## Стрим
 
 - Выберите консоль на главном экране и нажмите **«Играть»**.

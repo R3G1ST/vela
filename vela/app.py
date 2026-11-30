@@ -71,6 +71,38 @@ def main() -> int:
         print("Не удалось загрузить QML-интерфейс", file=sys.stderr)
         return 1
 
+    if "--psn-code" in sys.argv:
+        # Резервный путь: обменять redirect-URL/код и сохранить токен.
+        index = sys.argv.index("--psn-code")
+        raw = sys.argv[index + 1] if len(sys.argv) > index + 1 else ""
+        from .backend.psn_login import code_from_redirect, describe_error, exchange_code
+        from .backend.store import save_json
+
+        code = code_from_redirect(raw)
+        if not code:
+            print("PSN: не удалось найти code в строке", file=sys.stderr)
+            return 2
+        try:
+            data = exchange_code(code, timeout=30.0)
+        except Exception as exc:  # noqa: BLE001
+            print("PSN: " + describe_error(exc), file=sys.stderr)
+            return 1
+        import time
+
+        now = time.time()
+        save_json(
+            "psn.json",
+            {
+                "token": data["access_token"],
+                "refresh_token": data.get("refresh_token", ""),
+                "account_id": data["account_id"],
+                "updated_at": now,
+                "expires_at": now + int(data.get("expires_in") or 0),
+            },
+        )
+        print("PSN OK: аккаунт", data["account_id"][:6] + "…")
+        return 0
+
     if "--smoke" in sys.argv:
         return run_smoke(engine)
 

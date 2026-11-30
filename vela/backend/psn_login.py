@@ -91,6 +91,7 @@ def exchange_code(code: str, timeout: float = 20.0) -> dict[str, Any]:
         headers={
             "Authorization": f"Basic {_basic_auth()}",
             "Content-Type": "application/x-www-form-urlencoded",
+            "User-Agent": "Vela/1.0 (+https://github.com/R3G1ST/vela)",
         },
     )
     with urllib.request.urlopen(request, timeout=timeout) as response:
@@ -101,7 +102,10 @@ def exchange_code(code: str, timeout: float = 20.0) -> dict[str, Any]:
 
     info_request = urllib.request.Request(
         f"{TOKEN_URL}/{access_token}",
-        headers={"Authorization": f"Basic {_basic_auth()}"},
+        headers={
+            "Authorization": f"Basic {_basic_auth()}",
+            "User-Agent": "Vela/1.0 (+https://github.com/R3G1ST/vela)",
+        },
     )
     with urllib.request.urlopen(info_request, timeout=timeout) as response:
         info = json.loads(response.read().decode("utf-8"))
@@ -150,13 +154,37 @@ def refresh_access_token(refresh_token: str, timeout: float = 20.0) -> dict[str,
 
 
 def code_from_redirect(url: str) -> str | None:
-    """Достаёт code из redirect-URL, если он там есть."""
-    if not url.startswith(REDIRECT):
+    """Достаёт code из redirect-URL, фрагмента `code=...` или голого кода."""
+    text = (url or "").strip()
+    if not text:
         return None
-    query = urllib.parse.urlparse(url).query
-    values = urllib.parse.parse_qs(query)
-    codes = values.get("code")
-    return codes[0] if codes else None
+    if "code=" in text:
+        tail = text.split("code=", 1)[1]
+        code = tail.split("&", 1)[0].split("#", 1)[0]
+        code = urllib.parse.unquote(code)
+        return code or None
+    # Обрезанный хвост вида "ode=DFM5Zg&cid=...".
+    if "cid=" in text and "=" in text:
+        head = text.split("&cid=", 1)[0]
+        if "=" in head:
+            return head.rsplit("=", 1)[1] or None
+    # Пользователь мог вставить только сам код.
+    if len(text) >= 8 and all(ch.isalnum() or ch in "-_" for ch in text):
+        return text
+    return None
+
+
+def describe_error(exc: Exception) -> str:
+    """Понятное описание ошибки обмена кода."""
+    if isinstance(exc, urllib.error.HTTPError):
+        try:
+            body = exc.read().decode("utf-8", errors="replace")[:200]
+        except Exception:
+            body = ""
+        return f"HTTP {exc.code}: {body or exc.reason}"
+    if isinstance(exc, urllib.error.URLError):
+        return f"сеть: {exc.reason}"
+    return str(exc)
 
 
 class PsnLoginDialog:  # создаётся лениво, чтобы не тянуть QtWebEngine в тесты
@@ -164,7 +192,7 @@ class PsnLoginDialog:  # создаётся лениво, чтобы не тян
 
     def __init__(self, parent=None) -> None:
         _configure_webengine()
-        from PySide6.QtCore import QUrl
+        from PySide6.QtCore import QObject, QUrl, Signal
         from PySide6.QtWidgets import (
             QDialog,
             QHBoxLayout,
@@ -177,6 +205,13 @@ class PsnLoginDialog:  # создаётся лениво, чтобы не тян
 
         self.result: dict[str, Any] | None = None
         self._code_handled = False
+        self._busy = False
+
+        class _Bridge(QObject):
+            ok = Signal(object)
+            err = Signal(str)
+
+        self._bridge = _Bridge()
 
         dialog = QDialog(parent)
         dialog.setWindowTitle("Вход в PSN")
@@ -239,6 +274,8 @@ class PsnLoginDialog:  # создаётся лениво, чтобы не тян
                 "Войдите в браузере и скопируйте адрес страницы после входа сюда."
             )
 
+        self._bridge.ok.connect(self._on_exchange_ok)
+        self._bridge.err.connect(self._on_exchange_err)
         view.urlChanged.connect(on_url)
         paste.clicked.connect(on_manual)
         external.clicked.connect(on_external)
@@ -250,14 +287,30 @@ class PsnLoginDialog:  # создаётся лениво, чтобы не тян
         return self._dialog.exec()
 
     def _handle_code(self, code: str) -> None:
-        if self._code_handled:
+        if self._code_handled or self._busy:
             return
         self._code_handled = True
+        self._busy = True
         self._status.setText("Получаю токен…")
-        try:
-            self.result = exchange_code(code)
-            self._status.setText("Готово: аккаунт подключён")
-            self._dialog.accept()
-        except (urllib.error.URLError, OSError, ValueError, RuntimeError) as exc:
-            self._code_handled = False
-            self._status.setText(f"Не удалось войти: {exc}")
+        import threading
+
+        def worker() -> None:
+            try:
+                data = exchange_code(code, timeout=30.0)
+                self._bridge.ok.emit(data)
+            except Exception as exc:  # noqa: BLE001
+                self._bridge.err.emit(describe_error(exc))
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _on_exchange_ok(self, data: dict[str, Any]) -> None:
+        self._busy = False
+        self.result = data
+        self._status.setText("Готово: аккаунт подключён")
+        self._dialog.accept()
+
+    def _on_exchange_err(self, message: str) -> None:
+        self._busy = False
+        self._code_handled = False
+        self._status.setText(f"Не удалось войти: {message}")
+        self._dialog.setWindowTitle("Вход в PSN — ошибка")
