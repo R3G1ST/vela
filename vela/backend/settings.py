@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from PySide6.QtCore import Property, QObject, Signal
+from PySide6.QtCore import Property, QObject, Signal, Slot
 
-from .store import load_json, save_json
+from .store import config_dir, load_json, save_json
 
 SETTINGS_VERSION = 2
 
@@ -41,7 +41,19 @@ DEFAULTS: dict[str, Any] = {
     "language": "system",
     "theme": "dark",
     "animations": True,
+    "lastConsole": "",
 }
+
+
+DEFAULT_PROFILE = "default"
+PROFILES_DIR = "profiles"
+
+
+def _profile_file(name: str) -> str:
+    if name == DEFAULT_PROFILE:
+        return "settings.json"
+    safe = "".join(ch for ch in name if ch.isalnum() or ch in ("-", "_")) or "profile"
+    return f"{PROFILES_DIR}/{safe}.json"
 
 
 class Settings(QObject):
@@ -50,7 +62,13 @@ class Settings(QObject):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        stored = load_json("settings.json", {})
+        state = load_json("profiles.json", {})
+        current = state.get("current", DEFAULT_PROFILE) if isinstance(state, dict) else DEFAULT_PROFILE
+        if current != DEFAULT_PROFILE and not (config_dir() / _profile_file(current)).exists():
+            current = DEFAULT_PROFILE
+        self._current_profile = current
+
+        stored = load_json(_profile_file(current), {})
         raw = dict(stored) if isinstance(stored, dict) else {}
         migrated = self._migrate(raw)
 
@@ -117,8 +135,56 @@ class Settings(QObject):
     def save(self) -> None:
         data = dict(self._values)
         data["_version"] = SETTINGS_VERSION
-        save_json("settings.json", data)
+        save_json(_profile_file(self._current_profile), data)
+        save_json("profiles.json", {"current": self._current_profile})
         self.saved.emit()
+
+    @Property("QVariantList", notify=changed)
+    def profiles(self) -> list[str]:
+        names = [DEFAULT_PROFILE]
+        folder = config_dir() / PROFILES_DIR
+        if folder.is_dir():
+            for path in sorted(folder.glob("*.json")):
+                if path.stem not in names:
+                    names.append(path.stem)
+        return names
+
+    @Property(str, notify=changed)
+    def currentProfile(self) -> str:
+        return self._current_profile
+
+    @Slot(str)
+    def switchProfile(self, name: str) -> None:
+        if not name or name == self._current_profile:
+            return
+        if name not in self.profiles:
+            return
+        self.save()
+        self._current_profile = name
+        self._reload()
+        self.save()
+        self.changed.emit("profile")
+
+    @Slot(str, result=bool)
+    def createProfile(self, name: str) -> bool:
+        name = (name or "").strip()
+        if not name or name in self.profiles:
+            return False
+        self.save()
+        save_json(_profile_file(name), {**self._values, "_version": SETTINGS_VERSION})
+        self._current_profile = name
+        save_json("profiles.json", {"current": name})
+        self.changed.emit("profile")
+        return True
+
+    def _reload(self) -> None:
+        stored = load_json(_profile_file(self._current_profile), {})
+        raw = dict(stored) if isinstance(stored, dict) else {}
+        migrated = self._migrate(raw)
+        self._values = dict(DEFAULTS)
+        for key, value in migrated.items():
+            if key in DEFAULTS:
+                self._values[key] = self._coerce(key, value)
 
     def as_dict(self) -> dict[str, Any]:
         return dict(self._values)
@@ -251,6 +317,14 @@ class Settings(QObject):
     @animations.setter
     def animations(self, value: bool) -> None:
         self.set("animations", bool(value))
+
+    @Property(str, notify=changed)
+    def lastConsole(self) -> str:
+        return self._values["lastConsole"]
+
+    @lastConsole.setter
+    def lastConsole(self, value: str) -> None:
+        self.set("lastConsole", str(value))
 
     @Property(bool, notify=changed)
     def mic(self) -> bool:

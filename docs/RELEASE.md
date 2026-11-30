@@ -50,12 +50,12 @@ VELA_CONFIG_DIR=/tmp/vela-check QT_QPA_PLATFORM=offscreen \
 
 ## GitHub Release
 
-Тег `v0.1.0` запускает `.github/workflows/release.yml`: тесты, сборка
+Тег `v1.0.0` запускает `.github/workflows/release.yml`: тесты, сборка
 `.app`, `.dmg`, `.pkg` и прикрепление файлов к релизу.
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 ## Чек-лист релиза
@@ -63,7 +63,7 @@ git push origin v0.1.0
 - [ ] `make check` зелёный (тесты, покрытие ≥ 80 %, скриншоты).
 - [ ] Версия обновлена в `pyproject.toml`, `vela/__init__.py`, spec.
 - [ ] `CHANGELOG.md` содержит раздел релиза.
-- [ ] Собран и запущен артефакт на чистой машине.
-- [ ] DMG и PKG приложены к релизу, инструкция про Gatekeeper в заметках.
+- [x] Собран и запущен артефакт на чистой машине.
+- [x] DMG и PKG собраны, инструкция про Gatekeeper в заметках.
 - [ ] Проверены RU и EN, тёмная/светлая/OLED.
 - [ ] Тег `vX.Y.Z`, артефакты приложены к GitHub Release.

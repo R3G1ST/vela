@@ -361,6 +361,62 @@ Item {
                         }
                     }
 
+                    // --- Профили ----------------------------------------------
+                    Card {
+                        Layout.fillWidth: true
+                        visible: root.query === "" && root.categoryIndex === 0
+                        padding: Theme.spaceLg
+                        ColumnLayout {
+                            width: parent.width
+                            spacing: Theme.spaceSm
+
+                            Text {
+                                text: qsTr("Профиль настроек")
+                                color: Theme.text
+                                font.pixelSize: Theme.sizeH2
+                                font.weight: Font.DemiBold
+                            }
+                            Text {
+                                text: qsTr("Разные наборы параметров для разных телевизоров и сценариев")
+                                color: Theme.textDim
+                                font.pixelSize: Theme.sizeSmall
+                            }
+
+                            RowLayout {
+                                spacing: Theme.spaceSm
+                                AppComboBox {
+                                    width: 220
+                                    model: App.settings.profiles
+                                    currentIndex: Math.max(0, model.indexOf(App.settings.currentProfile))
+                                    onActivated: (i) => App.settings.switchProfile(model[i])
+                                }
+                                TextField {
+                                    id: newProfileField
+                                    Layout.preferredWidth: 220
+                                    placeholderText: qsTr("Новый профиль")
+                                    color: Theme.text
+                                    placeholderTextColor: Theme.textFaint
+                                    font.pixelSize: Theme.sizeSmall
+                                    background: Rectangle {
+                                        radius: Theme.radiusSm
+                                        color: Theme.surfaceAlt
+                                        border.width: 1
+                                        border.color: newProfileField.activeFocus ? Theme.accent : Theme.strokeSoft
+                                    }
+                                }
+                                AppButton {
+                                    text: qsTr("Создать")
+                                    icon: "plus"
+                                    compact: true
+                                    onClicked: {
+                                        if (App.settings.createProfile(newProfileField.text))
+                                            newProfileField.text = "";
+                                    }
+                                }
+                            }
+                        }
+                    }
+
                     // --- О программе ------------------------------------------
                     Card {
                         Layout.fillWidth: true

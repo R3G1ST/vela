@@ -473,7 +473,7 @@ Item {
             GamepadHints { }
             Item { Layout.fillWidth: true }
             Text {
-                text: qsTr("Vela 0.1 · прототип продукта")
+                text: qsTr("Vela %1 · Remote Play").arg(App.version)
                 color: Theme.textFaint
                 font.pixelSize: Theme.sizeCaption
             }

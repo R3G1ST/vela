@@ -45,7 +45,7 @@ def seed_logs() -> None:
     log_path().write_text(
         "\n".join(
             [
-                "2026-11-30 06:43:01,120 INFO vela.app: Vela 0.1.0: запуск",
+                "2026-11-30 06:43:01,120 INFO vela.app: Vela 1.0.0: запуск",
                 "2026-11-30 06:43:01,340 INFO vela.app: добавлена консоль 'PlayStation 5' (PS5, 192.168.1.42)",
                 "2026-11-30 06:43:05,010 INFO vela.app: поиск консолей",
                 "2026-11-30 06:43:13,502 INFO vela.app: поиск завершён: найдено=2 demo=True",

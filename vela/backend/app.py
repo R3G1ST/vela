@@ -36,6 +36,9 @@ class AppController(QObject):
         self._log = get_logger("vela.app")
         self._engine = None
 
+        if self._settings.lastConsole:
+            self._consoles.select_id(self._settings.lastConsole)
+
         self._discovery.finished.connect(self._on_discovery_finished)
         self._discovery.cancelled.connect(lambda: self.toast.emit(QCoreApplication.translate("backend", 'Поиск отменён')))
         self._launcher.failed.connect(self.toast.emit)
@@ -169,6 +172,7 @@ class AppController(QObject):
         if not item.address:
             self.toast.emit(QCoreApplication.translate("backend", 'Укажите адрес консоли, чтобы запустить стрим'))
             return
+        self._settings.lastConsole = item.id
         self._log.info("запуск стрима: %s (%s)", item.name, item.address)
         self._launcher.launch(item)
 

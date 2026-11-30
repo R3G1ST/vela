@@ -17,7 +17,7 @@ EN = {
     "Remote Play для PlayStation 5 и PlayStation 4": "Remote Play for PlayStation 5 and PlayStation 4",
     "Remote Play для PlayStation 5 и PlayStation 4. Подключение по локальной сети или через PSN — без проводов и лишних настроек.":
         "Remote Play for PlayStation 5 and PlayStation 4. Connect over your local network or via PSN — no cables, no extra setup.",
-    "Vela 0.1 · прототип продукта": "Vela 0.1 · product prototype",
+    "Vela %1 · Remote Play": "Vela %1 · Remote Play",
     "Vela — Remote Play для PlayStation": "Vela — Remote Play for PlayStation",
     "Vulkan быстрее, OpenGL совместимее": "Vulkan is faster, OpenGL is more compatible",
     "Zero-copy": "Zero-copy",
@@ -221,6 +221,11 @@ EN = {
     "Оформление": "Appearance",
     "Переключатель": "Toggle",
     "О программе": "About",
+    "Профиль настроек": "Settings profile",
+    "Разные наборы параметров для разных телевизоров и сценариев":
+        "Different sets of settings for different TVs and scenarios",
+    "Новый профиль": "New profile",
+    "Создать": "Create",
     "Крест": "Cross",
     "Круг": "Circle",
     "Квадрат": "Square",
