@@ -102,6 +102,29 @@ ApplicationWindow {
     property int onboardingStep: 0
     property real pageOpacity: 1
     property real pageOffset: 0
+    property var overflowResult: []
+
+    function analyzeOverflow() {
+        const result = [];
+        function walk(item) {
+            if (!item || !item.visible)
+                return;
+            if (item.wrapMode !== undefined && item.elide !== undefined
+                    && item.text !== undefined && item.text !== "") {
+                if (item.implicitWidth > item.width + 1
+                        && item.elide === Text.ElideNone
+                        && item.wrapMode === Text.NoWrap) {
+                    result.push(item.text + " (" + Math.round(item.implicitWidth)
+                                + " > " + Math.round(item.width) + ")");
+                }
+            }
+            const kids = item.children || [];
+            for (let i = 0; i < kids.length; ++i)
+                walk(kids[i]);
+        }
+        walk(app.contentItem);
+        app.overflowResult = result;
+    }
 
     onPageChanged: {
         if (!App.settings.animations)

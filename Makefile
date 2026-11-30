@@ -2,7 +2,7 @@ PYTHON ?= python3
 VENV ?= .venv
 BIN := $(VENV)/bin
 
-.PHONY: help venv install run test check shots baseline shots-check lint translations i18n-check package artifacts clean
+.PHONY: help venv install run smoke test check shots baseline shots-check layout-check lint translations i18n-check package artifacts clean
 
 help:
 	@echo "make install  — создать venv и поставить зависимости"
@@ -21,6 +21,9 @@ install: venv
 run:
 	$(BIN)/python -m vela
 
+smoke:
+	QT_QPA_PLATFORM=offscreen QT_QUICK_CONTROLS_STYLE=Basic $(BIN)/python -m vela --smoke
+
 test:
 	QT_QPA_PLATFORM=offscreen QT_QUICK_CONTROLS_STYLE=Basic $(BIN)/python -m pytest -q --cov=vela --cov-report=term-missing:skip-covered
 
@@ -33,6 +36,9 @@ baseline: shots
 
 shots-check:
 	$(BIN)/python tools/compare_screenshots.py
+
+layout-check:
+	QT_QPA_PLATFORM=offscreen QT_QUICK_CONTROLS_STYLE=Basic $(BIN)/python tools/check_layout.py
 
 translations:
 	tools/update_translations.sh

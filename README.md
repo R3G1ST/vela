@@ -33,6 +33,8 @@ make test      # только pytest
 make shots     # перегенерировать screenshots/
 make baseline  # обновить эталоны скриншотов
 make shots-check # сравнить с эталоном
+make smoke     # проверить запуск и экраны без окна
+make layout-check # переполнение текста на 1280×800
 make package   # собрать .app через PyInstaller
 make artifacts # .app + .dmg + .pkg
 make run       # запустить приложение

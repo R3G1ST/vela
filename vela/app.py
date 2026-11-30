@@ -5,7 +5,7 @@ import os
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import QUrl
+from PySide6.QtCore import QCoreApplication, QUrl
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
@@ -29,6 +29,29 @@ def create_engine(controller: AppController) -> QQmlApplicationEngine:
     return engine
 
 
+SMOKE_PAGES = ("home", "settings", "stream", "psn", "onboarding", "logs")
+
+
+def run_smoke(engine) -> int:
+    """Проверяет, что QML загрузился и все экраны переключаются.
+
+    Используется в CI на macOS/Linux/Windows: `python -m vela --smoke`.
+    """
+    roots = engine.rootObjects()
+    if not roots:
+        print("SMOKE FAIL: QML не загрузился", file=sys.stderr)
+        return 1
+    window = roots[0]
+    for page in SMOKE_PAGES:
+        window.setProperty("page", page)
+        QCoreApplication.processEvents()
+        if window.property("page") != page:
+            print(f"SMOKE FAIL: экран {page} не открылся", file=sys.stderr)
+            return 1
+    print("SMOKE OK:", ", ".join(SMOKE_PAGES))
+    return 0
+
+
 def main() -> int:
     os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
     log = setup_logging()
@@ -45,6 +68,10 @@ def main() -> int:
         log.error("Не удалось загрузить QML-интерфейс")
         print("Не удалось загрузить QML-интерфейс", file=sys.stderr)
         return 1
+
+    if "--smoke" in sys.argv:
+        return run_smoke(engine)
+
     install_navigation(engine.rootObjects()[0], app)
     return app.exec()
 
