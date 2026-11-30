@@ -745,6 +745,14 @@ Item {
                             }
                             Rectangle { Layout.fillWidth: true; height: 1; color: Theme.strokeSoft }
 
+                            Text {
+                                Layout.fillWidth: true
+                                text: qsTr("Ядро chiaki-ng встроено в Vela — устанавливать отдельно не нужно. Регистрация консоли выполняется один раз.")
+                                color: Theme.textFaint
+                                font.pixelSize: Theme.sizeCaption
+                                wrapMode: Text.WordWrap
+                            }
+
                             SettingRow {
                                 Layout.fillWidth: true
                                 title: qsTr("Импорт из chiaki-ng")
@@ -756,8 +764,8 @@ Item {
                                     onClicked: App.importFromChiaki()
                                 }
                                 AppButton {
-                                    text: qsTr("Открыть chiaki-ng")
-                                    icon: "exit"
+                                    text: qsTr("Регистрация консоли")
+                                    icon: "gamepad"
                                     compact: true
                                     variant: "ghost"
                                     onClicked: App.openChiaki()

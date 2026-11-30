@@ -70,3 +70,21 @@ def test_launch_reports_fast_failure(config_dir, tmp_path, app):
 
     QCoreApplication.processEvents()
     assert errors and "не зарегистрирована" in errors[0]
+
+
+def test_bundled_core_priority(tmp_path):
+    exe = _make_exe(tmp_path / "chiaki-bundled")
+    assert resolve_binary("", "", which=lambda _: None, bundles=[], bundled=[exe]) == str(exe)
+    assert resolve_binary("", "", which=lambda _: "/usr/bin/chiaki", bundles=[], bundled=[exe]) == str(exe)
+
+
+def test_bundled_candidates_paths(monkeypatch, tmp_path):
+    from vela.backend import launcher
+
+    fake_exe = tmp_path / "Vela.app/Contents/MacOS/Vela"
+    fake_exe.parent.mkdir(parents=True)
+    fake_exe.write_text("")
+    monkeypatch.setattr(launcher.sys, "executable", str(fake_exe))
+    monkeypatch.delattr(launcher.sys, "_MEIPASS", raising=False)
+    paths = launcher.bundled_core_candidates()
+    assert paths[0] == tmp_path / "Vela.app/Contents/Resources/chiaki-ng.app/Contents/MacOS/chiaki"

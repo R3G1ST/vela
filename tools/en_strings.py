@@ -221,6 +221,9 @@ EN = {
     "Оформление": "Appearance",
     "Переключатель": "Toggle",
     "О программе": "About",
+    "Регистрация консоли": "Console registration",
+    "Ядро chiaki-ng встроено в Vela — устанавливать отдельно не нужно. Регистрация консоли выполняется один раз.":
+        "The chiaki-ng core is bundled with Vela — no separate install needed. Console registration is a one-time step.",
     "Имя консоли в chiaki-ng (если уже зарегистрирована)": "Console name in chiaki-ng (if already registered)",
     "Открыть chiaki-ng": "Open chiaki-ng",
     "Консоль не зарегистрирована в chiaki-ng. Зарегистрируйте её в chiaki-ng и укажите то же имя в Vela (поле «Имя в chiaki-ng»).":

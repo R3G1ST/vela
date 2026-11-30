@@ -979,7 +979,17 @@
         <translation>Create</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="845" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="750" />
+        <source>Ядро chiaki-ng встроено в Vela — устанавливать отдельно не нужно. Регистрация консоли выполняется один раз.</source>
+        <translation>The chiaki-ng core is bundled with Vela — no separate install needed. Console registration is a one-time step.</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="767" />
+        <source>Регистрация консоли</source>
+        <translation>Console registration</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="853" />
         <source>Открыть экран контроллеров</source>
         <translation>Open controllers screen</translation>
     </message>
@@ -1146,61 +1156,61 @@
     </message>
     <message>
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="35" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="750" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="758" />
         <source>Импорт из chiaki-ng</source>
         <translation>Import from chiaki-ng</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="751" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="759" />
         <source>Добавить консоли из конфигурации chiaki-ng</source>
         <translation>Add consoles from the chiaki-ng configuration</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="753" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="761" />
         <source>Импортировать</source>
         <translation>Import</translation>
     </message>
     <message>
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="27" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="770" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="778" />
         <source>Zero-copy</source>
         <translation>Zero-copy</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="771" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="779" />
         <source>Кадр минует лишние копии — минимальная задержка</source>
         <translation>Frames skip extra copies for minimal latency</translation>
     </message>
     <message>
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="28" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="781" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="789" />
         <source>Графический бэкенд</source>
         <translation>Graphics backend</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="782" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="790" />
         <source>Vulkan быстрее, OpenGL совместимее</source>
         <translation>Vulkan is faster, OpenGL is more compatible</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="785" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="793" />
         <source>Авто</source>
         <translation>Auto</translation>
     </message>
     <message>
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="29" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="795" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="803" />
         <source>Вертикальная синхронизация</source>
         <translation>Vertical sync</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="796" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="804" />
         <source>Убирает разрывы, но может добавить кадр задержки</source>
         <translation>Removes tearing but may add a frame of latency</translation>
     </message>
     <message>
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="30" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="806" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="814" />
         <source>Статистика во время игры</source>
         <translation>In-game statistics</translation>
     </message>
@@ -1257,27 +1267,22 @@
         <translation>Download</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="759" />
-        <source>Открыть chiaki-ng</source>
-        <translation>Open chiaki-ng</translation>
-    </message>
-    <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="807" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="815" />
         <source>Показывать FPS, битрейт и задержку поверх видео</source>
         <translation>Show FPS, bitrate and latency over the video</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="825" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="833" />
         <source>Раздел в разработке</source>
         <translation>Section in development</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="831" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="839" />
         <source>Этот раздел появится в следующих версиях. Приоритеты и сроки — в BACKLOG.md студии.</source>
         <translation>This section is coming in a future version. Priorities and dates are in the studio's BACKLOG.md.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="838" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="846" />
         <source>Открыть логи</source>
         <translation>Open logs</translation>
     </message>
@@ -1390,7 +1395,7 @@
     </message>
     <message>
         <location filename="../backend/app.py" line="178" />
-        <location filename="../backend/launcher.py" line="207" />
+        <location filename="../backend/launcher.py" line="227" />
         <source>Ядро chiaki-ng не найдено — демонстрационный режим</source>
         <translation>chiaki-ng core not found — demo mode</translation>
     </message>
@@ -1510,37 +1515,37 @@
         <translation>Scan failed</translation>
     </message>
     <message>
-        <location filename="../backend/launcher.py" line="192" />
+        <location filename="../backend/launcher.py" line="212" />
         <source>Версия chiaki-ng %1 старше рекомендуемой %2</source>
         <translation>chiaki-ng %1 is older than the recommended %2</translation>
     </message>
     <message>
-        <location filename="../backend/launcher.py" line="203" />
+        <location filename="../backend/launcher.py" line="223" />
         <source>Сначала выберите консоль</source>
         <translation>Select a console first</translation>
     </message>
     <message>
-        <location filename="../backend/launcher.py" line="210" />
+        <location filename="../backend/launcher.py" line="230" />
         <source>Укажите адрес консоли: без него chiaki-ng не запустится</source>
         <translation>Enter the console address: chiaki-ng cannot start without it</translation>
     </message>
     <message>
-        <location filename="../backend/launcher.py" line="222" />
+        <location filename="../backend/launcher.py" line="242" />
         <source>Не удалось собрать команду запуска</source>
         <translation>Failed to build the launch command</translation>
     </message>
     <message>
-        <location filename="../backend/launcher.py" line="233" />
+        <location filename="../backend/launcher.py" line="253" />
         <source>Не удалось запустить chiaki-ng: %1</source>
         <translation>Failed to start chiaki-ng: %1</translation>
     </message>
     <message>
-        <location filename="../backend/launcher.py" line="235" />
+        <location filename="../backend/launcher.py" line="255" />
         <source>Запуск chiaki-ng для «%1»</source>
         <translation>Launching chiaki-ng for “%1”</translation>
     </message>
     <message>
-        <location filename="../backend/launcher.py" line="250" />
+        <location filename="../backend/launcher.py" line="270" />
         <source>Консоль не зарегистрирована в chiaki-ng. Зарегистрируйте её в chiaki-ng и укажите то же имя в Vela (поле «Имя в chiaki-ng»).</source>
         <translation>The console is not registered in chiaki-ng. Register it in chiaki-ng and use the same name in Vela (“Name in chiaki-ng”).</translation>
     </message>

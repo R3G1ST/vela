@@ -18,6 +18,18 @@ if [ ! -d "$APP" ]; then
   exit 1
 fi
 
+# Вшиваем ядро chiaki-ng внутрь Vela.app, чтобы пользователю не нужно было
+# устанавливать его отдельно.
+CORE_APP="${VELA_CHIAKI_APP:-/Applications/chiaki-ng.app}"
+if [ -d "$CORE_APP" ]; then
+  echo "==> Встраиваю chiaki-ng"
+  mkdir -p "$APP/Contents/Resources"
+  rm -rf "$APP/Contents/Resources/chiaki-ng.app"
+  ditto "$CORE_APP" "$APP/Contents/Resources/chiaki-ng.app"
+else
+  echo "!! chiaki-ng.app не найден — сборка без встроенного ядра"
+fi
+
 # PyInstaller оставляет Helpers симлинком на несуществующий путь;
 # создаём корректную ссылку, чтобы xattr/codesign не падали.
 FRAMEWORK="$APP/Contents/Frameworks/PySide6/Qt/lib/QtWebEngineCore.framework"

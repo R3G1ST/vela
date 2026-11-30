@@ -10,6 +10,7 @@ import plistlib
 import re
 import shutil
 import subprocess
+import sys
 import threading
 from pathlib import Path
 
@@ -74,6 +75,18 @@ def probe_core_version(binary: str) -> str:
 
 
 
+def bundled_core_candidates() -> list[Path]:
+    """Пути к chiaki-ng, вшитому внутрь Vela.app."""
+    result: list[Path] = []
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        # В onedir-бандле _MEIPASS = Contents/Frameworks.
+        result.append(Path(meipass).parent / "Resources/chiaki-ng.app/Contents/MacOS/chiaki")
+    exe = Path(sys.executable).resolve()
+    result.append(exe.parent.parent / "Resources/chiaki-ng.app/Contents/MacOS/chiaki")
+    return result
+
+
 def bundle_candidates() -> list[Path]:
     home = Path.home()
     result: list[Path] = []
@@ -127,11 +140,14 @@ def build_stream_args(
 
 
 def resolve_binary(env_value: str, custom: str, which=shutil.which,
-                   exists=_is_executable_file, bundles=None) -> str:
+                   exists=_is_executable_file, bundles=None, bundled=None) -> str:
     if env_value and exists(env_value):
         return str(Path(env_value).expanduser())
     if custom and exists(custom):
         return str(Path(custom).expanduser())
+    for path in (bundled or []):
+        if exists(path):
+            return str(path)
     for candidate in PATH_CANDIDATES:
         found = which(candidate)
         if found:
@@ -164,7 +180,11 @@ class Launcher(QObject):
     @Property(str, notify=changed)
     def binary(self) -> str:
         custom = self._settings.binaryPath if self._settings is not None else ""
-        return resolve_binary(os.environ.get("VELA_CHIAKI_BIN", ""), custom)
+        return resolve_binary(
+            os.environ.get("VELA_CHIAKI_BIN", ""),
+            custom,
+            bundled=bundled_core_candidates(),
+        )
 
     @Property(str, notify=changed)
     def coreVersion(self) -> str:
