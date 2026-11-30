@@ -2,7 +2,7 @@ PYTHON ?= python3
 VENV ?= .venv
 BIN := $(VENV)/bin
 
-.PHONY: help venv install run test check shots baseline shots-check lint translations i18n-check clean
+.PHONY: help venv install run test check shots baseline shots-check lint translations i18n-check package clean
 
 help:
 	@echo "make install  — создать venv и поставить зависимости"
@@ -22,7 +22,7 @@ run:
 	$(BIN)/python -m senor
 
 test:
-	QT_QPA_PLATFORM=offscreen QT_QUICK_CONTROLS_STYLE=Basic $(BIN)/python -m pytest -q
+	QT_QPA_PLATFORM=offscreen QT_QUICK_CONTROLS_STYLE=Basic $(BIN)/python -m pytest -q --cov=senor --cov-report=term-missing:skip-covered
 
 shots:
 	$(BIN)/python tools/shots.py
@@ -45,5 +45,8 @@ check: test shots shots-check
 lint:
 	$(BIN)/python -m compileall -q senor tests tools
 
+package:
+	$(BIN)/python -m PyInstaller --noconfirm --clean packaging/senor.spec
+
 clean:
-	rm -rf $(VENV) .pytest_cache **/__pycache__
+	rm -rf $(VENV) .pytest_cache **/__pycache__ build dist .coverage coverage.xml

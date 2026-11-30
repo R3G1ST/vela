@@ -33,6 +33,7 @@ make test      # только pytest
 make shots     # перегенерировать screenshots/
 make baseline  # обновить эталоны скриншотов
 make shots-check # сравнить с эталоном
+make package   # собрать .app через PyInstaller
 make run       # запустить приложение
 ```
 

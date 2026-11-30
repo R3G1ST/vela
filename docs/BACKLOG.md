@@ -48,7 +48,7 @@
 | ID | Задача | P | Статус |
 |---|---|---|---|
 | E5-01 | Скриншот-регрессии в CI (порог различия) | P1 | done |
-| E5-02 | Покрытие backend ≥ 80 % | P1 | ready |
+| E5-02 | Покрытие backend ≥ 80 % | P1 | done |
 | E5-03 | Тесты на миграции настроек | P2 | ready |
 | E5-04 | Smoke-тест запуска приложения на 3 ОС | P1 | ready |
 
@@ -56,7 +56,7 @@
 
 | ID | Задача | P | Статус |
 |---|---|---|---|
-| E6-01 | PyInstaller-сборка macOS/Windows/Linux | P1 | ready |
+| E6-01 | PyInstaller-сборка macOS/Windows/Linux | P1 | done |
 | E6-02 | AppImage и Flatpak | P1 | ready |
 | E6-03 | Автообновление | P2 | ready |
 | E6-04 | Подпись и нотаризация macOS | P1 | ready |

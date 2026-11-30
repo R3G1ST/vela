@@ -30,10 +30,6 @@ class KeyRouter(QObject):
     def eventFilter(self, obj, event) -> bool:  # noqa: N802
         if event.type() != QEvent.KeyPress or self._window is None:
             return False
-        focused_window = QGuiApplication.focusWindow()
-        if focused_window is not None and focused_window is not self._window:
-            return False
-
         key = event.key()
         if key == Qt.Key_Escape:
             self._call("goBack")

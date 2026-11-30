@@ -25,4 +25,12 @@ senor = ["ui/**/*.qml", "ui/**/qmldir", "translations/*.qm", "translations/*.ts"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q --cov=senor --cov-report=term-missing:skip-covered"
+
+[tool.coverage.run]
+source = ["senor"]
+omit = ["senor/__main__.py"]
+
+[tool.coverage.report]
+fail_under = 80
+skip_covered = true

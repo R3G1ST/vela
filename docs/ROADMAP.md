@@ -49,7 +49,7 @@
 
 ## M1.0 — Релиз
 
-- [ ] Пакеты: macOS .app/.dmg, Windows zip/msi, Linux AppImage/Flatpak
+- [~] Пакеты: macOS .app собран; Windows/Linux/AppImage/Flatpak — в работе
 - [ ] Автообновление, подпись, нотаризация
 - [ ] RU/EN без перезапуска
 - [ ] Документация пользователя, `SECURITY.md`
