@@ -5,8 +5,8 @@ import os
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import QCoreApplication, QUrl
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtCore import QCoreApplication, QTimer, Qt, QUrl
+from PySide6.QtWidgets import QApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
 from .version import APP_VERSION
@@ -55,9 +55,10 @@ def run_smoke(engine) -> int:
 
 def main() -> int:
     os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
+    QCoreApplication.setAttribute(Qt.AA_ShareOpenGLContexts)
     log = setup_logging()
     log.info("Vela %s: запуск", APP_VERSION)
-    app = QGuiApplication(sys.argv)
+    app = QApplication(sys.argv)
     app.setOrganizationName("Vela")
     app.setApplicationName("Vela")
     app.setApplicationVersion(APP_VERSION)
@@ -72,6 +73,16 @@ def main() -> int:
 
     if "--smoke" in sys.argv:
         return run_smoke(engine)
+
+    if "--psn-login-smoke" in sys.argv:
+        # Проверка, что встроенный браузер PSN запускается (в т.ч. в бандле).
+        from .backend.psn_login import PsnLoginDialog
+
+        dialog = PsnLoginDialog()
+        QTimer.singleShot(4000, dialog._dialog.reject)
+        dialog.exec()
+        print("PSN LOGIN OK")
+        return 0
 
     install_navigation(engine.rootObjects()[0], app)
     return app.exec()

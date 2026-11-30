@@ -103,9 +103,14 @@ Item {
                         Layout.topMargin: Theme.spaceSm
                         spacing: Theme.spaceSm
                         AppButton {
+                            text: qsTr("Войти в PSN")
+                            icon: "user"
+                            variant: "primary"
+                            onClicked: App.openPsnLogin()
+                        }
+                        AppButton {
                             text: qsTr("Добавить токен")
                             icon: "plus"
-                            variant: "primary"
                             onClicked: tokenDialog.open()
                         }
                         AppButton {

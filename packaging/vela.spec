@@ -18,7 +18,7 @@ a = Analysis(
     pathex=[ROOT],
     binaries=[],
     datas=datas,
-    hiddenimports=["PySide6.QtQuick", "PySide6.QtQml", "PySide6.QtGui"],
+    hiddenimports=["PySide6.QtQuick", "PySide6.QtQml", "PySide6.QtGui", "PySide6.QtWidgets", "PySide6.QtWebEngineWidgets", "PySide6.QtWebEngineCore", "PySide6.QtWebChannel"],
     hookspath=[],
     runtime_hooks=[],
     excludes=["tkinter", "unittest", "pydoc"],
@@ -57,7 +57,7 @@ app = BUNDLE(
     info_plist={
         "CFBundleName": "Vela",
         "CFBundleDisplayName": "Vela",
-        "CFBundleShortVersionString": "1.0.4",
+        "CFBundleShortVersionString": "1.0.5",
         "NSHighResolutionCapable": True,
         "LSMinimumSystemVersion": "12.0",
     },

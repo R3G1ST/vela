@@ -276,6 +276,27 @@ class AppController(QObject):
     def importPsnFromChiaki(self) -> bool:
         return self._import_psn(quiet=False)
 
+    @Slot()
+    def openPsnLogin(self) -> None:
+        try:
+            from .psn_login import PsnLoginDialog
+            from PySide6.QtWidgets import QDialog
+        except Exception as exc:  # pragma: no cover - зависит от окружения
+            self._log.error("PSN login недоступен: %s", exc)
+            self.toast.emit("Встроенный вход недоступен — вставьте токен вручную")
+            return
+
+        dialog = PsnLoginDialog()
+        if dialog.exec() == QDialog.Accepted and dialog.result:
+            data = dialog.result
+            self._psn.set_token(
+                data.get("access_token", ""),
+                data.get("account_id", ""),
+                data.get("refresh_token", ""),
+            )
+            self._log.info("PSN: вход выполнен")
+            self.toast.emit("Аккаунт PSN подключён")
+
     @Slot(str, str)
     def setPsnToken(self, token: str, account_id: str) -> None:
         self._psn.set_token(token, account_id)

@@ -22,6 +22,7 @@ class PsnAccount(QObject):
         super().__init__(parent)
         data = load_json("psn.json", {})
         self._token = str(data.get("token") or "")
+        self._refresh_token = str(data.get("refresh_token") or "")
         self._account_id = str(data.get("account_id") or "")
         self._updated_at = float(data.get("updated_at") or 0)
 
@@ -57,13 +58,20 @@ class PsnAccount(QObject):
     def _save(self) -> None:
         save_json(
             "psn.json",
-            {"token": self._token, "account_id": self._account_id, "updated_at": self._updated_at},
+            {
+                "token": self._token,
+                "refresh_token": self._refresh_token,
+                "account_id": self._account_id,
+                "updated_at": self._updated_at,
+            },
         )
         self.changed.emit()
 
-    def set_token(self, token: str, account_id: str = "") -> None:
+    def set_token(self, token: str, account_id: str = "", refresh_token: str = "") -> None:
         token = token.strip()
         self._token = token
+        if refresh_token:
+            self._refresh_token = refresh_token
         if account_id:
             self._account_id = account_id.strip()
         elif token:
@@ -75,6 +83,7 @@ class PsnAccount(QObject):
 
     def clear(self) -> None:
         self._token = ""
+        self._refresh_token = ""
         self._account_id = ""
         self._updated_at = 0
         self._save()
