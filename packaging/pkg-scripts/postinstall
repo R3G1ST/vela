@@ -1,0 +1,5 @@
+#!/bin/sh
+# Снимаем карантин с установленного приложения, чтобы Gatekeeper
+# не блокировал запуск неподписанной сборки.
+/usr/bin/xattr -dr com.apple.quarantine "/Applications/Vela.app" 2>/dev/null || true
+exit 0

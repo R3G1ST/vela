@@ -23,12 +23,19 @@ rm -rf dist/dmg
 mkdir -p dist/dmg
 cp -R "$APP" dist/dmg/
 ln -sfn /Applications dist/dmg/Applications
+cp packaging/DMG-README.txt dist/dmg/"ПРОЧТИ МЕНЯ.txt"
+cp packaging/install.command dist/dmg/"Vela — установить и открыть.command"
+chmod +x dist/dmg/"Vela — установить и открыть.command"
 hdiutil create -volname "Vela" -srcfolder dist/dmg -ov -format UDZO "$DMG" >/dev/null
 
-echo "==> PKG"
+echo "==> PKG (postinstall снимает карантин)"
+rm -rf dist/pkgroot
+mkdir -p dist/pkgroot/Applications
+cp -R "$APP" dist/pkgroot/Applications/
 pkgbuild \
-  --component "$APP" \
-  --install-location /Applications \
+  --root dist/pkgroot \
+  --scripts packaging/pkg-scripts \
+  --install-location / \
   --identifier local.vela.app \
   --version "$VERSION" \
   "$PKG" >/dev/null
