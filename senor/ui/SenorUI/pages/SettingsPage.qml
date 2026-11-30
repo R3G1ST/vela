@@ -426,6 +426,20 @@ Item {
 
                             SettingRow {
                                 Layout.fillWidth: true
+                                title: qsTr("Версия chiaki-ng")
+                                subtitle: App.launcher.coreVersion === ""
+                                    ? qsTr("Ядро не найдено или версия не определена")
+                                    : (App.launcher.compatible ? qsTr("Совместимо") : App.launcher.compatibilityNote)
+                                StatusChip {
+                                    text: App.launcher.coreVersion === "" ? qsTr("неизвестна") : App.launcher.coreVersion
+                                    tone: App.launcher.coreVersion === "" ? "muted"
+                                        : (App.launcher.compatible ? "success" : "warn")
+                                }
+                            }
+                            Rectangle { Layout.fillWidth: true; height: 1; color: Theme.strokeSoft }
+
+                            SettingRow {
+                                Layout.fillWidth: true
                                 title: qsTr("Импорт из chiaki-ng")
                                 subtitle: qsTr("Добавить консоли из конфигурации chiaki-ng")
                                 AppButton {

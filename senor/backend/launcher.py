@@ -6,6 +6,8 @@
 from __future__ import annotations
 
 import os
+import plistlib
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -16,6 +18,59 @@ from .consoles import Console
 from .settings import Settings
 
 PATH_CANDIDATES = ("chiaki-ng", "chiaki4deck", "chiaki")
+
+# Минимальная поддерживаемая версия ядра.
+MIN_CORE_VERSION = (1, 10, 0)
+VERSION_RE = re.compile(r"(\d+)\.(\d+)(?:\.(\d+))?")
+
+
+def parse_version(text: str) -> tuple[int, int, int] | None:
+    match = VERSION_RE.search(text or "")
+    if not match:
+        return None
+    return (int(match.group(1)), int(match.group(2)), int(match.group(3) or 0))
+
+
+def compare_versions(current: tuple[int, int, int], minimum: tuple[int, int, int]) -> int:
+    return (current > minimum) - (current < minimum)
+
+
+def read_bundle_version(binary: str | Path) -> str:
+    """Читает версию из macOS .app/Contents/Info.plist, если это бандл."""
+    path = Path(binary).expanduser()
+    for parent in path.parents:
+        if parent.name == "Contents":
+            info = parent / "Info.plist"
+            if info.is_file():
+                try:
+                    with info.open("rb") as fh:
+                        data = plistlib.load(fh)
+                except (OSError, plistlib.InvalidFileException, ValueError):
+                    return ""
+                if isinstance(data, dict):
+                    return str(data.get("CFBundleShortVersionString") or data.get("CFBundleVersion") or "")
+            return ""
+    return ""
+
+
+def probe_core_version(binary: str) -> str:
+    if not binary:
+        return ""
+    from_bundle = read_bundle_version(binary)
+    if from_bundle:
+        return from_bundle
+    try:
+        proc = subprocess.run(
+            [binary, "--version"],
+            capture_output=True,
+            text=True,
+            timeout=3,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return (proc.stdout or "") + (proc.stderr or "")
+
 
 
 def bundle_candidates() -> list[Path]:
@@ -85,6 +140,8 @@ class Launcher(QObject):
     def __init__(self, settings: Settings | None = None, parent: QObject | None = None) -> None:
         super().__init__(parent)
         self._settings = settings
+        self._cached_binary = None
+        self._cached_version = ""
         if settings is not None:
             settings.changed.connect(
                 lambda key: self.changed.emit() if key == "binaryPath" else None
@@ -99,7 +156,35 @@ class Launcher(QObject):
         custom = self._settings.binaryPath if self._settings is not None else ""
         return resolve_binary(os.environ.get("SENOR_CHIAKI_BIN", ""), custom)
 
+    @Property(str, notify=changed)
+    def coreVersion(self) -> str:
+        binary = self.binary
+        if binary != self._cached_binary:
+            self._cached_binary = binary
+            self._cached_version = probe_core_version(binary) if binary else ""
+        return self._cached_version
+
+    @Property(bool, notify=changed)
+    def compatible(self) -> bool:
+        parsed = parse_version(self.coreVersion)
+        if parsed is None:
+            return True  # неизвестно — не пугаем пользователя
+        return compare_versions(parsed, MIN_CORE_VERSION) >= 0
+
+    @Property(str, notify=changed)
+    def compatibilityNote(self) -> str:
+        parsed = parse_version(self.coreVersion)
+        if parsed is None:
+            return ""
+        if compare_versions(parsed, MIN_CORE_VERSION) >= 0:
+            return ""
+        return (
+            f"Версия chiaki-ng {self.coreVersion} старше рекомендуемой "
+            f"{MIN_CORE_VERSION[0]}.{MIN_CORE_VERSION[1]}.{MIN_CORE_VERSION[2]}"
+        )
+
     def refresh(self) -> None:
+        self._cached_binary = None
         self.changed.emit()
 
     def launch(self, console: Console | None) -> bool:
