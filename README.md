@@ -31,6 +31,8 @@ python -m senor
 make check     # тесты + смоук + скриншоты
 make test      # только pytest
 make shots     # перегенерировать screenshots/
+make baseline  # обновить эталоны скриншотов
+make shots-check # сравнить с эталоном
 make run       # запустить приложение
 ```
 

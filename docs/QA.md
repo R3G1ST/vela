@@ -6,7 +6,7 @@
 |---|---|---|
 | Unit | модели, настройки, парсеры, PSN | `tests/test_*.py` |
 | QML smoke | загрузка всех экранов, отсутствие ошибок | `tests/test_qml_smoke.py` |
-| Screenshot | визуальные регрессии | `tools/shots.py` + `screenshots/` |
+| Screenshot | визуальные регрессии | `tools/shots.py`, `compare_screenshots.py`, `screenshots/baseline/` |
 | Ручной сценарий | реальное подключение, геймпад, Deck | чек-лист ниже |
 
 ## Матрица платформ
