@@ -1,4 +1,5 @@
 import os
+import pathlib
 import sys
 import tempfile
 
@@ -12,7 +13,7 @@ os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
 def config_dir(monkeypatch):
     path = tempfile.mkdtemp(prefix="senor-test-")
     monkeypatch.setenv("SENOR_CONFIG_DIR", path)
-    return path
+    return pathlib.Path(path)
 
 
 @pytest.fixture()

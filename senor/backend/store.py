@@ -7,8 +7,10 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -26,14 +28,35 @@ def config_dir() -> Path:
     return path
 
 
+def _quarantine(path: Path) -> None:
+    """Откладывает повреждённый файл в сторону, чтобы он не мешал работе."""
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    target = path.with_name(f"{path.name}.corrupt-{stamp}")
+    try:
+        path.replace(target)
+        logging.getLogger("senor.store").warning(
+            "повреждённый файл %s сохранён как %s", path.name, target.name
+        )
+    except OSError:
+        logging.getLogger("senor.store").exception("не удалось сохранить копию %s", path)
+
+
 def load_json(name: str, default: Any) -> Any:
     path = config_dir() / name
+    if not path.exists():
+        return default
     try:
         with path.open("r", encoding="utf-8") as fh:
             data = json.load(fh)
-    except (OSError, ValueError):
+    except json.JSONDecodeError:
+        _quarantine(path)
         return default
-    return data if isinstance(data, type(default)) else default
+    except OSError:
+        return default
+    if not isinstance(data, type(default)):
+        _quarantine(path)
+        return default
+    return data
 
 
 def save_json(name: str, data: Any) -> None:
