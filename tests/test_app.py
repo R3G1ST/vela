@@ -73,3 +73,14 @@ def test_play_waits_for_discovery(config_dir, app, monkeypatch):
     QCoreApplication.processEvents()
     assert controller._pending_play is False
     assert any("Запуск" in t for t in toasts)
+
+
+def test_failed_pending_play_reports_network(config_dir, app, monkeypatch):
+    controller = AppController()
+    controller._consoles.add("PS5-273", "PS5", "", chiaki_name="PS5-273", mac="904748845764")
+    monkeypatch.setattr(AppController, "scan", lambda self: None)
+    reports = []
+    controller.networkReported.connect(reports.append)
+    controller.play()
+    controller._on_discovery_finished(0, False)
+    assert reports and "Диагностика сети" in reports[0]

@@ -172,6 +172,10 @@ ApplicationWindow {
         target: App
         function onStreamRequested() { app.show("stream"); }
         function onToast(message) { toast.show(message); }
+        function onNetworkReported(report) {
+            app.show("home");
+            homePage.showNetworkReport(report);
+        }
     }
 
     Item {
@@ -212,6 +216,7 @@ ApplicationWindow {
                     currentIndex: app.pageOrder.indexOf(app.page)
 
                 HomePage {
+                    id: homePage
                     onConnectClicked: App.play()
                     onSettingsClicked: app.show("settings")
                     onAddClicked: addConsoleDialog.open()

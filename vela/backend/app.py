@@ -26,6 +26,7 @@ class AppController(QObject):
     psnRefreshed = Signal(str, str, int)
     psnRefreshFailed = Signal(str)
     psnBusyChanged = Signal()
+    networkReported = Signal(str)
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
@@ -42,6 +43,10 @@ class AppController(QObject):
         self._engine = None
         self._psn_busy = False
         self._pending_play = False
+        self._auto_scan = QTimer(self)
+        self._auto_scan.setInterval(120_000)
+        self._auto_scan.timeout.connect(self._auto_scan_tick)
+        self._auto_scan.start()
         self._psn_thread = None
         self.psnRefreshed.connect(self._apply_psn_refresh)
         self.psnRefreshFailed.connect(self._fail_psn_refresh)
@@ -300,6 +305,7 @@ class AppController(QObject):
                 QTimer.singleShot(0, self.play)
             else:
                 self.toast.emit("Консоль не ответила. Проверьте, что она включена и в той же сети.")
+                self.networkReported.emit(self.networkReport())
             return
         if count == 0:
             self.toast.emit(QCoreApplication.translate("backend", 'Консоли не найдены'))
@@ -417,6 +423,16 @@ class AppController(QObject):
         self.psnBusyChanged.emit()
         self._log.warning("PSN: не удалось обновить токен: %s", message)
         self.toast.emit(f"Не удалось обновить токен: {message}")
+
+    def _auto_scan_tick(self) -> None:
+        if self._discovery.busy:
+            return
+        missing = any(
+            not (self._consoles.at(row).address if self._consoles.at(row) else True)
+            for row in range(self._consoles.count)
+        )
+        if missing:
+            self._discovery.scan()
 
     def waitPsn(self, timeout: float = 5.0) -> None:
         if self._psn_thread is not None:

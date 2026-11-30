@@ -17,6 +17,11 @@ Item {
     readonly property var current: App.consoles.current
     property string networkInfo: ""
 
+    function showNetworkReport(text) {
+        networkInfo = text;
+        diagnosticsDialog.open();
+    }
+
     function statusText(status) {
         if (status === "online") return qsTr("В сети");
         if (status === "standby") return qsTr("Спящий режим");
