@@ -116,6 +116,8 @@ def build_stream_args(
     address: str,
     profile: str = "",
     fullscreen: bool = False,
+    zoom: bool = False,
+    stretch: bool = False,
     opengl: bool = False,
     exit_on_stream_exit: bool = False,
 ) -> list[str] | None:
@@ -134,6 +136,10 @@ def build_stream_args(
         args += ["--profile", profile]
     if fullscreen:
         args.append("--fullscreen")
+    if zoom:
+        args.append("--zoom")
+    if stretch:
+        args.append("--stretch")
     if opengl:
         args.append("--opengl")
     if exit_on_stream_exit:
@@ -239,7 +245,9 @@ class Launcher(QObject):
             stream_name,
             console.address,
             profile=self._settings.streamProfile if self._settings else "",
-            fullscreen=bool(self._settings.fullscreen) if self._settings else False,
+            fullscreen=self._settings.windowMode == "fullscreen" if self._settings else False,
+            zoom=self._settings.windowMode == "zoom" if self._settings else False,
+            stretch=self._settings.windowMode == "stretch" if self._settings else False,
             opengl=(self._settings.renderer == "opengl") if self._settings else False,
             exit_on_stream_exit=True,
         )

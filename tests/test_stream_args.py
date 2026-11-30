@@ -39,3 +39,11 @@ def test_exit_on_stream_exit_option():
     args = build_stream_args("chiaki", "PS5", "10.0.0.5", exit_on_stream_exit=True)
     assert "--exit-app-on-stream-exit" in args
     assert args.index("--exit-app-on-stream-exit") < args.index("stream")
+
+
+def test_window_modes():
+    from vela.backend.launcher import build_stream_args
+
+    assert "--fullscreen" in build_stream_args("c", "n", "1.2.3.4", fullscreen=True)
+    assert "--zoom" in build_stream_args("c", "n", "1.2.3.4", zoom=True)
+    assert "--stretch" in build_stream_args("c", "n", "1.2.3.4", stretch=True)

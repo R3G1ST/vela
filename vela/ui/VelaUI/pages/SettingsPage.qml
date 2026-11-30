@@ -722,11 +722,21 @@ Item {
 
                             SettingRow {
                                 Layout.fillWidth: true
-                                title: qsTr("Полный экран при стриме")
-                                subtitle: qsTr("Запускать окно стрима развёрнутым")
-                                AppSwitch {
-                                    checked: App.settings.fullscreen
-                                    onToggled: App.settings.fullscreen = checked
+                                title: qsTr("Режим окна стрима")
+                                subtitle: qsTr("Как вписывать картинку в экран Mac")
+                                AppComboBox {
+                                    width: 220
+                                    model: [
+                                        qsTr("Полный экран (с полосами)"),
+                                        qsTr("Заполнить экран (обрезать)"),
+                                        qsTr("Растянуть на весь экран"),
+                                        qsTr("В окне")
+                                    ]
+                                    currentIndex: App.settings.windowMode === "zoom" ? 1
+                                                : App.settings.windowMode === "stretch" ? 2
+                                                : App.settings.windowMode === "windowed" ? 3 : 0
+                                    onActivated: (i) => App.settings.windowMode =
+                                        ["fullscreen", "zoom", "stretch", "windowed"][i]
                                 }
                             }
                             Rectangle { Layout.fillWidth: true; height: 1; color: Theme.strokeSoft }

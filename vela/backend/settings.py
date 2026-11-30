@@ -20,6 +20,7 @@ ALLOWED = {
     "language": {"system", "ru", "en"},
     "renderer": {"vulkan", "opengl", "auto"},
     "preset": {"quality", "balanced", "latency"},
+    "windowMode": {"windowed", "fullscreen", "zoom", "stretch"},
 }
 
 DEFAULTS: dict[str, Any] = {
@@ -38,6 +39,7 @@ DEFAULTS: dict[str, Any] = {
     "binaryPath": "",
     "streamProfile": "",
     "fullscreen": True,
+    "windowMode": "fullscreen",
     "language": "system",
     "theme": "dark",
     "animations": True,
@@ -290,6 +292,14 @@ class Settings(QObject):
     @streamProfile.setter
     def streamProfile(self, value: str) -> None:
         self.set("streamProfile", value.strip())
+
+    @Property(str, notify=changed)
+    def windowMode(self) -> str:
+        return self._values["windowMode"]
+
+    @windowMode.setter
+    def windowMode(self, value: str) -> None:
+        self.set("windowMode", value if value in ALLOWED["windowMode"] else "fullscreen")
 
     @Property(bool, notify=changed)
     def fullscreen(self) -> bool:
