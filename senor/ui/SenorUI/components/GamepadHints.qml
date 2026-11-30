@@ -7,10 +7,10 @@ Row {
     spacing: Theme.spaceLg
 
     readonly property var hints: [
-        { glyph: "✕", label: "Выбрать",  color: "#7FB4FF" },
-        { glyph: "○", label: "Назад",    color: "#FF8A80" },
-        { glyph: "△", label: "Настройки", color: "#8FE3B0" },
-        { glyph: "□", label: "Меню",      color: "#D7A8FF" }
+        { glyph: "✕", label: qsTr("Выбрать"),  color: "#7FB4FF" },
+        { glyph: "○", label: qsTr("Назад"),    color: "#FF8A80" },
+        { glyph: "△", label: qsTr("Настройки"), color: "#8FE3B0" },
+        { glyph: "□", label: qsTr("Меню"),      color: "#D7A8FF" }
     ]
 
     Repeater {

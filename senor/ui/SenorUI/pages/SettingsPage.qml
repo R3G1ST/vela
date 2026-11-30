@@ -185,6 +185,36 @@ Item {
                     y: Theme.spaceXl
                     spacing: Theme.spaceLg
 
+                    // --- Язык ------------------------------------------------
+                    Card {
+                        Layout.fillWidth: true
+                        visible: root.categoryIndex === 0
+                        padding: Theme.spaceLg
+                        ColumnLayout {
+                            width: parent.width
+                            spacing: Theme.spaceSm
+
+                            Text {
+                                text: qsTr("Язык интерфейса")
+                                color: Theme.text
+                                font.pixelSize: Theme.sizeH2
+                                font.weight: Font.DemiBold
+                            }
+                            Text {
+                                text: qsTr("Применяется сразу, без перезапуска")
+                                color: Theme.textDim
+                                font.pixelSize: Theme.sizeSmall
+                            }
+                            AppComboBox {
+                                width: 240
+                                model: [qsTr("Системный"), qsTr("Русский"), "English"]
+                                currentIndex: App.settings.language === "ru" ? 1
+                                            : App.settings.language === "en" ? 2 : 0
+                                onActivated: (i) => App.setLanguage(["system", "ru", "en"][i])
+                            }
+                        }
+                    }
+
                     // --- Пресеты ---------------------------------------------
                     Card {
                         Layout.fillWidth: true
@@ -468,7 +498,7 @@ Item {
                                 subtitle: qsTr("Vulkan быстрее, OpenGL совместимее")
                                 AppComboBox {
                                     width: 160
-                                    model: ["Vulkan", "OpenGL", "Авто"]
+                                    model: ["Vulkan", "OpenGL", qsTr("Авто")]
                                     currentIndex: App.settings.renderer === "opengl" ? 1
                                                 : App.settings.renderer === "auto" ? 2 : 0
                                     onActivated: (i) => App.settings.renderer = ["vulkan", "opengl", "auto"][i]

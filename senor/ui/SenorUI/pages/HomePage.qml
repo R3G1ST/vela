@@ -13,6 +13,13 @@ Item {
     signal logsClicked()
 
     readonly property var current: App.consoles.current
+
+    function statusText(status) {
+        if (status === "online") return qsTr("В сети");
+        if (status === "standby") return qsTr("Спящий режим");
+        if (status === "offline") return qsTr("Не в сети");
+        return qsTr("Неизвестно");
+    }
     readonly property bool hasCurrent: App.consoles.currentIndex >= 0
 
     ColumnLayout {
@@ -190,7 +197,7 @@ Item {
                         visible: root.hasCurrent
 
                         StatusChip {
-                            text: root.current ? root.current.statusLabel : ""
+                            text: root.current ? root.statusText(root.current.status) : ""
                             tone: root.current && root.current.status === "online" ? "success"
                                 : root.current && root.current.status === "standby" ? "warn" : "muted"
                         }

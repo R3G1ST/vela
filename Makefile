@@ -2,7 +2,7 @@ PYTHON ?= python3
 VENV ?= .venv
 BIN := $(VENV)/bin
 
-.PHONY: help venv install run test check shots lint clean
+.PHONY: help venv install run test check shots lint translations clean
 
 help:
 	@echo "make install  — создать venv и поставить зависимости"
@@ -26,6 +26,9 @@ test:
 
 shots:
 	$(BIN)/python tools/shots.py
+
+translations:
+	tools/update_translations.sh
 
 check: test shots
 

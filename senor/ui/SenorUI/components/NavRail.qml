@@ -8,10 +8,10 @@ Item {
     signal activated(int index)
 
     readonly property var model: [
-        { icon: "home",    tip: "Консоли" },
-        { icon: "play",    tip: "Стрим" },
-        { icon: "user",    tip: "PSN" },
-        { icon: "sliders", tip: "Настройки" }
+        { icon: "home",    tip: qsTr("Консоли") },
+        { icon: "play",    tip: qsTr("Стрим") },
+        { icon: "user",    tip: qsTr("PSN") },
+        { icon: "sliders", tip: qsTr("Настройки") }
     ]
 
     implicitWidth: 88

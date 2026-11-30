@@ -130,7 +130,7 @@ Item {
                                     }
                                 }
                                 StatusChip {
-                                    text: entry.demo ? qsTr("Демо") : entry.statusLabel
+                                    text: entry.demo ? qsTr("Демо") : (entry.status === "online" ? qsTr("В сети") : entry.status === "standby" ? qsTr("Спящий режим") : qsTr("Неизвестно"))
                                     tone: entry.demo ? "warn" : "success"
                                 }
                             }

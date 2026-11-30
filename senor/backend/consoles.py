@@ -6,7 +6,7 @@ import re
 import uuid
 from typing import Any, Iterable
 
-from PySide6.QtCore import QAbstractListModel, QModelIndex, Property, QObject, Qt, Signal
+from PySide6.QtCore import QAbstractListModel, QCoreApplication, QModelIndex, Property, QObject, Qt, Signal
 
 from .store import load_json, save_json
 
@@ -77,10 +77,10 @@ class Console(QObject):
     @Property(str, notify=changed)
     def statusLabel(self) -> str:
         return {
-            "online": "В сети",
-            "standby": "Спящий режим",
-            "offline": "Не в сети",
-        }.get(self._status, "Неизвестно")
+            "online": QCoreApplication.translate("backend", 'В сети'),
+            "standby": QCoreApplication.translate("backend", 'Спящий режим'),
+            "offline": QCoreApplication.translate("backend", 'Не в сети'),
+        }.get(self._status, QCoreApplication.translate("backend", 'Неизвестно'))
 
     @Property(bool, notify=changed)
     def online(self) -> bool:

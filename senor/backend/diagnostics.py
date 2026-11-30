@@ -18,14 +18,18 @@ class Diagnostics(QObject):
     @Property(str, notify=changed)
     def report(self) -> str:
         app = QCoreApplication.applicationName() or "senor"
+        label_app = QCoreApplication.translate("backend", "Приложение")
+        label_os = QCoreApplication.translate("backend", "Операционная система")
+        label_cfg = QCoreApplication.translate("backend", "Каталог конфигурации")
+        not_found = QCoreApplication.translate("backend", "не найден")
         return "\n".join(
             [
-                f"Приложение: {app}",
+                f"{label_app}: {app}",
                 f"Python: {platform.python_version()} ({sys.executable})",
                 f"PySide6/Qt: {pyside_version}",
-                f"ОС: {platform.system()} {platform.release()} ({platform.machine()})",
-                f"Каталог конфигурации: {config_dir()}",
-                f"chiaki-cli: {find_cli() or 'не найден'}",
+                f"{label_os}: {platform.system()} {platform.release()} ({platform.machine()})",
+                f"{label_cfg}: {config_dir()}",
+                f"chiaki-cli: {find_cli() or not_found}",
                 f"SENOR_CHIAKI_BIN: {os.environ.get('SENOR_CHIAKI_BIN', '') or '—'}",
             ]
         )

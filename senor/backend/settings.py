@@ -23,6 +23,7 @@ DEFAULTS: dict[str, Any] = {
     "binaryPath": "",
     "streamProfile": "",
     "fullscreen": True,
+    "language": "system",
 }
 
 
@@ -161,6 +162,14 @@ class Settings(QObject):
     @fullscreen.setter
     def fullscreen(self, value: bool) -> None:
         self.set("fullscreen", bool(value))
+
+    @Property(str, notify=changed)
+    def language(self) -> str:
+        return self._values["language"]
+
+    @language.setter
+    def language(self, value: str) -> None:
+        self.set("language", value if value in ("system", "ru", "en") else "system")
 
     @Property(bool, notify=changed)
     def mic(self) -> bool:

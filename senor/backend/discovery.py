@@ -16,7 +16,7 @@ import threading
 import time
 from typing import Any
 
-from PySide6.QtCore import Property, QObject, Signal
+from PySide6.QtCore import Property, QCoreApplication, QObject, Signal
 
 IP_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 MAC_RE = re.compile(r"\b(?:[0-9a-f]{2}:){5}[0-9a-f]{2}\b", re.IGNORECASE)
@@ -77,7 +77,7 @@ class Discovery(QObject):
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
         self._busy = False
-        self._status = "Готово к поиску"
+        self._status = QCoreApplication.translate("backend", 'Готово к поиску')
         self._demo = False
         self._result: list[dict[str, Any]] = []
         self._cancel = threading.Event()
@@ -110,7 +110,7 @@ class Discovery(QObject):
         self._busy = True
         self._demo = False
         self._cancel = threading.Event()
-        self._status = "Поиск консолей в локальной сети…"
+        self._status = QCoreApplication.translate("backend", 'Поиск консолей в локальной сети…')
         self.statusChanged.emit()
         self.started.emit()
         self._thread = threading.Thread(target=self._run, daemon=True)
@@ -130,7 +130,7 @@ class Discovery(QObject):
     def _finish_cancelled(self) -> None:
         self._result = []
         self._busy = False
-        self._status = "Поиск отменён"
+        self._status = QCoreApplication.translate("backend", 'Поиск отменён')
         self.statusChanged.emit()
         self.cancelled.emit()
 
@@ -153,21 +153,21 @@ class Discovery(QObject):
             self._result = found
             self._demo = demo
             self._status = (
-                f"Найдено консолей: {len(found)} (демо-режим: chiaki-cli не найден)"
+                QCoreApplication.translate("backend", 'Найдено консолей: %1 (демо-режим: chiaki-cli не найден)').replace("%1", str(len(found)))
                 if demo
-                else f"Найдено консолей: {len(found)}"
+                else QCoreApplication.translate("backend", 'Найдено консолей: %1').replace("%1", str(len(found)))
             )
             self._finished_ok(len(found), demo)
         except TimeoutError:
             self._result = []
             self._busy = False
-            self._status = "Поиск занял слишком много времени. Попробуйте ещё раз."
+            self._status = QCoreApplication.translate("backend", 'Поиск занял слишком много времени. Попробуйте ещё раз.')
             self.statusChanged.emit()
             self.finished.emit(0, False)
         except Exception as exc:  # pragma: no cover - защитный сценарий
             self._result = []
             self._busy = False
-            self._status = "Ошибка поиска"
+            self._status = QCoreApplication.translate("backend", 'Ошибка поиска')
             self.statusChanged.emit()
             self.failed.emit(str(exc))
         finally:

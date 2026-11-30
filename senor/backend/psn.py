@@ -10,7 +10,7 @@ import base64
 import time
 from typing import Any
 
-from PySide6.QtCore import Property, QObject, Signal
+from PySide6.QtCore import Property, QCoreApplication, QObject, Signal
 
 from .store import load_json, save_json
 
@@ -40,13 +40,13 @@ class PsnAccount(QObject):
     @Property(str, notify=changed)
     def statusLabel(self) -> str:
         if not self._token:
-            return "Не подключено"
+            return QCoreApplication.translate("backend", 'Не подключено')
         minutes = max(0, int((time.time() - self._updated_at) // 60))
         if minutes < 1:
-            return "Токен обновлён только что"
+            return QCoreApplication.translate("backend", 'Токен обновлён только что')
         if minutes < 60:
-            return f"Токен обновлён {minutes} мин назад"
-        return f"Токен обновлён {minutes // 60} ч назад"
+            return QCoreApplication.translate("backend", 'Токен обновлён %1 мин назад').replace("%1", str(minutes))
+        return QCoreApplication.translate("backend", 'Токен обновлён %1 ч назад').replace("%1", str(minutes // 60))
 
     @Property(str, notify=changed)
     def tokenPreview(self) -> str:

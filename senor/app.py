@@ -11,6 +11,7 @@ from PySide6.QtQml import QQmlApplicationEngine
 
 from .backend.app import APP_VERSION, AppController
 from .backend.logging_setup import setup_logging
+from . import i18n
 
 UI_DIR = Path(__file__).resolve().parent / "ui"
 
@@ -20,6 +21,7 @@ def create_engine(controller: AppController) -> QQmlApplicationEngine:
     # Контроллер живёт ровно столько же, сколько движок: это убирает
     # ошибки «App is null» при разрушении QML-сцены.
     controller.setParent(engine)
+    controller.attach_engine(engine)
     engine.addImportPath(str(UI_DIR))
     engine.rootContext().setContextProperty("App", controller)
     engine.load(QUrl.fromLocalFile(str(UI_DIR / "SenorUI" / "Main.qml")))
@@ -36,6 +38,7 @@ def main() -> int:
     app.setApplicationVersion(APP_VERSION)
 
     controller = AppController()
+    i18n.install(app, i18n.resolve_language(controller.settings.language))
     engine = create_engine(controller)
     if not engine.rootObjects():
         log.error("Не удалось загрузить QML-интерфейс")

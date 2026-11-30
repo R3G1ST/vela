@@ -16,6 +16,19 @@ def config_dir(monkeypatch):
     return pathlib.Path(path)
 
 
+@pytest.fixture(autouse=True)
+def reset_language():
+    """Возвращает язык в исходный после каждого теста."""
+    yield
+    from PySide6.QtCore import QCoreApplication
+
+    instance = QCoreApplication.instance()
+    if instance is not None:
+        from senor import i18n
+
+        i18n.install(instance, "ru")
+
+
 @pytest.fixture()
 def app():
     from PySide6.QtGui import QGuiApplication

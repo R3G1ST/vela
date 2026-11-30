@@ -1,7 +1,7 @@
 """Контроллер приложения: связывает QML с моделями и сервисами."""
 from __future__ import annotations
 
-from PySide6.QtCore import Property, QObject, QTimer, Signal, Slot
+from PySide6.QtCore import Property, QCoreApplication, QObject, QTimer, Signal, Slot
 
 from . import chiaki_import
 from .consoles import ConsoleListModel, is_valid_address
@@ -10,6 +10,7 @@ from .discovery import Discovery
 from .launcher import Launcher
 from .logs import Logs
 from .logging_setup import get_logger
+from .. import i18n
 from .psn import PsnAccount
 from .settings import Settings
 
@@ -31,9 +32,10 @@ class AppController(QObject):
         self._diagnostics = Diagnostics(self)
         self._logs = Logs(self)
         self._log = get_logger("senor.app")
+        self._engine = None
 
         self._discovery.finished.connect(self._on_discovery_finished)
-        self._discovery.cancelled.connect(lambda: self.toast.emit("Поиск отменён"))
+        self._discovery.cancelled.connect(lambda: self.toast.emit(QCoreApplication.translate("backend", 'Поиск отменён')))
         self._launcher.failed.connect(self.toast.emit)
         self._launcher.launched.connect(self.toast.emit)
         # Тихо подхватываем токен PSN из chiaki-ng при первом запуске.
@@ -77,27 +79,40 @@ class AppController(QObject):
     def coreAvailable(self) -> bool:
         return self._launcher.available
 
+    def attach_engine(self, engine) -> None:
+        self._engine = engine
+
+    @Slot(str)
+    def setLanguage(self, code: str) -> None:
+        self._settings.language = code
+        app = QCoreApplication.instance()
+        language = i18n.resolve_language(code)
+        i18n.install(app, language)
+        self._log.info("язык интерфейса: %s", language)
+        if self._engine is not None:
+            self._engine.retranslate()
+
     # --- действия --------------------------------------------------------
     @Slot(str, str, str, result=bool)
     def addConsole(self, name: str, model_name: str, address: str) -> bool:
         name = name.strip()
         address = address.strip()
         if not name:
-            self.toast.emit("Укажите название консоли")
+            self.toast.emit(QCoreApplication.translate("backend", 'Укажите название консоли'))
             return False
         if not is_valid_address(address):
-            self.toast.emit("Некорректный адрес: нужен IP или имя хоста")
+            self.toast.emit(QCoreApplication.translate("backend", 'Некорректный адрес: нужен IP или имя хоста'))
             return False
         normalized = address.lower()
         if normalized:
             for row in range(self._consoles.count):
                 existing = self._consoles.at(row)
                 if existing and existing.address.strip().lower() == normalized:
-                    self.toast.emit(f"Консоль с адресом {address} уже добавлена")
+                    self.toast.emit(QCoreApplication.translate("backend", 'Консоль с адресом %1 уже добавлена').replace("%1", address))
                     return False
         item = self._consoles.add(name, model_name or "PS5", address)
         self._log.info("добавлена консоль %r (%s, %s)", name, model_name, address)
-        self.toast.emit(f"Консоль «{name}» добавлена")
+        self.toast.emit(QCoreApplication.translate("backend", 'Консоль «%1» добавлена').replace("%1", name))
         self._settings.save()
         return bool(item)
 
@@ -107,7 +122,7 @@ class AppController(QObject):
         self._consoles.remove_at(row)
         self._log.info("удалена консоль row=%s", row)
         if item:
-            self.toast.emit(f"Консоль «{item.name}» удалена")
+            self.toast.emit(QCoreApplication.translate("backend", 'Консоль «%1» удалена').replace("%1", item.name))
 
     @Slot(int)
     def selectConsole(self, row: int) -> None:
@@ -120,14 +135,14 @@ class AppController(QObject):
         if item is None:
             return
         if item.status == "online":
-            self.toast.emit("Консоль уже в сети")
+            self.toast.emit(QCoreApplication.translate("backend", 'Консоль уже в сети'))
             return
         item.set_status("standby")
-        self.toast.emit(f"Отправка пакета пробуждения для «{item.name}»…")
+        self.toast.emit(QCoreApplication.translate("backend", 'Отправка пакета пробуждения для «%1»…').replace("%1", item.name))
 
         def mark_online() -> None:
             item.set_status("online")
-            self.toast.emit(f"«{item.name}» в сети")
+            self.toast.emit(QCoreApplication.translate("backend", '«%1» в сети').replace("%1", item.name))
 
         QTimer.singleShot(1400, mark_online)
 
@@ -135,14 +150,14 @@ class AppController(QObject):
     def play(self) -> None:
         item = self._consoles.current
         if item is None:
-            self.toast.emit("Добавьте консоль, чтобы начать")
+            self.toast.emit(QCoreApplication.translate("backend", 'Добавьте консоль, чтобы начать'))
             return
         if not self._launcher.binary:
-            self.toast.emit("Ядро chiaki-ng не найдено — демонстрационный режим")
+            self.toast.emit(QCoreApplication.translate("backend", 'Ядро chiaki-ng не найдено — демонстрационный режим'))
             self.streamRequested.emit()
             return
         if not item.address:
-            self.toast.emit("Укажите адрес консоли, чтобы запустить стрим")
+            self.toast.emit(QCoreApplication.translate("backend", 'Укажите адрес консоли, чтобы запустить стрим'))
             return
         self._log.info("запуск стрима: %s (%s)", item.name, item.address)
         self._launcher.launch(item)
@@ -179,17 +194,17 @@ class AppController(QObject):
         if added:
             self._consoles._save()
         if count == 0:
-            self.toast.emit("Консоли не найдены")
+            self.toast.emit(QCoreApplication.translate("backend", 'Консоли не найдены'))
         elif added:
-            self.toast.emit(f"Добавлено консолей: {added}" + (" (демо)" if demo else ""))
+            self.toast.emit(QCoreApplication.translate("backend", 'Добавлено консолей: %1').replace("%1", str(added)) + (QCoreApplication.translate("backend", ' (демо)') if demo else ""))
         else:
-            self.toast.emit("Новых консолей не найдено")
+            self.toast.emit(QCoreApplication.translate("backend", 'Новых консолей не найдено'))
 
     @Slot(result=int)
     def importFromChiaki(self) -> int:
         hosts, path = chiaki_import.load_hosts()
         if path is None:
-            self.toast.emit("Конфигурация chiaki-ng не найдена")
+            self.toast.emit(QCoreApplication.translate("backend", 'Конфигурация chiaki-ng не найдена'))
             self._log.warning("импорт: конфигурация chiaki-ng не найдена")
             return 0
 
@@ -225,9 +240,9 @@ class AppController(QObject):
             self._consoles._save()
         self._log.info("импорт из %s: добавлено %s", path, added)
         if added:
-            self.toast.emit(f"Импортировано консолей: {added}")
+            self.toast.emit(QCoreApplication.translate("backend", 'Импортировано консолей: %1').replace("%1", str(added)))
         else:
-            self.toast.emit("Новых консолей в конфигурации chiaki-ng нет")
+            self.toast.emit(QCoreApplication.translate("backend", 'Новых консолей в конфигурации chiaki-ng нет'))
         return added
 
     def _import_psn(self, quiet: bool = False) -> bool:
@@ -235,12 +250,12 @@ class AppController(QObject):
         token = (data.get("token") or "").strip()
         if path is None or not token:
             if not quiet:
-                self.toast.emit("В конфигурации chiaki-ng токен PSN не найден")
+                self.toast.emit(QCoreApplication.translate("backend", 'В конфигурации chiaki-ng токен PSN не найден'))
             return False
         self._psn.set_token(token, data.get("account_id") or "")
         self._log.info("токен PSN импортирован из %s", path)
         if not quiet:
-            self.toast.emit("Токен PSN импортирован из chiaki-ng")
+            self.toast.emit(QCoreApplication.translate("backend", 'Токен PSN импортирован из chiaki-ng'))
         return True
 
     @Slot(result=bool)
@@ -250,17 +265,17 @@ class AppController(QObject):
     @Slot(str, str)
     def setPsnToken(self, token: str, account_id: str) -> None:
         self._psn.set_token(token, account_id)
-        self.toast.emit("Токен PSN сохранён" if token.strip() else "Токен PSN очищен")
+        self.toast.emit(QCoreApplication.translate("backend", 'Токен PSN сохранён') if token.strip() else QCoreApplication.translate("backend", 'Токен PSN очищен'))
 
     @Slot()
     def clearPsn(self) -> None:
         self._psn.clear()
-        self.toast.emit("Токен PSN удалён")
+        self.toast.emit(QCoreApplication.translate("backend", 'Токен PSN удалён'))
 
     @Slot()
     def refreshPsn(self) -> None:
         self._psn.refresh()
-        self.toast.emit("Токен PSN обновлён" if self._psn.hasToken else "Сначала добавьте токен")
+        self.toast.emit(QCoreApplication.translate("backend", 'Токен PSN обновлён') if self._psn.hasToken else QCoreApplication.translate("backend", 'Сначала добавьте токен'))
 
     @Slot(result=str)
     def diagnosticsReport(self) -> str:

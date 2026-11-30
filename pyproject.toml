@@ -21,7 +21,7 @@ senor = "senor.app:main"
 include = ["senor*"]
 
 [tool.setuptools.package-data]
-senor = ["ui/**/*.qml", "ui/**/qmldir"]
+senor = ["ui/**/*.qml", "ui/**/qmldir", "translations/*.qm", "translations/*.ts"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

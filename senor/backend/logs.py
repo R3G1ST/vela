@@ -1,7 +1,7 @@
 """Просмотр логов приложения: хвост файла, фильтры, открытие каталога."""
 from __future__ import annotations
 
-from PySide6.QtCore import Property, QObject, QUrl, Signal, Slot
+from PySide6.QtCore import Property, QCoreApplication, QObject, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices
 
 from .logging_setup import log_path
@@ -68,7 +68,7 @@ class Logs(QObject):
     def content(self) -> str:
         lines = self.filtered_lines()
         if not lines:
-            return "Лог пуст или не найден по фильтру."
+            return QCoreApplication.translate("backend", 'Лог пуст или не найден по фильтру.')
         return "\n".join(lines)
 
     @Property(int, notify=changed)

@@ -12,7 +12,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from PySide6.QtCore import Property, QObject, Signal
+from PySide6.QtCore import Property, QCoreApplication, QObject, Signal
 
 from .consoles import Console
 from .settings import Settings
@@ -179,8 +179,9 @@ class Launcher(QObject):
         if compare_versions(parsed, MIN_CORE_VERSION) >= 0:
             return ""
         return (
-            f"Версия chiaki-ng {self.coreVersion} старше рекомендуемой "
-            f"{MIN_CORE_VERSION[0]}.{MIN_CORE_VERSION[1]}.{MIN_CORE_VERSION[2]}"
+            QCoreApplication.translate("backend", 'Версия chiaki-ng %1 старше рекомендуемой %2')
+            .replace("%1", self.coreVersion)
+            .replace("%2", "{}.{}.{}".format(*MIN_CORE_VERSION))
         )
 
     def refresh(self) -> None:
@@ -189,14 +190,14 @@ class Launcher(QObject):
 
     def launch(self, console: Console | None) -> bool:
         if console is None:
-            self.failed.emit("Сначала выберите консоль")
+            self.failed.emit(QCoreApplication.translate("backend", 'Сначала выберите консоль'))
             return False
         binary = self.binary
         if not binary:
-            self.failed.emit("Ядро chiaki-ng не найдено — демонстрационный режим")
+            self.failed.emit(QCoreApplication.translate("backend", 'Ядро chiaki-ng не найдено — демонстрационный режим'))
             return False
         if not console.address:
-            self.failed.emit("Укажите адрес консоли: без него chiaki-ng не запустится")
+            self.failed.emit(QCoreApplication.translate("backend", 'Укажите адрес консоли: без него chiaki-ng не запустится'))
             return False
         args = build_stream_args(
             binary,
@@ -207,12 +208,12 @@ class Launcher(QObject):
             opengl=(self._settings.renderer == "opengl") if self._settings else False,
         )
         if args is None:
-            self.failed.emit("Не удалось собрать команду запуска")
+            self.failed.emit(QCoreApplication.translate("backend", 'Не удалось собрать команду запуска'))
             return False
         try:
             subprocess.Popen(args, close_fds=True)
         except OSError as exc:
-            self.failed.emit(f"Не удалось запустить chiaki-ng: {exc}")
+            self.failed.emit(QCoreApplication.translate("backend", 'Не удалось запустить chiaki-ng: %1').replace("%1", str(exc)))
             return False
-        self.launched.emit(f"Запуск chiaki-ng для «{console.name}»")
+        self.launched.emit(QCoreApplication.translate("backend", 'Запуск chiaki-ng для «%1»').replace("%1", console.name))
         return True
