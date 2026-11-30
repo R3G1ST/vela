@@ -186,6 +186,11 @@ class Settings(QObject):
             if key in DEFAULTS:
                 self._values[key] = self._coerce(key, value)
 
+    def reset(self) -> None:
+        self._values = dict(DEFAULTS)
+        self.save()
+        self.changed.emit("reset")
+
     def as_dict(self) -> dict[str, Any]:
         return dict(self._values)
 

@@ -354,9 +354,16 @@ class AppController(QObject):
                 data.get("access_token", ""),
                 data.get("account_id", ""),
                 data.get("refresh_token", ""),
+                int(data.get("expires_in") or 0),
             )
             self._log.info("PSN: вход выполнен")
             self.toast.emit("Аккаунт PSN подключён")
+
+    @Slot()
+    def resetSettings(self) -> None:
+        self._settings.reset()
+        self._log.info("настройки сброшены к значениям по умолчанию")
+        self.toast.emit("Настройки сброшены")
 
     @Slot(str, str)
     def setPsnToken(self, token: str, account_id: str) -> None:

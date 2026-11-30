@@ -208,7 +208,7 @@ Item {
                         text: qsTr("Сбросить")
                         icon: "refresh"
                         variant: "ghost"
-                        onClicked: root.applyPreset(1)
+                        onClicked: resetDialog.open()
                     }
                     AppButton {
                         text: qsTr("Готово")

@@ -619,132 +619,162 @@
 <context>
     <name>PsnPage</name>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="15" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="38" />
         <source>Аккаунт PlayStation Network</source>
         <translation>PlayStation Network account</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="21" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="44" />
         <source>Нужен для автоматической регистрации консоли и игры вне домашней сети.</source>
         <translation>Required for automatic console registration and playing outside your home network.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="59" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="82" />
         <source>Аккаунт подключён</source>
         <translation>Account connected</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="59" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="82" />
         <source>Аккаунт не подключён</source>
         <translation>Account not connected</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="72" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="95" />
         <source>Активен</source>
         <translation>Active</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="72" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="95" />
         <source>Нет токена</source>
         <translation>No token</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="81" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="104" />
         <source>Токен доступа</source>
         <translation>Access token</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="87" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="110" />
         <source>Account ID</source>
         <translation>Account ID</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="95" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="118" />
         <source>Токен действует ограниченное время. Чтобы продлить доступ, создайте новый токен в chiaki-ng и сохраните его здесь.</source>
         <translation>The token expires after a while. To extend access, create a new token in chiaki-ng and save it here.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="106" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="129" />
         <source>Войти в PSN</source>
         <translation>Sign in to PSN</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="112" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="141" />
         <source>Добавить токен</source>
         <translation>Add token</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="117" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="146" />
         <source>Импорт из chiaki-ng</source>
         <translation>Import from chiaki-ng</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="209" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="238" />
         <source>Где взять: chiaki-ng → Settings → Config → «Login to PSN» → «Create PSN Automatic Remote Connection Token». Скопируйте токен и вставьте сюда.</source>
         <translation>Where to get it: chiaki-ng → Settings → Config → “Login to PSN” → “Create PSN Automatic Remote Connection Token”. Copy the token and paste it here.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="216" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="245" />
         <source>Токен не отправляется никуда, кроме консоли, и хранится только на этом устройстве.</source>
         <translation>The token is only sent to your console and stays on this device.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="122" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="151" />
         <source>Выйти</source>
         <translation>Sign out</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="140" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="14" />
+        <source>срок неизвестен</source>
+        <translation>expiry unknown</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="17" />
+        <source>токен истёк</source>
+        <translation>token expired</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="19" />
+        <source>истекает через %1 мин</source>
+        <translation>expires in %1 min</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="21" />
+        <source>истекает через %1 ч</source>
+        <translation>expires in %1 h</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="22" />
+        <source>истекает через %1 дн</source>
+        <translation>expires in %1 d</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="135" />
+        <source>Обновить токен</source>
+        <translation>Refresh token</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="169" />
         <source>Зачем это нужно</source>
         <translation>Why this matters</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="147" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="176" />
         <source>Автоматическая регистрация консоли по аккаунту PSN</source>
         <translation>Automatic console registration with your PSN account</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="148" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="177" />
         <source>Подключение из любой сети без проброса портов</source>
         <translation>Connect from any network without port forwarding</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="149" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="178" />
         <source>Список ваших консолей PS5 и PS4</source>
         <translation>Your PS5 and PS4 consoles</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="169" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="198" />
         <source>Токен хранится только на этом устройстве.</source>
         <translation>The token is stored on this device only.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="182" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="211" />
         <source>Токен PSN</source>
         <translation>PSN token</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="201" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="230" />
         <source>Вставьте токен Remote Play из chiaki-ng</source>
         <translation>Paste the Remote Play token from chiaki-ng</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="224" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="253" />
         <source>Токен</source>
         <translation>Token</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="238" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="267" />
         <source>Account ID (необязательно, base64)</source>
         <translation>Account ID (optional, base64)</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="253" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="282" />
         <source>Отмена</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="255" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="284" />
         <source>Сохранить</source>
         <translation>Save</translation>
     </message>
@@ -1293,124 +1323,124 @@
 <context>
     <name>backend</name>
     <message>
-        <location filename="../backend/app.py" line="43" />
+        <location filename="../backend/app.py" line="52" />
         <location filename="../backend/discovery.py" line="133" />
         <source>Поиск отменён</source>
         <translation>Scan cancelled</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="114" />
+        <location filename="../backend/app.py" line="123" />
         <source>Укажите название консоли</source>
         <translation>Enter a console name</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="117" />
+        <location filename="../backend/app.py" line="126" />
         <source>Некорректный адрес: нужен IP или имя хоста</source>
         <translation>Invalid address: an IP or host name is required</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="124" />
+        <location filename="../backend/app.py" line="133" />
         <source>Консоль с адресом %1 уже добавлена</source>
         <translation>A console with address %1 already exists</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="128" />
+        <location filename="../backend/app.py" line="137" />
         <source>Консоль «%1» добавлена</source>
         <translation>Console “%1” added</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="138" />
+        <location filename="../backend/app.py" line="147" />
         <source>Консоль «%1» удалена</source>
         <translation>Console “%1” removed</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="151" />
+        <location filename="../backend/app.py" line="160" />
         <source>Консоль уже в сети</source>
         <translation>The console is already online</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="154" />
+        <location filename="../backend/app.py" line="163" />
         <source>Отправка пакета пробуждения для «%1»…</source>
         <translation>Sending a wake-up packet to “%1”…</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="158" />
+        <location filename="../backend/app.py" line="167" />
         <source>«%1» в сети</source>
         <translation>“%1” is online</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="166" />
+        <location filename="../backend/app.py" line="175" />
         <source>Добавьте консоль, чтобы начать</source>
         <translation>Add a console to get started</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="169" />
+        <location filename="../backend/app.py" line="178" />
         <location filename="../backend/launcher.py" line="207" />
         <source>Ядро chiaki-ng не найдено — демонстрационный режим</source>
         <translation>chiaki-ng core not found — demo mode</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="173" />
+        <location filename="../backend/app.py" line="182" />
         <source>Укажите адрес консоли, чтобы запустить стрим</source>
         <translation>Enter the console address to start streaming</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="211" />
+        <location filename="../backend/app.py" line="220" />
         <source>Консоли не найдены</source>
         <translation>No consoles found</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="213" />
+        <location filename="../backend/app.py" line="222" />
         <source>Добавлено консолей: %1</source>
         <translation>Consoles added: %1</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="213" />
+        <location filename="../backend/app.py" line="222" />
         <source> (демо)</source>
         <translation> (demo)</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="215" />
+        <location filename="../backend/app.py" line="224" />
         <source>Новых консолей не найдено</source>
         <translation>No new consoles found</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="221" />
+        <location filename="../backend/app.py" line="230" />
         <source>Конфигурация chiaki-ng не найдена</source>
         <translation>chiaki-ng configuration not found</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="257" />
+        <location filename="../backend/app.py" line="266" />
         <source>Импортировано консолей: %1</source>
         <translation>Consoles imported: %1</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="259" />
+        <location filename="../backend/app.py" line="268" />
         <source>Новых консолей в конфигурации chiaki-ng нет</source>
         <translation>No new consoles in the chiaki-ng configuration</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="267" />
+        <location filename="../backend/app.py" line="276" />
         <source>В конфигурации chiaki-ng токен PSN не найден</source>
         <translation>No PSN token found in the chiaki-ng configuration</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="272" />
+        <location filename="../backend/app.py" line="281" />
         <source>Токен PSN импортирован из chiaki-ng</source>
         <translation>PSN token imported from chiaki-ng</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="303" />
+        <location filename="../backend/app.py" line="371" />
         <source>Токен PSN сохранён</source>
         <translation>PSN token saved</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="303" />
+        <location filename="../backend/app.py" line="371" />
         <source>Токен PSN очищен</source>
         <translation>PSN token cleared</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="308" />
+        <location filename="../backend/app.py" line="376" />
         <source>Токен PSN удалён</source>
         <translation>PSN token removed</translation>
     </message>
@@ -1500,22 +1530,22 @@
         <translation>The log is empty or nothing matches the filter.</translation>
     </message>
     <message>
-        <location filename="../backend/psn.py" line="44" />
+        <location filename="../backend/psn.py" line="53" />
         <source>Не подключено</source>
         <translation>Not connected</translation>
     </message>
     <message>
-        <location filename="../backend/psn.py" line="47" />
+        <location filename="../backend/psn.py" line="56" />
         <source>Токен обновлён только что</source>
         <translation>Token refreshed just now</translation>
     </message>
     <message>
-        <location filename="../backend/psn.py" line="49" />
+        <location filename="../backend/psn.py" line="58" />
         <source>Токен обновлён %1 мин назад</source>
         <translation>Token refreshed %1 min ago</translation>
     </message>
     <message>
-        <location filename="../backend/psn.py" line="50" />
+        <location filename="../backend/psn.py" line="59" />
         <source>Токен обновлён %1 ч назад</source>
         <translation>Token refreshed %1 h ago</translation>
     </message>

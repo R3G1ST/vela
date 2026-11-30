@@ -25,6 +25,7 @@ class PsnAccount(QObject):
         self._refresh_token = str(data.get("refresh_token") or "")
         self._account_id = str(data.get("account_id") or "")
         self._updated_at = float(data.get("updated_at") or 0)
+        self._expires_at = float(data.get("expires_at") or 0)
 
     @Property(bool, notify=changed)
     def hasToken(self) -> bool:
@@ -33,6 +34,10 @@ class PsnAccount(QObject):
     @Property(str, notify=changed)
     def refreshToken(self) -> str:
         return self._refresh_token
+
+    @Property(float, notify=changed)
+    def expiresAt(self) -> float:
+        return self._expires_at
 
     @Property(str, notify=changed)
     def accountId(self) -> str:
@@ -67,11 +72,18 @@ class PsnAccount(QObject):
                 "refresh_token": self._refresh_token,
                 "account_id": self._account_id,
                 "updated_at": self._updated_at,
+                "expires_at": self._expires_at,
             },
         )
         self.changed.emit()
 
-    def set_token(self, token: str, account_id: str = "", refresh_token: str = "") -> None:
+    def set_token(
+        self,
+        token: str,
+        account_id: str = "",
+        refresh_token: str = "",
+        expires_in: int = 0,
+    ) -> None:
         token = token.strip()
         self._token = token
         if refresh_token:
@@ -83,6 +95,7 @@ class PsnAccount(QObject):
             # вывести, поэтому оставляем прежний или пустой.
             self._account_id = self._account_id
         self._updated_at = time.time() if token else 0
+        self._expires_at = (time.time() + expires_in) if (token and expires_in > 0) else 0
         self._save()
 
     def update_tokens(self, access_token: str, refresh_token: str = "", expires_in: int = 0) -> None:
@@ -90,6 +103,7 @@ class PsnAccount(QObject):
         if refresh_token:
             self._refresh_token = refresh_token
         self._updated_at = time.time()
+        self._expires_at = (time.time() + expires_in) if expires_in > 0 else 0
         self._save()
 
     def clear(self) -> None:
@@ -97,6 +111,7 @@ class PsnAccount(QObject):
         self._refresh_token = ""
         self._account_id = ""
         self._updated_at = 0
+        self._expires_at = 0
         self._save()
 
     @staticmethod

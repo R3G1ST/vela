@@ -6,6 +6,29 @@ import VelaUI 1.0
 Item {
     id: root
 
+    function expiryText() {
+        if (!App.psn.hasToken)
+            return "";
+        const at = App.psn.expiresAt;
+        if (!at)
+            return qsTr("срок неизвестен");
+        const left = at - Date.now() / 1000;
+        if (left <= 0)
+            return qsTr("токен истёк");
+        if (left < 3600)
+            return qsTr("истекает через %1 мин").arg(Math.max(1, Math.round(left / 60)));
+        if (left < 86400)
+            return qsTr("истекает через %1 ч").arg(Math.round(left / 3600));
+        return qsTr("истекает через %1 дн").arg(Math.round(left / 86400));
+    }
+
+    function expiryTone() {
+        const at = App.psn.expiresAt;
+        if (!at)
+            return "muted";
+        return (at - Date.now() / 1000) < 3600 ? "warn" : "muted";
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: Theme.spaceXl
