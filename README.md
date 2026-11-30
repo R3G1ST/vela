@@ -65,6 +65,11 @@ make run       # запустить приложение
 | ![](screenshots/07-logs.png) | ![](screenshots/08-light-home.png) |
 | ![](screenshots/09-controllers.png) | |
 
+## Документация
+
+- [Руководство пользователя](docs/USER-GUIDE.md) — установка, первый запуск, стрим, настройки.
+- [Безопасность](SECURITY.md) — данные, сеть, сообщения об уязвимостях.
+
 ## Документы студии
 
 - [`docs/STUDIO.md`](docs/STUDIO.md) — роли, процесс, quality gates
