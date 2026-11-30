@@ -26,6 +26,13 @@ if [ -d "$CORE_APP" ]; then
   mkdir -p "$APP/Contents/Resources"
   rm -rf "$APP/Contents/Resources/chiaki-ng.app"
   ditto "$CORE_APP" "$APP/Contents/Resources/chiaki-ng.app"
+  CORE_PLIST="$APP/Contents/Resources/chiaki-ng.app/Contents/Info.plist"
+  if [ -f "$CORE_PLIST" ]; then
+    /usr/libexec/PlistBuddy -c "Set :CFBundleName Vela" "$CORE_PLIST" 2>/dev/null || true
+    /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Vela" "$CORE_PLIST" 2>/dev/null || true
+    cp packaging/vela.icns "$APP/Contents/Resources/chiaki-ng.app/Contents/Resources/chiaking.icns" 2>/dev/null || true
+    codesign --force --deep --sign - "$APP/Contents/Resources/chiaki-ng.app" 2>/dev/null || true
+  fi
 else
   echo "!! chiaki-ng.app не найден — сборка без встроенного ядра"
 fi
