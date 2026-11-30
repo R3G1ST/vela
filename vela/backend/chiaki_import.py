@@ -55,11 +55,23 @@ def _manual_entry(fields: dict[str, str]) -> dict[str, Any] | None:
     }
 
 
-def _registered_entry(fields: dict[str, str]) -> dict[str, Any] | None:
+def _normalize_mac(value: Any) -> str:
+    if isinstance(value, (bytes, bytearray)):
+        return bytes(value).hex().lower()
+    return str(value or "").replace(":", "").replace("-", "").strip().lower()
+
+
+def _registered_entry(fields: dict[str, Any]) -> dict[str, Any] | None:
     nickname = (fields.get("server_nickname") or "").strip()
     if not nickname:
         return None
-    return {"name": nickname, "model": "PS5", "address": "", "status": "unknown"}
+    return {
+        "name": nickname,
+        "model": "PS5",
+        "address": "",
+        "status": "unknown",
+        "mac": _normalize_mac(fields.get("server_mac")),
+    }
 
 
 def parse_ini(path: Path) -> list[dict[str, Any]]:
@@ -86,6 +98,15 @@ def parse_ini(path: Path) -> list[dict[str, Any]]:
     return result
 
 
+def _flatten(data: dict[str, Any], prefix: str = ""):
+    for key, value in data.items():
+        name = f"{prefix}{key}"
+        if isinstance(value, dict):
+            yield from _flatten(value, name + ".")
+        else:
+            yield name, value
+
+
 def _walk_plist_array(node: Any) -> list[dict[str, str]]:
     """QSettings в plist может хранить массив как список или как словарь 1..N."""
     if isinstance(node, list):
@@ -108,13 +129,29 @@ def parse_plist(path: Path) -> list[dict[str, Any]]:
     if not isinstance(data, dict):
         return []
 
-    result: list[dict[str, Any]] = []
+    # macOS QSettings пишет плоские ключи: registered_hosts.1.server_nickname.
+    grouped: dict[tuple[str, str], dict[str, Any]] = {}
+    for key, value in _flatten(data):
+        parts = key.split(".")
+        if len(parts) >= 3 and parts[0] in SECTIONS:
+            grouped.setdefault((parts[0], parts[1]), {})[parts[2]] = value
+        elif len(parts) >= 4 and parts[1] in SECTIONS:
+            grouped.setdefault((parts[1], parts[2]), {})[parts[3]] = value
+
+    # На случай вложенного plist (некоторые версии QSettings).
     for section in SECTIONS:
         for fields in _walk_plist_array(data.get(section)):
-            normalized = {str(k): str(v) for k, v in fields.items()}
-            entry = _manual_entry(normalized) if section == "manual_hosts" else _registered_entry(normalized)
-            if entry:
-                result.append(entry)
+            grouped.setdefault((section, str(len(grouped))), {}).update(fields)
+
+    result: list[dict[str, Any]] = []
+    for (section, _index), fields in grouped.items():
+        normalized = {
+            str(k): (v if isinstance(v, (bytes, bytearray)) else str(v))
+            for k, v in fields.items()
+        }
+        entry = _manual_entry(normalized) if section == "manual_hosts" else _registered_entry(normalized)
+        if entry:
+            result.append(entry)
     return result
 
 
@@ -147,13 +184,14 @@ def parse_psn_plist(path: Path) -> dict[str, str]:
         return {}
     if not isinstance(data, dict):
         return {}
-    section = data.get("settings")
-    if not isinstance(section, dict):
-        return {}
+    values: dict[str, str] = {}
+    for key, value in _flatten(data):
+        if key.startswith("settings."):
+            values[key.split(".", 1)[1]] = str(value or "")
     return {
-        "token": str(section.get("psn_auth_token", "") or ""),
-        "account_id": str(section.get("psn_account_id", "") or ""),
-        "refresh_token": str(section.get("psn_refresh_token", "") or ""),
+        "token": values.get("psn_auth_token", ""),
+        "account_id": values.get("psn_account_id", ""),
+        "refresh_token": values.get("psn_refresh_token", ""),
     }
 
 
@@ -169,10 +207,10 @@ def load_controller_ids() -> tuple[list[str], Path | None]:
                 data = plistlib.load(fh)
         except (OSError, plistlib.InvalidFileException, ValueError):
             return [], path
-        for fields in _walk_plist_array(data.get("controller_mappings") if isinstance(data, dict) else None):
-            vidpid = str(fields.get("vidpid") or "").strip()
-            if vidpid:
-                ids.append(vidpid)
+        for key, value in _flatten(data if isinstance(data, dict) else {}):
+            if key.startswith("controller_mappings.") and key.endswith(".vidpid"):
+                if str(value).strip():
+                    ids.append(str(value).strip())
         return ids, path
 
     parser = configparser.RawConfigParser(strict=False)

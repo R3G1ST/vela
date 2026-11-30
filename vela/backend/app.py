@@ -48,6 +48,13 @@ class AppController(QObject):
         if self._settings.lastConsole:
             self._consoles.select_id(self._settings.lastConsole)
 
+        self._import_chiaki_hosts(quiet=True)
+        if any(
+            not (self._consoles.at(row).address if self._consoles.at(row) else True)
+            for row in range(self._consoles.count)
+        ):
+            QTimer.singleShot(600, self.scan)
+
         self._discovery.finished.connect(self._on_discovery_finished)
         self._discovery.cancelled.connect(lambda: self.toast.emit(QCoreApplication.translate("backend", 'Поиск отменён')))
         self._launcher.failed.connect(self.toast.emit)
@@ -115,6 +122,48 @@ class AppController(QObject):
             self._engine.retranslate()
 
     # --- действия --------------------------------------------------------
+    def _import_chiaki_hosts(self, quiet: bool = False) -> int:
+        hosts, path = chiaki_import.load_hosts()
+        if path is None or not hosts:
+            return 0
+        existing_macs = {
+            (self._consoles.at(row).mac or "").lower()
+            for row in range(self._consoles.count)
+            if self._consoles.at(row)
+        }
+        existing_names = {
+            (self._consoles.at(row).chiakiName or "").lower()
+            for row in range(self._consoles.count)
+            if self._consoles.at(row)
+        }
+        added = 0
+        for host in hosts:
+            name = (host.get("name") or "").strip()
+            mac = (host.get("mac") or "").lower()
+            if not name:
+                continue
+            if (mac and mac in existing_macs) or name.lower() in existing_names:
+                continue
+            self._consoles.add(
+                name,
+                host.get("model") or "PS5",
+                host.get("address") or "",
+                host.get("status") or "unknown",
+                chiaki_name=name,
+                mac=mac,
+                save=False,
+            )
+            existing_names.add(name.lower())
+            if mac:
+                existing_macs.add(mac)
+            added += 1
+        if added:
+            self._consoles._save()
+            self._log.info("импортировано консолей из chiaki: %s", added)
+            if not quiet:
+                self.toast.emit(f"Импортировано консолей: {added}")
+        return added
+
     @Slot(str, str, str, str, result=bool)
     def addConsole(self, name: str, model_name: str, address: str, chiaki_name: str = "") -> bool:
         name = name.strip()
@@ -200,9 +249,20 @@ class AppController(QObject):
             (self._consoles.at(row).address if self._consoles.at(row) else "")
             for row in range(self._consoles.count)
         }
+        by_mac = {
+            (self._consoles.at(row).mac or "").lower(): self._consoles.at(row)
+            for row in range(self._consoles.count)
+            if self._consoles.at(row) and self._consoles.at(row).mac
+        }
         added = 0
         self._log.info("поиск завершён: найдено=%s demo=%s", count, demo)
         for entry in self._discovery.take_result():
+            mac = (entry.get("mac") or "").replace(":", "").lower()
+            if mac and mac in by_mac:
+                item = by_mac[mac]
+                item.update(address=entry.get("address", item.address), status=entry.get("status", item.status))
+                existing.add(entry.get("address", ""))
+                continue
             if entry.get("address") in existing:
                 continue
             self._consoles.add(

@@ -57,7 +57,7 @@ app = BUNDLE(
     info_plist={
         "CFBundleName": "Vela",
         "CFBundleDisplayName": "Vela",
-        "CFBundleShortVersionString": "1.1.1",
+        "CFBundleShortVersionString": "1.2.0",
         "NSHighResolutionCapable": True,
         "LSMinimumSystemVersion": "12.0",
     },

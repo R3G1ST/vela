@@ -11,10 +11,8 @@ def test_import_adds_and_dedupes(config_dir, app, tmp_path, monkeypatch):
     monkeypatch.setenv("VELA_CHIAKI_CONFIG", str(path))
 
     controller = AppController()
-    assert controller.importFromChiaki() == 2
+    # автоимпорт при старте уже подхватил консоли
     assert controller.consoles.count == 2
-
-    # повторный импорт ничего не добавляет
     assert controller.importFromChiaki() == 0
     assert controller.consoles.count == 2
 

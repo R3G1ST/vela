@@ -17,6 +17,16 @@ def config_dir(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def isolate_chiaki_config(monkeypatch):
+    """Тесты не должны читать настоящую конфигурацию chiaki пользователя."""
+    import tempfile
+
+    monkeypatch.setenv(
+        "VELA_CHIAKI_CONFIG", str(pathlib.Path(tempfile.mkdtemp()) / "none.conf")
+    )
+
+
+@pytest.fixture(autouse=True)
 def reset_language():
     """Возвращает язык в исходный после каждого теста."""
     yield
