@@ -26,6 +26,36 @@ PATH_CANDIDATES = ("chiaki-ng", "chiaki4deck", "chiaki")
 MIN_CORE_VERSION = (1, 10, 0)
 VERSION_RE = re.compile(r"(\d+)\.(\d+)(?:\.(\d+))?")
 
+# Переменные окружения, которые PyInstaller/наше Qt-приложение выставляют для
+# себя. Дочерний chiaki-ng — отдельная сборка Qt, и унаследованные пути к
+# плагинам Vela ломают его платформенный плагин и QML (SIGSEGV/SIGABRT сразу
+# после открытия окна). Поэтому перед запуском ядра их нужно убрать.
+CHILD_ENV_DROP = (
+    "QT_PLUGIN_PATH",
+    "QT_QPA_PLATFORM_PLUGIN_PATH",
+    "QT_QPA_PLATFORM",
+    "QT_QUICK_CONTROLS_STYLE",
+    "QML2_IMPORT_PATH",
+    "QML_IMPORT_PATH",
+    "QML_DISABLE_DISK_CACHE",
+    "DYLD_LIBRARY_PATH",
+    "DYLD_FRAMEWORK_PATH",
+    "DYLD_INSERT_LIBRARIES",
+    "LD_LIBRARY_PATH",
+    "PYTHONHOME",
+    "PYTHONPATH",
+    "PYTHONEXECUTABLE",
+    "__PYVENV_LAUNCHER__",
+)
+
+
+def stream_env(base: dict[str, str] | None = None) -> dict[str, str]:
+    """Окружение для дочернего ядра без следов PyInstaller и Qt Vela."""
+    env = dict(os.environ if base is None else base)
+    for key in CHILD_ENV_DROP:
+        env.pop(key, None)
+    return env
+
 
 def parse_version(text: str) -> tuple[int, int, int] | None:
     match = VERSION_RE.search(text or "")
@@ -149,6 +179,31 @@ def build_stream_args(
     return args
 
 
+def app_bundle_for(binary: str | Path) -> Path | None:
+    """Возвращает .app-бандл, внутри которого лежит бинарник, если он есть."""
+    path = Path(binary).expanduser()
+    for parent in path.parents:
+        if parent.suffix == ".app":
+            return parent
+    return None
+
+
+def open_launch_command(binary: str, args: list[str]) -> list[str] | None:
+    """Команда запуска через LaunchServices (`open`), а не прямым exec.
+
+    Прямой запуск бинарника из вложенного .app на macOS лишает процесс
+    полноценной идентичности приложения: chiaki-ng открывается обычным окном
+    с заголовком вместо полноэкранного режима (и картинка выходит
+    растянутой/обрезанной). `open` запускает бандл так же, как Finder.
+    """
+    if sys.platform != "darwin":
+        return None
+    bundle = app_bundle_for(binary)
+    if bundle is None:
+        return None
+    return ["/usr/bin/open", "-n", "-W", "-a", str(bundle), "--args", *args]
+
+
 def resolve_binary(env_value: str, custom: str, which=shutil.which,
                    exists=_is_executable_file, bundles=None, bundled=None) -> str:
     if env_value and exists(env_value):
@@ -230,6 +285,10 @@ class Launcher(QObject):
         self.changed.emit()
 
     def launch(self, console: Console | None) -> bool:
+        current = getattr(self, "_process", None)
+        if current is not None and current.poll() is None:
+            # Защита от двойного клика: второй экземпляр ядра не нужен.
+            return True
         if console is None:
             self.failed.emit(QCoreApplication.translate("backend", 'Сначала выберите консоль'))
             return False
@@ -262,18 +321,31 @@ class Launcher(QObject):
                 set_hw_decoder(self._settings.hwDecoder)
         except Exception:  # noqa: BLE001
             pass
+        open_cmd = open_launch_command(binary, args[1:])
         try:
-            proc = subprocess.Popen(
-                args,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                text=True,
-                close_fds=True,
-            )
+            if open_cmd is not None:
+                proc = subprocess.Popen(
+                    open_cmd,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    text=True,
+                    close_fds=True,
+                    env=stream_env(),
+                )
+            else:
+                proc = subprocess.Popen(
+                    args,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                    close_fds=True,
+                    env=stream_env(),
+                )
         except OSError as exc:
             self.failed.emit(QCoreApplication.translate("backend", 'Не удалось запустить chiaki-ng: %1').replace("%1", str(exc)))
             return False
         self.launched.emit(QCoreApplication.translate("backend", 'Запуск chiaki-ng для «%1»').replace("%1", stream_name))
+        self._process = proc
         self._monitor_thread = threading.Thread(target=self._watch, args=(proc,), daemon=True)
         self._monitor_thread.start()
         threading.Thread(target=self._wait_stream, args=(proc,), daemon=True).start()
@@ -281,12 +353,14 @@ class Launcher(QObject):
 
     def _wait_stream(self, proc: subprocess.Popen) -> None:
         code = proc.wait()
+        if getattr(self, "_process", None) is proc:
+            self._process = None
         self.streamFinished.emit(code)
 
     def _watch(self, proc: subprocess.Popen) -> None:
         """Ловит быстрый выход с ошибкой (например, консоль не зарегистрирована)."""
         try:
-            out, err = proc.communicate(timeout=2.5)
+            out, err = proc.communicate(timeout=3.0)
         except subprocess.TimeoutExpired:
             return
         if proc.returncode != 0:

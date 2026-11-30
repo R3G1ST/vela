@@ -84,3 +84,32 @@ def test_failed_pending_play_reports_network(config_dir, app, monkeypatch):
     controller.play()
     controller._on_discovery_finished(0, False)
     assert reports and "Диагностика сети" in reports[0]
+
+
+def test_short_stream_marks_standby_and_suggests_wake(config_dir, app):
+    controller = AppController()
+    controller._consoles.add(
+        "PS5-273", "PS5", "192.168.0.210",
+        chiaki_name="PS5-273", mac="904748845764", regist_key="edab4533",
+        save=False,
+    )
+    toasts = []
+    controller.toast.connect(toasts.append)
+    controller._stream_started_at = __import__("time").monotonic() - 2
+    controller._on_stream_finished(0)
+    assert controller.consoles.current.status == "standby"
+    assert any("Нажмите Play ещё раз" in t for t in toasts)
+    assert controller._stream_started_at == 0.0
+
+
+def test_long_stream_keeps_online_status(config_dir, app):
+    controller = AppController()
+    controller._consoles.add(
+        "PS5-273", "PS5", "192.168.0.210",
+        chiaki_name="PS5-273", mac="904748845764", regist_key="edab4533",
+        save=False,
+    )
+    controller.consoles.current.set_status("online")
+    controller._stream_started_at = __import__("time").monotonic() - 300
+    controller._on_stream_finished(0)
+    assert controller.consoles.current.status == "online"

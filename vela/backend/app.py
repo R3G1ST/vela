@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import threading
+import time
 
 from PySide6.QtCore import Property, QCoreApplication, QObject, QTimer, Signal, Slot
 
@@ -47,6 +48,7 @@ class AppController(QObject):
         self._psn_busy = False
         self._pending_play = False
         self._pending_wake_id = ""
+        self._stream_started_at = 0.0
         self._auto_scan = QTimer(self)
         self._auto_scan.setInterval(120_000)
         self._auto_scan.timeout.connect(self._auto_scan_tick)
@@ -70,6 +72,7 @@ class AppController(QObject):
         self._discovery.cancelled.connect(lambda: self.toast.emit(QCoreApplication.translate("backend", 'Поиск отменён')))
         self._launcher.failed.connect(self.toast.emit)
         self._launcher.launched.connect(self.toast.emit)
+        self._launcher.streamFinished.connect(self._on_stream_finished)
         self._launcher.streamFinished.connect(self.streamFinished.emit)
         self.wakeFinished.connect(self._on_wake_finished)
         # Тихо подхватываем токен PSN из chiaki-ng при первом запуске.
@@ -275,6 +278,7 @@ class AppController(QObject):
         self._settings.lastConsole = item.id
         self._log.info("запуск стрима: %s (%s)", item.name, item.address)
         if self._launcher.launch(item):
+            self._stream_started_at = time.monotonic()
             self.streamStarted.emit()
 
     @Slot()
@@ -445,10 +449,33 @@ class AppController(QObject):
         self._log.warning("PSN: не удалось обновить токен: %s", message)
         self.toast.emit(f"Не удалось обновить токен: {message}")
 
+    def _on_stream_finished(self, code: int) -> None:
+        """Короткий сеанс = консоль не ответила (например, была в режиме ожидания)."""
+        started = self._stream_started_at
+        self._stream_started_at = 0.0
+        if not started:
+            return
+        duration = time.monotonic() - started
+        self._log.info("стрим завершён: код %s, длительность %.1f с", code, duration)
+        if duration >= 10.0:
+            return
+        item = self._consoles.current
+        if item is None:
+            return
+        item.set_status("standby")
+        if item.registKey and item.address:
+            self.toast.emit(
+                "Консоль не ответила. Нажмите Play ещё раз — Vela разбудит её и подключится."
+            )
+        else:
+            self.toast.emit(
+                "Консоль не ответила. Проверьте, что она включена и в той же сети."
+            )
+
     def _wake_worker(self, console_id: str, address: str, regist_key: str) -> None:
         from .discovery import send_wakeup, wait_ready
 
-        self._log = get_logger("senor.app")
+        self._log = get_logger("vela.app")
         try:
             send_wakeup(address, regist_key)
             self._log.info("wake отправлен на %s", address)

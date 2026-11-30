@@ -9,6 +9,7 @@ from __future__ import annotations
 import configparser
 import os
 import plistlib
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -22,6 +23,7 @@ def candidates() -> list[Path]:
         home / ".config/Chiaki/Chiaki.conf",
         home / ".config/chiaki/chiaki.conf",
         home / ".config/Chiaki/chiaki.conf",
+        home / "Library/Preferences/com.chiaki.Chiaki.plist",
         home / "Library/Preferences/com.Chiaki.Chiaki.plist",
         home / "Library/Preferences/Chiaki.Chiaki.plist",
     ]
@@ -203,11 +205,18 @@ def parse_psn_plist(path: Path) -> dict[str, str]:
     }
 
 
-def set_hw_decoder(value: str) -> bool:
-    """Пишет настройку декодера в конфигурацию ядра (plist/INI)."""
-    path = find_config()
-    if path is None:
-        return False
+# Значения настройки Vela → значения, которые понимает ядро.
+# Пустая строка означает «только программное декодирование»:
+# ffmpegdecoder получает hw_decoder_name = NULL.
+CORE_HW_DECODER = {"none": "", "auto": "auto", "videotoolbox": "videotoolbox"}
+
+
+def core_hw_decoder(value: str) -> str:
+    return CORE_HW_DECODER.get(value, "")
+
+
+def _write_pref_file(path: Path, value: str) -> bool:
+    """Прямая запись в plist/INI — запасной путь (Linux, тесты, ошибки defaults)."""
     try:
         if path.suffix.lower() == ".plist":
             with path.open("rb") as fh:
@@ -227,6 +236,48 @@ def set_hw_decoder(value: str) -> bool:
         return True
     except (OSError, ValueError, configparser.Error):
         return False
+
+
+def _write_macos_pref(path: Path, value: str) -> bool:
+    """Пишет через `defaults`, чтобы значение попало в кэш cfprefsd.
+
+    Прямая правка plist-файла ненадёжна: cfprefsd держит копию в памяти и
+    может перезаписать файл старыми значениями до запуска ядра.
+    """
+    if sys.platform != "darwin" or path.suffix.lower() != ".plist":
+        return False
+    domain = path.stem
+    try:
+        proc = subprocess.run(
+            ["/usr/bin/defaults", "write", domain, "settings.hw_decoder", "-string", value],
+            capture_output=True,
+            timeout=5,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    if proc.returncode != 0:
+        return False
+    check = subprocess.run(
+        ["/usr/bin/defaults", "read-type", domain, "settings.hw_decoder"],
+        capture_output=True,
+        timeout=5,
+        check=False,
+    )
+    return check.returncode == 0
+
+
+def set_hw_decoder(value: str) -> bool:
+    """Пишет настройку декодера в конфигурацию ядра (plist/INI)."""
+    path = find_config()
+    if path is None:
+        return False
+    core_value = core_hw_decoder(value)
+    if os.environ.get("VELA_CHIAKI_CONFIG"):
+        return _write_pref_file(path, core_value)
+    if _write_macos_pref(path, core_value):
+        return True
+    return _write_pref_file(path, core_value)
 
 
 def load_controller_ids() -> tuple[list[str], Path | None]:
