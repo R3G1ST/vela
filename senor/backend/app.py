@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from PySide6.QtCore import Property, QObject, QTimer, Signal, Slot
 
+from . import chiaki_import
 from .consoles import ConsoleListModel, is_valid_address
 from .diagnostics import Diagnostics
 from .discovery import Discovery
@@ -174,6 +175,51 @@ class AppController(QObject):
             self.toast.emit(f"Добавлено консолей: {added}" + (" (демо)" if demo else ""))
         else:
             self.toast.emit("Новых консолей не найдено")
+
+    @Slot(result=int)
+    def importFromChiaki(self) -> int:
+        hosts, path = chiaki_import.load_hosts()
+        if path is None:
+            self.toast.emit("Конфигурация chiaki-ng не найдена")
+            self._log.warning("импорт: конфигурация chiaki-ng не найдена")
+            return 0
+
+        existing_addresses = {
+            (self._consoles.at(row).address or "").lower()
+            for row in range(self._consoles.count)
+            if self._consoles.at(row)
+        }
+        existing_names = {
+            (self._consoles.at(row).name or "").lower()
+            for row in range(self._consoles.count)
+            if self._consoles.at(row)
+        }
+        added = 0
+        for host in hosts:
+            address = (host.get("address") or "").lower()
+            name = (host.get("name") or "").lower()
+            if address and address in existing_addresses:
+                continue
+            if not address and name in existing_names:
+                continue
+            self._consoles.add(
+                host.get("name") or "PlayStation",
+                host.get("model") or "PS5",
+                host.get("address") or "",
+                host.get("status") or "unknown",
+                save=False,
+            )
+            existing_addresses.add(address)
+            existing_names.add(name)
+            added += 1
+        if added:
+            self._consoles._save()
+        self._log.info("импорт из %s: добавлено %s", path, added)
+        if added:
+            self.toast.emit(f"Импортировано консолей: {added}")
+        else:
+            self.toast.emit("Новых консолей в конфигурации chiaki-ng нет")
+        return added
 
     @Slot(str, str)
     def setPsnToken(self, token: str, account_id: str) -> None:

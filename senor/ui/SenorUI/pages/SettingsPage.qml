@@ -392,6 +392,19 @@ Item {
 
                             SettingRow {
                                 Layout.fillWidth: true
+                                title: qsTr("Импорт из chiaki-ng")
+                                subtitle: qsTr("Добавить консоли из конфигурации chiaki-ng")
+                                AppButton {
+                                    text: qsTr("Импортировать")
+                                    icon: "plus"
+                                    compact: true
+                                    onClicked: App.importFromChiaki()
+                                }
+                            }
+                            Rectangle { Layout.fillWidth: true; height: 1; color: Theme.strokeSoft }
+
+                            SettingRow {
+                                Layout.fillWidth: true
                                 title: qsTr("Zero-copy")
                                 subtitle: qsTr("Кадр минует лишние копии — минимальная задержка")
                                 AppSwitch {
