@@ -6,8 +6,47 @@ import SenorUI 1.0
 Item {
     id: root
     property int categoryIndex: 0
+    property string query: ""
     signal done()
     signal logsRequested()
+
+    readonly property var searchIndex: [
+        { cat: 0, title: qsTr("Язык интерфейса"), hint: qsTr("Общие") },
+        { cat: 0, title: qsTr("Качество стрима"), hint: qsTr("Общие") },
+        { cat: 1, title: qsTr("Битрейт"), hint: qsTr("Видео") },
+        { cat: 1, title: qsTr("Разрешение"), hint: qsTr("Видео") },
+        { cat: 1, title: qsTr("Частота кадров"), hint: qsTr("Видео") },
+        { cat: 1, title: qsTr("HDR"), hint: qsTr("Видео") },
+        { cat: 1, title: qsTr("Кодек видео"), hint: qsTr("Видео") },
+        { cat: 2, title: qsTr("Zero-copy"), hint: qsTr("Поток") },
+        { cat: 2, title: qsTr("Графический бэкенд"), hint: qsTr("Поток") },
+        { cat: 2, title: qsTr("Вертикальная синхронизация"), hint: qsTr("Поток") },
+        { cat: 2, title: qsTr("Статистика во время игры"), hint: qsTr("Поток") },
+        { cat: 2, title: qsTr("Ядро chiaki-ng"), hint: qsTr("Поток") },
+        { cat: 2, title: qsTr("Версия chiaki-ng"), hint: qsTr("Поток") },
+        { cat: 2, title: qsTr("Профиль chiaki-ng"), hint: qsTr("Поток") },
+        { cat: 2, title: qsTr("Полный экран при стриме"), hint: qsTr("Поток") },
+        { cat: 2, title: qsTr("Импорт из chiaki-ng"), hint: qsTr("Поток") },
+        { cat: 4, title: qsTr("Консоли"), hint: qsTr("Раздел") },
+        { cat: 5, title: qsTr("Клавиши"), hint: qsTr("Раздел") },
+        { cat: 6, title: qsTr("Контроллеры"), hint: qsTr("Раздел") },
+        { cat: 7, title: qsTr("Удалённая игра"), hint: qsTr("Раздел") },
+        { cat: 8, title: qsTr("Логи"), hint: qsTr("Раздел") }
+    ]
+
+    function filtered() {
+        const q = root.query.trim().toLowerCase();
+        if (q === "") return [];
+        return root.searchIndex.filter((item) =>
+            item.title.toLowerCase().indexOf(q) >= 0 ||
+            item.hint.toLowerCase().indexOf(q) >= 0);
+    }
+
+    function openResult(cat) {
+        root.categoryIndex = cat;
+        root.query = "";
+        searchField.text = "";
+    }
 
     readonly property var categories: [
         { icon: "sliders", name: qsTr("Общие") },
@@ -151,8 +190,11 @@ Item {
                     spacing: Theme.spaceMd
 
                     SearchField {
+                        id: searchField
+                        objectName: "settingsSearch"
                         Layout.preferredWidth: 320
                         placeholderText: qsTr("Поиск настроек")
+                        onTextChanged: root.query = text
                     }
                     StatusChip { text: qsTr("Изменения сохраняются автоматически"); tone: "success" }
                     Item { Layout.fillWidth: true }
@@ -188,7 +230,7 @@ Item {
                     // --- Язык ------------------------------------------------
                     Card {
                         Layout.fillWidth: true
-                        visible: root.categoryIndex === 0
+                        visible: root.query === "" && root.categoryIndex === 0
                         padding: Theme.spaceLg
                         ColumnLayout {
                             width: parent.width
@@ -215,9 +257,70 @@ Item {
                         }
                     }
 
+                    // --- Результаты поиска ------------------------------------
+                    Card {
+                        Layout.fillWidth: true
+                        visible: root.query !== ""
+                        padding: Theme.spaceLg
+                        ColumnLayout {
+                            width: parent.width
+                            spacing: Theme.spaceXs
+
+                            Text {
+                                text: qsTr("Результаты поиска")
+                                color: Theme.text
+                                font.pixelSize: Theme.sizeH2
+                                font.weight: Font.DemiBold
+                                Layout.bottomMargin: Theme.spaceXs
+                            }
+
+                            Repeater {
+                                model: root.filtered()
+                                delegate: Rectangle {
+                                    required property var modelData
+                                    Layout.fillWidth: true
+                                    height: 46
+                                    radius: Theme.radiusSm
+                                    color: hover.containsMouse ? Theme.surfaceAlt : "transparent"
+
+                                    Row {
+                                        anchors.left: parent.left
+                                        anchors.leftMargin: 10
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        spacing: 10
+                                        Icon { name: "sliders"; size: 15; color: Theme.accentHi; anchors.verticalCenter: parent.verticalCenter }
+                                        Text {
+                                            text: modelData.title
+                                            color: Theme.text
+                                            font.pixelSize: Theme.sizeBody
+                                            anchors.verticalCenter: parent.verticalCenter
+                                        }
+                                        Text {
+                                            text: modelData.hint
+                                            color: Theme.textFaint
+                                            font.pixelSize: Theme.sizeCaption
+                                            anchors.verticalCenter: parent.verticalCenter
+                                        }
+                                    }
+                                    HoverHandler { id: hover }
+                                    TapHandler { onTapped: root.openResult(modelData.cat) }
+                                }
+                            }
+
+                            Text {
+                                visible: root.filtered().length === 0
+                                text: qsTr("Ничего не найдено")
+                                color: Theme.textFaint
+                                font.pixelSize: Theme.sizeSmall
+                                Layout.topMargin: Theme.spaceSm
+                            }
+                        }
+                    }
+
                     // --- Пресеты ---------------------------------------------
                     Card {
                         Layout.fillWidth: true
+                        visible: root.query === ""
                         padding: Theme.spaceLg
                         ColumnLayout {
                             width: parent.width
@@ -295,7 +398,7 @@ Item {
                     Card {
                         Layout.fillWidth: true
                         padding: Theme.spaceLg
-                        visible: root.categoryIndex === 0 || root.categoryIndex === 1
+                        visible: root.query === "" && (root.categoryIndex === 0 || root.categoryIndex === 1)
                         ColumnLayout {
                             width: parent.width
                             spacing: 0
@@ -384,7 +487,7 @@ Item {
                     Card {
                         Layout.fillWidth: true
                         padding: Theme.spaceLg
-                        visible: root.categoryIndex === 0 || root.categoryIndex === 2
+                        visible: root.query === "" && (root.categoryIndex === 0 || root.categoryIndex === 2)
                         ColumnLayout {
                             width: parent.width
                             spacing: 0
@@ -533,7 +636,7 @@ Item {
                     Card {
                         Layout.fillWidth: true
                         padding: Theme.spaceLg
-                        visible: root.categoryIndex > 2
+                        visible: root.query === "" && root.categoryIndex > 2
                         ColumnLayout {
                             width: parent.width
                             spacing: Theme.spaceSm
