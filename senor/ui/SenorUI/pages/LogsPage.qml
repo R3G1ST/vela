@@ -118,7 +118,7 @@ Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
             radius: Theme.radiusLg
-            color: "#0B1017"
+            color: Theme.logBg
             border.width: 1
             border.color: Theme.strokeSoft
             clip: true

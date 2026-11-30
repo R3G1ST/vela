@@ -15,9 +15,9 @@ ApplicationWindow {
 
     background: Rectangle {
         gradient: Gradient {
-            GradientStop { position: 0.0; color: "#0C1219" }
+            GradientStop { position: 0.0; color: Theme.appTop }
             GradientStop { position: 0.45; color: Theme.bg }
-            GradientStop { position: 1.0; color: "#080B10" }
+            GradientStop { position: 1.0; color: Theme.appBottom }
         }
     }
 
@@ -44,6 +44,18 @@ ApplicationWindow {
 
     property int onboardingStep: 0
 
+    Component.onCompleted: Theme.mode = App.settings.theme
+
+    Connections {
+        target: App.settings
+        function onChanged(key) {
+            if (key === "theme") {
+                Theme.mode = App.settings.theme;
+                app.update();
+            }
+        }
+    }
+
     Connections {
         target: App
         function onStreamRequested() { app.show("stream"); }
@@ -57,9 +69,9 @@ ApplicationWindow {
         Rectangle {
             anchors.fill: parent
             gradient: Gradient {
-                GradientStop { position: 0.0; color: "#0C1219" }
+                GradientStop { position: 0.0; color: Theme.appTop }
                 GradientStop { position: 0.45; color: Theme.bg }
-                GradientStop { position: 1.0; color: "#080B10" }
+                GradientStop { position: 1.0; color: Theme.appBottom }
             }
         }
 

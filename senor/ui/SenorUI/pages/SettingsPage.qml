@@ -12,6 +12,7 @@ Item {
 
     readonly property var searchIndex: [
         { cat: 0, title: qsTr("Язык интерфейса"), hint: qsTr("Общие") },
+        { cat: 0, title: qsTr("Оформление"), hint: qsTr("Общие") },
         { cat: 0, title: qsTr("Качество стрима"), hint: qsTr("Общие") },
         { cat: 1, title: qsTr("Битрейт"), hint: qsTr("Видео") },
         { cat: 1, title: qsTr("Разрешение"), hint: qsTr("Видео") },
@@ -313,6 +314,36 @@ Item {
                                 color: Theme.textFaint
                                 font.pixelSize: Theme.sizeSmall
                                 Layout.topMargin: Theme.spaceSm
+                            }
+                        }
+                    }
+
+                    // --- Оформление -------------------------------------------
+                    Card {
+                        Layout.fillWidth: true
+                        visible: root.query === "" && root.categoryIndex === 0
+                        padding: Theme.spaceLg
+                        ColumnLayout {
+                            width: parent.width
+                            spacing: Theme.spaceSm
+
+                            Text {
+                                text: qsTr("Оформление")
+                                color: Theme.text
+                                font.pixelSize: Theme.sizeH2
+                                font.weight: Font.DemiBold
+                            }
+                            Text {
+                                text: qsTr("Тема применяется сразу")
+                                color: Theme.textDim
+                                font.pixelSize: Theme.sizeSmall
+                            }
+                            AppComboBox {
+                                width: 240
+                                model: [qsTr("Тёмная"), qsTr("Светлая"), "OLED"]
+                                currentIndex: App.settings.theme === "light" ? 1
+                                            : App.settings.theme === "oled" ? 2 : 0
+                                onActivated: (i) => App.settings.theme = ["dark", "light", "oled"][i]
                             }
                         }
                     }

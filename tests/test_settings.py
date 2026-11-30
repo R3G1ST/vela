@@ -34,3 +34,14 @@ def test_unknown_key_ignored(config_dir):
     settings = Settings()
     settings.set("nope", 1)
     assert "nope" not in settings.as_dict()
+
+
+def test_theme_setting(config_dir):
+    settings = Settings()
+    assert settings.theme == "dark"
+    settings.theme = "light"
+    assert settings.theme == "light"
+    settings.theme = "oled"
+    assert Settings().theme == "oled"
+    settings.theme = "neon"
+    assert settings.theme == "dark"

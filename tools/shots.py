@@ -26,13 +26,14 @@ os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
 SHOTS = ROOT / "screenshots"
 
 PAGES = [
-    ("01-home", "home", 0),
-    ("02-settings", "settings", 0),
-    ("03-stream", "stream", 0),
-    ("04-psn", "psn", 0),
-    ("05-onboarding", "onboarding", 0),
-    ("06-onboarding-step2", "onboarding", 1),
-    ("07-logs", "logs", 0),
+    ("01-home", "home", 0, "dark"),
+    ("02-settings", "settings", 0, "dark"),
+    ("03-stream", "stream", 0, "dark"),
+    ("04-psn", "psn", 0, "dark"),
+    ("05-onboarding", "onboarding", 0, "dark"),
+    ("06-onboarding-step2", "onboarding", 1, "dark"),
+    ("07-logs", "logs", 0, "dark"),
+    ("08-light-home", "home", 0, "light"),
 ]
 
 
@@ -56,7 +57,7 @@ def seed_logs() -> None:
     )
 
 
-def render_one(name: str, page: str, step: int) -> int:
+def render_one(name: str, page: str, step: int, theme: str = "dark") -> int:
     from PySide6.QtCore import QTimer
     from PySide6.QtGui import QGuiApplication
 
@@ -65,6 +66,7 @@ def render_one(name: str, page: str, step: int) -> int:
 
     app = QGuiApplication([sys.argv[0]])
     controller = AppController()
+    controller.settings.theme = theme
     if controller.consoles.count == 0:
         controller.addConsole("PlayStation 5", "PS5", "192.168.1.42")
         controller.addConsole("PlayStation 4", "PS4", "192.168.1.57")
@@ -107,15 +109,15 @@ def main() -> int:
 
     if "--one" in sys.argv:
         idx = sys.argv.index("--one")
-        name, page, step = PAGES[int(sys.argv[idx + 1])]
-        return render_one(name, page, step)
+        name, page, step, theme = PAGES[int(sys.argv[idx + 1])]
+        return render_one(name, page, step, theme)
 
     config_dir = tempfile.mkdtemp(prefix="senor-shots-")
     os.environ["SENOR_CONFIG_DIR"] = config_dir
     seed_logs()
 
     failed = []
-    for index, (name, page, step) in enumerate(PAGES):
+    for index, (name, page, step, theme) in enumerate(PAGES):
         print("shooting", name, page, flush=True)
         env = dict(os.environ)
         env["SENOR_CONFIG_DIR"] = config_dir

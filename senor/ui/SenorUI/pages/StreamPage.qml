@@ -12,9 +12,9 @@ Item {
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {
-            GradientStop { position: 0.0; color: "#0C1A2B" }
-            GradientStop { position: 0.5; color: "#12283F" }
-            GradientStop { position: 1.0; color: "#0A1119" }
+            GradientStop { position: 0.0; color: Theme.videoTop }
+            GradientStop { position: 0.5; color: Theme.videoMid }
+            GradientStop { position: 1.0; color: Theme.videoBottom }
         }
 
         Rectangle {
@@ -22,7 +22,7 @@ Item {
             width: parent.width * 0.68
             height: parent.height * 0.52
             radius: 8
-            color: "#0F2237"
+            color: Theme.videoPanel
             border.width: 1
             border.color: Theme.alpha(Theme.accent, 0.18)
 
@@ -32,21 +32,21 @@ Item {
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: root.current ? root.current.modelName : "PLAYSTATION"
-                    color: Theme.alpha(Theme.text, 0.9)
+                    color: Theme.alpha(Theme.videoText, 0.9)
                     font.pixelSize: 12
                     font.letterSpacing: 6
                 }
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: App.launcher.available ? qsTr("Изображение игры") : qsTr("Демонстрационный режим")
-                    color: Theme.alpha(Theme.text, 0.72)
+                    color: Theme.alpha(Theme.videoText, 0.72)
                     font.pixelSize: Theme.sizeTitle
                     font.weight: Font.DemiBold
                 }
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: App.settings.resolution.replace("x", " × ") + " · " + App.settings.fps + " FPS"
-                    color: Theme.alpha(Theme.text, 0.42)
+                    color: Theme.alpha(Theme.videoText, 0.42)
                     font.pixelSize: Theme.sizeSmall
                 }
                 Text {
@@ -70,7 +70,7 @@ Item {
         Rectangle {
             width: 220; height: 40
             radius: Theme.radiusMd
-            color: Theme.alpha(Theme.bg, 0.72)
+            color: Theme.alpha("#0B1017", 0.72)
             border.width: 1
             border.color: Theme.strokeSoft
             Row {
@@ -79,7 +79,7 @@ Item {
                 Icon { name: "play"; size: 14; color: Theme.success; anchors.verticalCenter: parent.verticalCenter }
                 Text {
                     text: qsTr("Идёт стрим · %1").arg(root.current ? root.current.name : "—")
-                    color: Theme.text
+                    color: Theme.videoText
                     font.pixelSize: Theme.sizeSmall
                     anchors.verticalCenter: parent.verticalCenter
                 }
@@ -89,14 +89,14 @@ Item {
         Rectangle {
             width: 250; height: 40
             radius: Theme.radiusMd
-            color: Theme.alpha(Theme.bg, 0.72)
+            color: Theme.alpha("#0B1017", 0.72)
             border.width: 1
             border.color: Theme.strokeSoft
             Row {
                 anchors.centerIn: parent
                 spacing: 16
                 Text { text: App.settings.fps + " FPS"; color: Theme.success; font.pixelSize: Theme.sizeSmall; font.weight: Font.DemiBold; anchors.verticalCenter: parent.verticalCenter }
-                Text { text: App.settings.bitrate + qsTr(" Мбит/с"); color: Theme.textDim; font.pixelSize: Theme.sizeSmall; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: App.settings.bitrate + qsTr(" Мбит/с"); color: Theme.videoTextDim; font.pixelSize: Theme.sizeSmall; anchors.verticalCenter: parent.verticalCenter }
                 Text { text: "— мс"; color: Theme.accentHi; font.pixelSize: Theme.sizeSmall; anchors.verticalCenter: parent.verticalCenter }
             }
         }
@@ -106,13 +106,13 @@ Item {
         Rectangle {
             width: 120; height: 40
             radius: Theme.radiusMd
-            color: Theme.alpha(Theme.bg, 0.72)
+            color: Theme.alpha("#0B1017", 0.72)
             border.width: 1
             border.color: Theme.strokeSoft
             Text {
                 anchors.centerIn: parent
                 text: App.settings.hdr ? "HDR · 10 bit" : "SDR · 8 bit"
-                color: Theme.textDim
+                color: Theme.videoTextDim
                 font.pixelSize: Theme.sizeSmall
             }
         }
@@ -125,7 +125,7 @@ Item {
         width: 620
         height: 76
         radius: Theme.radiusLg
-        color: Theme.alpha(Theme.bg, 0.82)
+        color: Theme.alpha("#0B1017", 0.82)
         border.width: 1
         border.color: Theme.stroke
 
@@ -160,7 +160,7 @@ Item {
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: modelData.label
-                            color: Theme.textDim
+                            color: Theme.videoTextDim
                             font.pixelSize: Theme.sizeCaption
                         }
                     }
@@ -181,7 +181,7 @@ Item {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 104
         text: qsTr("Меню стрима: L1 + R1 + L3 + R3")
-        color: Theme.alpha(Theme.text, 0.5)
+        color: Theme.alpha(Theme.videoText, 0.5)
         font.pixelSize: Theme.sizeCaption
     }
 }

@@ -577,23 +577,23 @@
     <message>
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="14" />
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="15" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="52" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="16" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="53" />
         <source>Общие</source>
         <translation>General</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="16" />
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="17" />
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="18" />
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="19" />
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="20" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="53" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="406" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="21" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="54" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="438" />
         <source>Видео</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="21" />
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="22" />
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="23" />
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="24" />
@@ -602,366 +602,388 @@
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="27" />
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="28" />
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="29" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="54" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="30" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="55" />
         <source>Поток</source>
         <translation>Stream</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="55" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="56" />
         <source>Аудио и Wi-Fi</source>
         <translation>Audio &amp; Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="30" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="56" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="31" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="57" />
         <source>Консоли</source>
         <translation>Consoles</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="30" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="15" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="331" />
+        <source>Оформление</source>
+        <translation>Appearance</translation>
+    </message>
+    <message>
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="31" />
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="32" />
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="33" />
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="34" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="35" />
         <source>Раздел</source>
         <translation>Section</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="31" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="57" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="32" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="58" />
         <source>Клавиши</source>
         <translation>Keys</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="32" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="58" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="33" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="59" />
         <source>Контроллеры</source>
         <translation>Controllers</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="33" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="59" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="34" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="60" />
         <source>Удалённая игра</source>
         <translation>Remote play</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="34" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="35" />
         <source>Логи</source>
         <translation>Logs</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="60" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="61" />
         <source>Дополнительно</source>
         <translation>Advanced</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="64" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="65" />
         <source>Качество</source>
         <translation>Quality</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="64" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="65" />
         <source>1080p · 60 FPS · 60 Мбит/с</source>
         <translation>1080p · 60 FPS · 60 Mbps</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="65" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="66" />
         <source>Баланс</source>
         <translation>Balanced</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="65" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="66" />
         <source>1080p · 60 FPS · 35 Мбит/с</source>
         <translation>1080p · 60 FPS · 35 Mbps</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="66" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="67" />
         <source>Задержка</source>
         <translation>Latency</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="66" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="67" />
         <source>720p · 60 FPS · 20 Мбит/с</source>
         <translation>720p · 60 FPS · 20 Mbps</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="105" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="106" />
         <source>Настройки</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="161" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="162" />
         <source>Версия %1</source>
         <translation>Version %1</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="195" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="197" />
         <source>Поиск настроек</source>
         <translation>Search settings</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="198" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="200" />
         <source>Изменения сохраняются автоматически</source>
         <translation>Changes are saved automatically</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="201" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="203" />
         <source>Сбросить</source>
         <translation>Reset</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="207" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="209" />
         <source>Готово</source>
         <translation>Done</translation>
     </message>
     <message>
         <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="14" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="239" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="241" />
         <source>Язык интерфейса</source>
         <translation>Interface language</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="245" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="247" />
         <source>Применяется сразу, без перезапуска</source>
         <translation>Applied immediately, no restart needed</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="251" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="253" />
         <source>Системный</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="251" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="253" />
         <source>Русский</source>
         <translation>Russian</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="15" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="329" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="16" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="361" />
         <source>Качество стрима</source>
         <translation>Stream quality</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="335" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="367" />
         <source>Выберите готовый профиль — остальные параметры подстроятся автоматически.</source>
         <translation>Choose a preset — the other settings will adjust automatically.</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="16" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="415" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="17" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="447" />
         <source>Битрейт</source>
         <translation>Bitrate</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="416" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="448" />
         <source>Больше — лучше картинка, но выше требования к сети</source>
         <translation>Higher means a better picture but more network bandwidth</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="420" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="452" />
         <source> Мбит/с</source>
         <translation> Mbps</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="17" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="437" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="18" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="469" />
         <source>Разрешение</source>
         <translation>Resolution</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="438" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="470" />
         <source>Родное разрешение консоли</source>
         <translation>The console's native resolution</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="18" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="450" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="19" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="482" />
         <source>Частота кадров</source>
         <translation>Frame rate</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="451" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="483" />
         <source>60 FPS рекомендуется для большинства игр</source>
         <translation>60 FPS is recommended for most games</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="19" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="463" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="20" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="495" />
         <source>HDR</source>
         <translation>HDR</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="464" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="496" />
         <source>Требуется HDR-дисплей и поддержка со стороны консоли</source>
         <translation>Requires an HDR display and console support</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="20" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="474" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="21" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="506" />
         <source>Кодек видео</source>
         <translation>Video codec</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="475" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="507" />
         <source>HEVC эффективнее, H.264 совместимее</source>
         <translation>HEVC is more efficient, H.264 is more compatible</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="495" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="527" />
         <source>Поток и рендеринг</source>
         <translation>Streaming and rendering</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="25" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="504" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="26" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="536" />
         <source>Ядро chiaki-ng</source>
         <translation>chiaki-ng core</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="505" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="537" />
         <source>Путь к исполняемому файлу. Пусто — автоопределение</source>
         <translation>Path to the executable. Empty means auto-detect</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="510" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="542" />
         <source>авто</source>
         <translation>auto</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="27" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="527" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="28" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="559" />
         <source>Профиль chiaki-ng</source>
         <translation>chiaki-ng profile</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="528" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="560" />
         <source>Имя профиля настроек. Пусто — профиль по умолчанию</source>
         <translation>Settings profile name. Empty means the default profile</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="533" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="565" />
         <source>по умолчанию</source>
         <translation>default</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="28" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="550" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="29" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="582" />
         <source>Полный экран при стриме</source>
         <translation>Fullscreen when streaming</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="551" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="583" />
         <source>Запускать окно стрима развёрнутым</source>
         <translation>Start the stream window in fullscreen</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="26" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="561" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="27" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="593" />
         <source>Версия chiaki-ng</source>
         <translation>chiaki-ng version</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="563" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="595" />
         <source>Ядро не найдено или версия не определена</source>
         <translation>Core not found or version unknown</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="564" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="596" />
         <source>Совместимо</source>
         <translation>Compatible</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="566" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="598" />
         <source>неизвестна</source>
         <translation>unknown</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="29" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="575" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="30" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="607" />
         <source>Импорт из chiaki-ng</source>
         <translation>Import from chiaki-ng</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="576" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="608" />
         <source>Добавить консоли из конфигурации chiaki-ng</source>
         <translation>Add consoles from the chiaki-ng configuration</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="578" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="610" />
         <source>Импортировать</source>
         <translation>Import</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="21" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="588" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="22" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="620" />
         <source>Zero-copy</source>
         <translation>Zero-copy</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="589" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="621" />
         <source>Кадр минует лишние копии — минимальная задержка</source>
         <translation>Frames skip extra copies for minimal latency</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="22" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="599" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="23" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="631" />
         <source>Графический бэкенд</source>
         <translation>Graphics backend</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="600" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="632" />
         <source>Vulkan быстрее, OpenGL совместимее</source>
         <translation>Vulkan is faster, OpenGL is more compatible</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="603" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="635" />
         <source>Авто</source>
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="23" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="613" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="24" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="645" />
         <source>Вертикальная синхронизация</source>
         <translation>Vertical sync</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="614" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="646" />
         <source>Убирает разрывы, но может добавить кадр задержки</source>
         <translation>Removes tearing but may add a frame of latency</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="24" />
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="624" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="25" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="656" />
         <source>Статистика во время игры</source>
         <translation>In-game statistics</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="269" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="271" />
         <source>Результаты поиска</source>
         <translation>Search results</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="311" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="313" />
         <source>Ничего не найдено</source>
         <translation>Nothing found</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="625" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="337" />
+        <source>Тема применяется сразу</source>
+        <translation>The theme is applied immediately</translation>
+    </message>
+    <message>
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="343" />
+        <source>Тёмная</source>
+        <translation>Dark</translation>
+    </message>
+    <message>
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="343" />
+        <source>Светлая</source>
+        <translation>Light</translation>
+    </message>
+    <message>
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="657" />
         <source>Показывать FPS, битрейт и задержку поверх видео</source>
         <translation>Show FPS, bitrate and latency over the video</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="643" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="675" />
         <source>Раздел в разработке</source>
         <translation>Section in development</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="649" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="681" />
         <source>Этот раздел появится в следующих версиях. Приоритеты и сроки — в BACKLOG.md студии.</source>
         <translation>This section is coming in a future version. Priorities and dates are in the studio's BACKLOG.md.</translation>
     </message>
     <message>
-        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="656" />
+        <location filename="../ui/SenorUI/pages/SettingsPage.qml" line="688" />
         <source>Открыть логи</source>
         <translation>Open logs</translation>
     </message>

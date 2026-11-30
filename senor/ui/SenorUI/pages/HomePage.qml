@@ -127,7 +127,7 @@ Item {
                 Layout.preferredWidth: 640
                 Layout.fillHeight: true
                 radius: Theme.radiusLg
-                color: "#0E1520"
+                color: Theme.heroBase
                 border.width: 1
                 border.color: Theme.strokeSoft
                 clip: true
@@ -136,9 +136,9 @@ Item {
                     anchors.fill: parent
                     radius: Theme.radiusLg
                     gradient: Gradient {
-                        GradientStop { position: 0.0; color: "#111C2C" }
-                        GradientStop { position: 0.55; color: "#0E1520" }
-                        GradientStop { position: 1.0; color: "#0B1017" }
+                        GradientStop { position: 0.0; color: Theme.heroTop }
+                        GradientStop { position: 0.55; color: Theme.heroBase }
+                        GradientStop { position: 1.0; color: Theme.heroBottom }
                     }
                     clip: true
 

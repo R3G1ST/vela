@@ -24,6 +24,7 @@ DEFAULTS: dict[str, Any] = {
     "streamProfile": "",
     "fullscreen": True,
     "language": "system",
+    "theme": "dark",
 }
 
 
@@ -170,6 +171,14 @@ class Settings(QObject):
     @language.setter
     def language(self, value: str) -> None:
         self.set("language", value if value in ("system", "ru", "en") else "system")
+
+    @Property(str, notify=changed)
+    def theme(self) -> str:
+        return self._values["theme"]
+
+    @theme.setter
+    def theme(self, value: str) -> None:
+        self.set("theme", value if value in ("dark", "light", "oled") else "dark")
 
     @Property(bool, notify=changed)
     def mic(self) -> bool:

@@ -44,6 +44,7 @@ make run       # запустить приложение
 - PSN: токен, Account ID, маска, статус.
 - Диагностика окружения и просмотр логов с фильтрами.
 - Поиск по настройкам с переходом в раздел.
+- Тёмная, светлая и OLED-темы.
 - Онбординг из трёх шагов, оверлей стрима (демо).
 - 63 автотеста + QML-смоук, экран логов.
 
@@ -54,6 +55,7 @@ make run       # запустить приложение
 | ![](screenshots/01-home.png) | ![](screenshots/02-settings.png) |
 | ![](screenshots/03-stream.png) | ![](screenshots/04-psn.png) |
 | ![](screenshots/05-onboarding.png) | ![](screenshots/06-onboarding-step2.png) |
+| ![](screenshots/07-logs.png) | ![](screenshots/08-light-home.png) |
 
 ## Документы студии
 
