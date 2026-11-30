@@ -12,8 +12,8 @@ def test_full_options():
         "chiaki", "Гостиная", "10.0.0.5", profile="tv", fullscreen=True, opengl=True
     )
     assert args == [
-        "chiaki", "stream", "Гостиная", "10.0.0.5",
-        "--profile", "tv", "--fullscreen", "--opengl",
+        "chiaki", "--profile", "tv", "--fullscreen", "--opengl",
+        "stream", "Гостиная", "10.0.0.5",
     ]
 
 

@@ -10,6 +10,7 @@ import plistlib
 import re
 import shutil
 import subprocess
+import threading
 from pathlib import Path
 
 from PySide6.QtCore import Property, QCoreApplication, QObject, Signal
@@ -75,14 +76,20 @@ def probe_core_version(binary: str) -> str:
 
 def bundle_candidates() -> list[Path]:
     home = Path.home()
-    return [
-        Path("/Applications/chiaki-ng.app/Contents/MacOS/chiaki-ng"),
-        home / "Applications/chiaki-ng.app/Contents/MacOS/chiaki-ng",
+    result: list[Path] = []
+    for base in (Path("/Applications"), home / "Applications"):
+        for bundle in ("chiaki-ng.app", "Chiaki.app", "chiaki4deck.app"):
+            for exe in ("chiaki", "chiaki-ng", "chiaki4deck"):
+                result.append(base / bundle / "Contents/MacOS" / exe)
+    result += [
         Path("/usr/local/bin/chiaki-ng"),
         Path("/opt/homebrew/bin/chiaki-ng"),
+        Path("/usr/local/bin/chiaki"),
+        Path("/opt/homebrew/bin/chiaki"),
         Path("C:/Program Files/chiaki-ng/chiaki-ng.exe"),
         Path("C:/Program Files (x86)/chiaki-ng/chiaki-ng.exe"),
     ]
+    return result
 
 
 def _is_executable_file(path: str | Path) -> bool:
@@ -106,13 +113,16 @@ def build_stream_args(
     address = (address or "").strip()
     if not binary or not name or not address:
         return None
-    args = [binary, "stream", name, address]
+    # chiaki-ng разбирает опции только до позиционных аргументов,
+    # поэтому --profile/--fullscreen идут первыми.
+    args = [binary]
     if profile:
         args += ["--profile", profile]
     if fullscreen:
         args.append("--fullscreen")
     if opengl:
         args.append("--opengl")
+    args += ["stream", name, address]
     return args
 
 
@@ -211,9 +221,33 @@ class Launcher(QObject):
             self.failed.emit(QCoreApplication.translate("backend", 'Не удалось собрать команду запуска'))
             return False
         try:
-            subprocess.Popen(args, close_fds=True)
+            proc = subprocess.Popen(
+                args,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                close_fds=True,
+            )
         except OSError as exc:
             self.failed.emit(QCoreApplication.translate("backend", 'Не удалось запустить chiaki-ng: %1').replace("%1", str(exc)))
             return False
         self.launched.emit(QCoreApplication.translate("backend", 'Запуск chiaki-ng для «%1»').replace("%1", console.name))
+        self._monitor_thread = threading.Thread(target=self._watch, args=(proc,), daemon=True)
+        self._monitor_thread.start()
         return True
+
+    def _watch(self, proc: subprocess.Popen) -> None:
+        """Ловит быстрый выход с ошибкой (например, консоль не зарегистрирована)."""
+        try:
+            out, err = proc.communicate(timeout=2.5)
+        except subprocess.TimeoutExpired:
+            return
+        if proc.returncode != 0:
+            lines = (err or out or "").strip().splitlines()
+            text = lines[-1] if lines else f"chiaki-ng завершился с кодом {proc.returncode}"
+            self.failed.emit(text[:300])
+
+    def wait(self, timeout: float = 3.0) -> None:
+        thread = getattr(self, "_monitor_thread", None)
+        if thread is not None:
+            thread.join(timeout)

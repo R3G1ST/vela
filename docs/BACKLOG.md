@@ -57,7 +57,7 @@
 | ID | Задача | P | Статус |
 |---|---|---|---|
 | E6-01 | PyInstaller-сборка macOS/Windows/Linux | P1 | done |
-| E6-02 | AppImage и Flatpak | P1 | ready |
+| E6-02 | AppImage и Flatpak | P1 | blocked (нужен Linux-стенд) |
 | E6-03 | Автообновление | P2 | ready |
 | E6-04 | Подпись и нотаризация macOS | P1 | ready |
 

@@ -74,6 +74,8 @@ def render_one(name: str, page: str, step: int, theme: str = "dark") -> int:
         controller.consoles.at(1).set_status("standby")
         controller.selectConsole(0)
         controller.setPsnToken("demo-token-0123456789", "aWQ6MTIzNDU2Nzg5")
+    elif controller.consoles.currentIndex < 0 and controller.consoles.count:
+        controller.selectConsole(0)
 
     engine = create_engine(controller)
     if not engine.rootObjects():
@@ -114,6 +116,11 @@ def main() -> int:
 
     config_dir = tempfile.mkdtemp(prefix="senor-shots-")
     os.environ["SENOR_CONFIG_DIR"] = config_dir
+    os.environ["SENOR_CHIAKI_CONFIG"] = str(Path(config_dir) / "no-chiaki.conf")
+    stub = Path(config_dir) / "chiaki-stub"
+    stub.write_text("#!/bin/sh\necho 'chiaki-ng 1.10.1'\n")
+    stub.chmod(0o755)
+    os.environ["SENOR_CHIAKI_BIN"] = str(stub)
     seed_logs()
 
     failed = []
@@ -121,6 +128,8 @@ def main() -> int:
         print("shooting", name, page, flush=True)
         env = dict(os.environ)
         env["SENOR_CONFIG_DIR"] = config_dir
+        env["SENOR_CHIAKI_CONFIG"] = os.environ["SENOR_CHIAKI_CONFIG"]
+        env["SENOR_CHIAKI_BIN"] = os.environ["SENOR_CHIAKI_BIN"]
         code = subprocess.run(
             [sys.executable, str(Path(__file__).resolve()), "--one", str(index)],
             env=env,

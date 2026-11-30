@@ -49,3 +49,24 @@ def test_launcher_unavailable(config_dir, monkeypatch):
     launcher = Launcher(Settings())
     assert launcher.binary == ""
     assert launcher.available is False
+
+
+def test_launch_reports_fast_failure(config_dir, tmp_path, app):
+    script = tmp_path / "chiaki-broken"
+    script.write_text("#!/bin/sh\necho 'No configuration found' >&2\nexit 1\n")
+    script.chmod(0o755)
+
+    settings = Settings()
+    settings.binaryPath = str(script)
+    launcher = Launcher(settings)
+
+    errors = []
+    launcher.failed.connect(errors.append)
+    console = type("C", (), {"name": "PS5", "address": "10.0.0.5"})()
+
+    assert launcher.launch(console) is True
+    launcher.wait(4.0)
+    from PySide6.QtCore import QCoreApplication
+
+    QCoreApplication.processEvents()
+    assert errors and "No configuration found" in errors[0]
