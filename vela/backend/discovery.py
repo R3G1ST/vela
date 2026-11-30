@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 import shutil
-import subprocess
+import socket
 import threading
 import time
 from typing import Any
@@ -23,11 +23,71 @@ MAC_RE = re.compile(r"\b(?:[0-9a-f]{2}:){5}[0-9a-f]{2}\b", re.IGNORECASE)
 
 SCAN_TIMEOUT = 8.0
 POLL_INTERVAL = 0.1
+DISCOVERY_PORT = 987
+SRCH_PACKET = b"SRCH * HTTP/1.1\ndevice-discovery-protocol-version:00030010\n"
+BROADCAST_ADDR = "255.255.255.255"
 
 DEMO_CONSOLES: list[dict[str, Any]] = [
     {"name": "PlayStation 5", "model": "PS5", "address": "192.168.1.42", "status": "online"},
     {"name": "PlayStation 4", "model": "PS4", "address": "192.168.1.57", "status": "standby"},
 ]
+
+
+def parse_response(data: bytes, address: str) -> dict[str, Any] | None:
+    """Разбирает ответ консоли на SRCH-запрос."""
+    text = data.decode("utf-8", errors="replace").replace("\r", "")
+    lines = text.split("\n")
+    if not lines or "HTTP/1.1" not in lines[0]:
+        return None
+    if " 200" in lines[0]:
+        status = "online"
+    elif " 620" in lines[0]:
+        status = "standby"
+    else:
+        status = "unknown"
+    headers: dict[str, str] = {}
+    for line in lines[1:]:
+        if ":" in line:
+            key, value = line.split(":", 1)
+            headers[key.strip().lower()] = value.strip()
+    model = "PS5" if headers.get("device-discovery-protocol-version") == "00030010" else "PS4"
+    name = headers.get("host-name") or headers.get("host-id") or address
+    return {
+        "name": name,
+        "model": model,
+        "address": address,
+        "status": status,
+        "mac": headers.get("host-id", ""),
+    }
+
+
+def broadcast_scan(timeout: float = 2.5) -> list[dict[str, Any]]:
+    """Шлёт SRCH в широковещательный адрес и собирает ответы консолей."""
+    found: dict[str, dict[str, Any]] = {}
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+        sock.bind(("", 0))
+        sock.settimeout(0.25)
+        for _ in range(3):
+            try:
+                sock.sendto(SRCH_PACKET, (BROADCAST_ADDR, DISCOVERY_PORT))
+            except OSError:
+                break
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            try:
+                data, addr = sock.recvfrom(4096)
+            except socket.timeout:
+                continue
+            except OSError:
+                break
+            item = parse_response(data, addr[0])
+            if item:
+                found[item["address"]] = item
+    finally:
+        sock.close()
+    return list(found.values())
 
 
 def parse_output(text: str) -> list[dict[str, Any]]:
@@ -136,14 +196,13 @@ class Discovery(QObject):
 
     def _run(self) -> None:
         try:
-            cli = find_cli()
             found: list[dict[str, Any]] = []
             demo = False
-            if cli:
-                found = self._discover_once(cli) or []
-                if self._cancel.is_set():
-                    self._finish_cancelled()
-                    return
+            if not self._cancel.is_set():
+                found = broadcast_scan()
+            if self._cancel.is_set():
+                self._finish_cancelled()
+                return
             if not found:
                 if self._cancel.is_set():
                     self._finish_cancelled()
@@ -177,44 +236,6 @@ class Discovery(QObject):
         self._busy = False
         self.statusChanged.emit()
         self.finished.emit(count, demo)
-
-    def _discover_once(self, cli: str) -> list[dict[str, Any]] | None:
-        """Запускает chiaki-cli discover с возможностью отмены.
-
-        Возвращает None, если поиск отменён, и бросает TimeoutError по таймауту.
-        """
-        proc = subprocess.Popen(
-            [cli, "discover"],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            text=True,
-        )
-        deadline = time.monotonic() + SCAN_TIMEOUT
-        try:
-            while proc.poll() is None:
-                if self._cancel.is_set():
-                    self._terminate(proc)
-                    return None
-                if time.monotonic() > deadline:
-                    self._terminate(proc)
-                    raise TimeoutError("chiaki-cli discover timeout")
-                time.sleep(POLL_INTERVAL)
-            output = proc.stdout.read() if proc.stdout else ""
-            return parse_output(output)
-        finally:
-            if proc.poll() is None:
-                self._terminate(proc)
-
-    @staticmethod
-    def _terminate(proc: subprocess.Popen) -> None:
-        try:
-            proc.terminate()
-            proc.wait(timeout=2)
-        except (OSError, subprocess.SubprocessError):
-            try:
-                proc.kill()
-            except OSError:
-                pass
 
     def take_result(self) -> list[dict[str, Any]]:
         result, self._result = self._result, []
