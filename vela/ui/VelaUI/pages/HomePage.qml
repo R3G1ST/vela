@@ -15,6 +15,7 @@ Item {
     signal editClicked()
 
     readonly property var current: App.consoles.current
+    property string networkInfo: ""
 
     function statusText(status) {
         if (status === "online") return qsTr("В сети");
@@ -206,9 +207,13 @@ Item {
                         visible: root.hasCurrent
 
                         StatusChip {
-                            text: root.current ? root.statusText(root.current.status) : ""
-                            tone: root.current && root.current.status === "online" ? "success"
-                                : root.current && root.current.status === "standby" ? "warn" : "muted"
+                            readonly property bool hasAddress: root.current && root.current.address !== ""
+                            text: !root.current ? ""
+                                : hasAddress ? root.statusText(root.current.status)
+                                : qsTr("Адрес не указан")
+                            tone: !hasAddress ? "muted"
+                                : root.current.status === "online" ? "success"
+                                : root.current.status === "standby" ? "warn" : "muted"
                         }
 
                         Text {
@@ -510,7 +515,7 @@ Item {
                 font.weight: Font.DemiBold
             }
             TextArea {
-                text: App.diagnostics.report
+                text: root.networkInfo !== "" ? root.networkInfo : App.diagnostics.report
                 readOnly: true
                 color: Theme.textDim
                 font.pixelSize: Theme.sizeSmall
@@ -528,6 +533,12 @@ Item {
                 Layout.fillWidth: true
                 Item { Layout.fillWidth: true }
                 AppButton { text: qsTr("Логи"); icon: "info"; variant: "ghost"; onClicked: { diagnosticsDialog.close(); root.logsClicked(); } }
+                AppButton {
+                    text: qsTr("Проверить сеть")
+                    icon: "wifi"
+                    variant: "ghost"
+                    onClicked: root.networkInfo = App.networkReport()
+                }
                 AppButton {
                     text: qsTr("Настройки сети")
                     icon: "wifi"

@@ -445,6 +445,12 @@ class AppController(QObject):
             self.toast.emit("Аккаунт PSN подключён")
 
     @Slot(result=str)
+    def networkReport(self) -> str:
+        from .netcheck import build_report
+
+        return build_report(self._consoles)
+
+    @Slot(result=str)
     def exportDiagnostics(self) -> str:
         path = self._diagnostics.exportArchive()
         self.toast.emit(f"Отчёт сохранён: {path}")
