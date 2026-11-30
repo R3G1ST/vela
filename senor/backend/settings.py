@@ -20,6 +20,7 @@ DEFAULTS: dict[str, Any] = {
     "hideCursor": True,
     "mic": False,
     "rememberWindow": True,
+    "binaryPath": "",
 }
 
 
@@ -134,6 +135,14 @@ class Settings(QObject):
     @hideCursor.setter
     def hideCursor(self, value: bool) -> None:
         self.set("hideCursor", bool(value))
+
+    @Property(str, notify=changed)
+    def binaryPath(self) -> str:
+        return self._values["binaryPath"]
+
+    @binaryPath.setter
+    def binaryPath(self, value: str) -> None:
+        self.set("binaryPath", value.strip())
 
     @Property(bool, notify=changed)
     def mic(self) -> bool:

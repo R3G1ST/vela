@@ -369,6 +369,29 @@ Item {
 
                             SettingRow {
                                 Layout.fillWidth: true
+                                title: qsTr("Ядро chiaki-ng")
+                                subtitle: qsTr("Путь к исполняемому файлу. Пусто — автоопределение")
+                                TextField {
+                                    id: binaryField
+                                    width: 260
+                                    text: App.settings.binaryPath
+                                    placeholderText: qsTr("авто")
+                                    color: Theme.text
+                                    placeholderTextColor: Theme.textFaint
+                                    font.pixelSize: Theme.sizeSmall
+                                    onEditingFinished: App.settings.binaryPath = text
+                                    background: Rectangle {
+                                        radius: Theme.radiusSm
+                                        color: Theme.surfaceAlt
+                                        border.width: 1
+                                        border.color: binaryField.activeFocus ? Theme.accent : Theme.strokeSoft
+                                    }
+                                }
+                            }
+                            Rectangle { Layout.fillWidth: true; height: 1; color: Theme.strokeSoft }
+
+                            SettingRow {
+                                Layout.fillWidth: true
                                 title: qsTr("Zero-copy")
                                 subtitle: qsTr("Кадр минует лишние копии — минимальная задержка")
                                 AppSwitch {

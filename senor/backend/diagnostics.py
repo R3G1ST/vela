@@ -1,6 +1,7 @@
 """Диагностика: сведения об окружении и путях конфигурации."""
 from __future__ import annotations
 
+import os
 import platform
 import sys
 
@@ -25,6 +26,7 @@ class Diagnostics(QObject):
                 f"ОС: {platform.system()} {platform.release()} ({platform.machine()})",
                 f"Каталог конфигурации: {config_dir()}",
                 f"chiaki-cli: {find_cli() or 'не найден'}",
+                f"SENOR_CHIAKI_BIN: {os.environ.get('SENOR_CHIAKI_BIN', '') or '—'}",
             ]
         )
 

@@ -26,7 +26,7 @@ class AppController(QObject):
         self._settings = Settings(self)
         self._discovery = Discovery(self)
         self._psn = PsnAccount(self)
-        self._launcher = Launcher(self)
+        self._launcher = Launcher(self._settings, self)
         self._diagnostics = Diagnostics(self)
         self._logs = Logs(self)
         self._log = get_logger("senor.app")
