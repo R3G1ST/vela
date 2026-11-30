@@ -188,7 +188,7 @@ def describe_error(exc: Exception) -> str:
     return str(exc)
 
 
-class PsnLoginDialog:  # создаётся лениво, чтобы не тянуть QtWebEngine в тесты
+class PsnLoginDialog:  # pragma: no cover - GUI/WebEngine, проверяется вручную
     """Диалог входа: встроенный браузер, ручная вставка URL, системный браузер."""
 
     def __init__(self, parent=None) -> None:
