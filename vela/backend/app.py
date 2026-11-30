@@ -452,6 +452,15 @@ class AppController(QObject):
         return path
 
     @Slot()
+    def openLocalNetworkSettings(self) -> None:
+        from PySide6.QtCore import QUrl
+        from PySide6.QtGui import QDesktopServices
+
+        QDesktopServices.openUrl(
+            QUrl("x-apple.systempreferences:com.apple.preference.security?Privacy_LocalNetwork")
+        )
+
+    @Slot()
     def openChiaki(self) -> None:
         binary = self._launcher.binary
         if not binary:

@@ -529,6 +529,12 @@ Item {
                 Item { Layout.fillWidth: true }
                 AppButton { text: qsTr("Логи"); icon: "info"; variant: "ghost"; onClicked: { diagnosticsDialog.close(); root.logsClicked(); } }
                 AppButton {
+                    text: qsTr("Настройки сети")
+                    icon: "wifi"
+                    variant: "ghost"
+                    onClicked: { App.openLocalNetworkSettings(); diagnosticsDialog.close(); }
+                }
+                AppButton {
                     text: qsTr("Экспорт отчёта")
                     icon: "exit"
                     variant: "primary"

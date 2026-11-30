@@ -24,7 +24,7 @@ MAC_RE = re.compile(r"\b(?:[0-9a-f]{2}:){5}[0-9a-f]{2}\b", re.IGNORECASE)
 SCAN_TIMEOUT = 8.0
 POLL_INTERVAL = 0.1
 DISCOVERY_PORT = 987
-SRCH_PACKET = b"SRCH * HTTP/1.1\ndevice-discovery-protocol-version:00030010\n"
+SRCH_PACKET = b"SRCH * HTTP/1.1\ndevice-discovery-protocol-version:00030010\n\x00"
 BROADCAST_ADDR = "255.255.255.255"
 
 
@@ -56,19 +56,41 @@ def parse_response(data: bytes, address: str) -> dict[str, Any] | None:
     }
 
 
+def broadcast_targets() -> list[str]:
+    """Направленные broadcast-адреса интерфейсов (255.255.255.255 часто
+    недоступен на macOS/Wi-Fi)."""
+    targets: list[str] = []
+    try:
+        import subprocess
+
+        output = subprocess.run(["ifconfig"], capture_output=True, text=True, timeout=2).stdout
+        for line in output.splitlines():
+            if "broadcast" in line and "inet " in line:
+                parts = line.split()
+                for i, part in enumerate(parts):
+                    if part == "broadcast" and i + 1 < len(parts):
+                        targets.append(parts[i + 1])
+    except (OSError, subprocess.SubprocessError):
+        pass
+    if BROADCAST_ADDR not in targets:
+        targets.append(BROADCAST_ADDR)
+    return targets
+
+
 def broadcast_scan(timeout: float = 2.5) -> list[dict[str, Any]]:
-    """Шлёт SRCH в широковещательный адрес и собирает ответы консолей."""
+    """Шлёт SRCH в широковещательные адреса и собирает ответы консолей."""
     found: dict[str, dict[str, Any]] = {}
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
         sock.bind(("", 0))
         sock.settimeout(0.25)
-        for _ in range(3):
-            try:
-                sock.sendto(SRCH_PACKET, (BROADCAST_ADDR, DISCOVERY_PORT))
-            except OSError:
-                break
+        for target in broadcast_targets():
+            for _ in range(3):
+                try:
+                    sock.sendto(SRCH_PACKET, (target, DISCOVERY_PORT))
+                except OSError:
+                    continue
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             try:
@@ -77,6 +99,8 @@ def broadcast_scan(timeout: float = 2.5) -> list[dict[str, Any]]:
                 continue
             except OSError:
                 break
+            if data.startswith(b"SRCH"):
+                continue
             item = parse_response(data, addr[0])
             if item:
                 found[item["address"]] = item
@@ -203,7 +227,7 @@ class Discovery(QObject):
             self._status = (
                 QCoreApplication.translate("backend", 'Найдено консолей: %1').replace("%1", str(len(found)))
                 if found
-                else QCoreApplication.translate("backend", 'Консоли не найдены. Проверьте, что консоль включена и в той же сети.')
+                else QCoreApplication.translate("backend", 'Консоли не найдены. Проверьте, что консоль включена, в той же сети и у Vela есть доступ к локальной сети.')
             )
             self._finished_ok(len(found), False)
         except TimeoutError:
