@@ -459,16 +459,29 @@ Item {
                                 Keys.onEnterPressed: triggerAction()
                                 Keys.onSpacePressed: triggerAction()
                                 function triggerAction() {
-                                    if (index === 0) App.scan();
-                                    else if (index === 1) diagnosticsDialog.open();
-                                    else if (index === 3) root.logsClicked();
+                                    if (index === 0) {
+                                        root.networkInfo = App.networkReport();
+                                        diagnosticsDialog.open();
+                                    } else if (index === 1) {
+                                        root.networkInfo = "";
+                                        diagnosticsDialog.open();
+                                    } else if (index === 3) {
+                                        root.logsClicked();
+                                    }
                                 }
                                 TapHandler {
                                     onTapped: {
-                                        if (index === 0) App.scan();
-                                        else if (index === 1) diagnosticsDialog.open();
-                                        else if (index === 2) root.controllersClicked();
-                                        else if (index === 3) root.logsClicked();
+                                        if (index === 0) {
+                                            root.networkInfo = App.networkReport();
+                                            diagnosticsDialog.open();
+                                        } else if (index === 1) {
+                                            root.networkInfo = "";
+                                            diagnosticsDialog.open();
+                                        } else if (index === 2) {
+                                            root.controllersClicked();
+                                        } else if (index === 3) {
+                                            root.logsClicked();
+                                        }
                                     }
                                 }
                             }
