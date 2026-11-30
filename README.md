@@ -6,14 +6,21 @@ Vela отвечает за опыт.
 
 ![Главный экран](screenshots/01-home.png)
 
-## Скачать
+## Установка (рекомендуется)
 
-**[Релиз 1.0.2 для macOS](https://github.com/R3G1ST/vela/releases/latest)**
+```bash
+curl -fsSL -o /tmp/vela-install.sh https://raw.githubusercontent.com/R3G1ST/vela/main/install.sh
+bash /tmp/vela-install.sh
+```
 
-- `Vela-1.0.2.dmg` — перетащите Vela в Applications;
-- `Vela-1.0.2.pkg` — установщик.
+Скрипт сам находит последний релиз, ставит пакет с `-allowUntrusted`,
+снимает карантин, подписывает ad-hoc и запускает Vela. Пароль администратора
+нужен только для установки.
 
-Сборка не подписана: при первом запуске — правый клик → **Открыть**.
+Альтернативы: [релизы](https://github.com/R3G1ST/vela/releases/latest) —
+`.pkg` (установщик) или `.dmg` (перетащить в Applications). Подробности и
+обход Gatekeeper — в [руководстве](docs/USER-GUIDE.md).
+
 Для стрима нужен установленный [chiaki-ng](https://github.com/chiaki-ng/chiaki-ng).
 
 ## Статус

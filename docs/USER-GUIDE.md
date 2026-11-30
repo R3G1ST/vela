@@ -6,45 +6,46 @@ Vela — современный интерфейс Remote Play для PlayStatio
 
 ## Установка (macOS)
 
-1. Скачайте `Vela-<версия>.dmg` со страницы релизов.
-2. Откройте образ и перетащите **Vela** в `Applications`.
-   Либо установите `Vela-<версия>.pkg`.
-3. Сборка не подписана, поэтому macOS блокирует первый запуск.
-   В DMG есть **«Vela — установить и открыть.command»** — запустите его
-   (правый клик → «Открыть»), он скопирует приложение в Applications,
-   снимет карантин и откроет Vela. PKG делает это автоматически.
+### Рекомендуемый способ — одной командой
 
-   Вручную:
-   ```bash
-   xattr -dr com.apple.quarantine /Applications/Vela.app
-   open /Applications/Vela.app
-   ```
-   Либо: попробуйте открыть Vela, затем Системные настройки →
-   Конфиденциальность и безопасность → «Всё равно открыть».
+```bash
+curl -fsSL -o /tmp/vela-install.sh https://raw.githubusercontent.com/R3G1ST/vela/main/install.sh
+bash /tmp/vela-install.sh
+```
 
-   **Если не помогает ничего из этого**, установите пакет с флагом
-   недоверенного источника и снимите карантин вручную:
+Скрипт сам скачивает последний релиз, устанавливает его с
+`-allowUntrusted`, снимает карантин, подписывает ad-hoc и запускает Vela.
+Пароль администратора нужен только на время установки.
 
-   ```bash
-   sudo installer -pkg ~/Downloads/Vela-1.0.2.pkg -target / -allowUntrusted
-   sudo xattr -cr /Applications/Vela.app
-   sudo codesign --force --deep --sign - /Applications/Vela.app
-   open /Applications/Vela.app
-   ```
+### Вручную
 
-   Крайний случай — запуск бинарника напрямую, минуя LaunchServices:
+```bash
+VERSION=$(curl -fsSL https://api.github.com/repos/R3G1ST/vela/releases/latest \
+  | python3 -c 'import sys,json; print(json.load(sys.stdin)["tag_name"].lstrip("v"))')
+curl -L -o /tmp/Vela.pkg \
+  "https://github.com/R3G1ST/vela/releases/download/v${VERSION}/Vela-${VERSION}.pkg"
+sudo installer -pkg /tmp/Vela.pkg -target / -allowUntrusted
+sudo xattr -cr /Applications/Vela.app
+sudo codesign --force --deep --sign - /Applications/Vela.app
+open /Applications/Vela.app
+```
 
-   ```bash
-   /Applications/Vela.app/Contents/MacOS/Vela
-   ```
+### Через DMG/PKG
 
-   В DMG для этого лежит **«Vela — запустить.command»**.
+1. Скачайте `Vela-<версия>.pkg` или `.dmg` со страницы релизов.
+2. PKG устанавливается двойным щелчком (если система блокирует —
+   правый клик → «Открыть»).
+3. В DMG: перетащите Vela в Applications либо запустите
+   «Vela — установить и открыть.command».
 
-   Полностью отключить Gatekeeper (не рекомендуется, влияет на всю
-   систему): `sudo spctl --master-disable`.
+Если macOS пишет «не удаётся проверить приложение», используйте команды
+из раздела «Рекомендуемый способ» — они работают надёжнее всего.
 
-Скачивайте только с официальной страницы релизов — сторонние сборки
-могут быть изменены.
+Крайний случай — прямой запуск бинарника:
+
+```bash
+/Applications/Vela.app/Contents/MacOS/Vela
+```
 
 ## Первый запуск
 

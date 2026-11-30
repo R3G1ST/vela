@@ -52,6 +52,18 @@ VELA_CONFIG_DIR=/tmp/vela-check QT_QPA_PLATFORM=offscreen \
 `packaging/vela.spec` (`CFBundleShortVersionString`) — синхронизировать при
 релизе.
 
+## Публикация релиза
+
+Тело релиза генерируется из шаблона `docs/RELEASE-NOTES-TEMPLATE.md`
+(подставляются версия и раздел CHANGELOG):
+
+```bash
+python tools/release_body.py 1.0.3 > /tmp/body.json
+```
+
+Затем — тег, push и создание релиза с артефактами. В теле релиза всегда
+первым идёт установка через `install.sh` — она не зависит от версии.
+
 ## GitHub Release
 
 Тег `v1.0.0` запускает `.github/workflows/release.yml`: тесты, сборка

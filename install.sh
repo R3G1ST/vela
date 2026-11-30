@@ -1,31 +1,48 @@
 #!/bin/bash
-# Установка Vela на macOS с обходом Gatekeeper.
-# Использование:
-#   ./install.sh                 # поставить локальный dist/Vela-*.pkg
-#   ./install.sh /path/Vela.pkg  # конкретный пакет
-set -u
+# Установка Vela на macOS (рекомендуемый способ).
+#
+#   curl -fsSL -o /tmp/vela-install.sh https://raw.githubusercontent.com/R3G1ST/vela/main/install.sh
+#   bash /tmp/vela-install.sh
+#
+# Скрипт сам находит последний релиз, ставит пакет с -allowUntrusted,
+# снимает карантин, подписывает ad-hoc и запускает приложение.
+#
+# Можно указать версию явно:  bash install.sh 1.0.2
+set -euo pipefail
 
+REPO="R3G1ST/vela"
 APP="/Applications/Vela.app"
-PKG="${1:-}"
-
-if [ -z "$PKG" ]; then
-  PKG=$(ls -t dist/Vela-*.pkg 2>/dev/null | head -1)
-fi
+VERSION="${1:-}"
 
 echo "== Vela installer =="
 
-if [ -n "$PKG" ] && [ -f "$PKG" ]; then
-  echo "Пакет: $PKG"
-  echo "Устанавливаю (может потребоваться пароль администратора)…"
-  sudo installer -pkg "$PKG" -target / -allowUntrusted || {
-    echo "installer не смог установить пакет"; exit 1;
-  }
-else
-  echo "Пакет не найден рядом. Если Vela уже установлена — продолжаю."
+if [ -z "$VERSION" ]; then
+  echo "Ищу последний релиз…"
+  VERSION=$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" \
+    | python3 -c 'import sys, json; print(json.load(sys.stdin)["tag_name"].lstrip("v"))')
 fi
 
+if [ -z "$VERSION" ]; then
+  echo "Не удалось определить версию. Укажите её: bash install.sh 1.0.2" >&2
+  exit 1
+fi
+
+PKG="/tmp/Vela-${VERSION}.pkg"
+URL="https://github.com/$REPO/releases/download/v${VERSION}/Vela-${VERSION}.pkg"
+
+echo "Версия: $VERSION"
+if [ "${VELA_DRY_RUN:-0}" = "1" ]; then
+  echo "dry-run: $URL"
+  exit 0
+fi
+echo "Скачиваю: $URL"
+curl -fL --retry 3 -o "$PKG" "$URL"
+
+echo "Устанавливаю (потребуется пароль администратора)…"
+sudo installer -pkg "$PKG" -target / -allowUntrusted
+
 if [ ! -d "$APP" ]; then
-  echo "Не нахожу $APP. Укажите путь к Vela.app вручную." >&2
+  echo "Установка не удалась: $APP не найден" >&2
   exit 1
 fi
 
@@ -35,11 +52,8 @@ sudo xattr -cr "$APP" 2>/dev/null || true
 echo "Подписываю ad-hoc…"
 sudo codesign --force --deep --sign - "$APP" 2>/dev/null || true
 
-echo "Проверка подписи:"
-codesign --verify --deep --strict "$APP" && echo "  подпись целостна"
-
-echo "Запускаю Vela…"
-if ! open "$APP" 2>/dev/null; then
+echo "Готово. Запускаю Vela…"
+if ! open "$APP"; then
   echo "LaunchServices заблокировал запуск — запускаю бинарник напрямую."
   "$APP/Contents/MacOS/Vela" &
 fi
