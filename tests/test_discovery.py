@@ -91,3 +91,39 @@ def test_cancel_when_idle_is_noop():
     service = discovery.Discovery()
     service.cancel()
     assert service.busy is False
+
+
+def test_broadcast_scan_collects(monkeypatch):
+    import socket as real_socket
+
+    class FakeSock:
+        def __init__(self, *args, **kwargs):
+            self.responses = [
+                (b"HTTP/1.1 200 OK\nhost-name: PS5\n", ("192.168.1.50", 987)),
+                (b"HTTP/1.1 200 OK\nhost-name: PS5\n", ("192.168.1.50", 987)),
+            ]
+
+        def setsockopt(self, *args):
+            pass
+
+        def bind(self, *args):
+            pass
+
+        def settimeout(self, *args):
+            pass
+
+        def sendto(self, *args):
+            return len(args[0])
+
+        def recvfrom(self, size):
+            if self.responses:
+                return self.responses.pop(0)
+            raise real_socket.timeout()
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(discovery.socket, "socket", lambda *a, **k: FakeSock())
+    result = discovery.broadcast_scan(timeout=0.05)
+    assert len(result) == 1
+    assert result[0]["address"] == "192.168.1.50"
