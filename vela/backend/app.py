@@ -249,6 +249,10 @@ class AppController(QObject):
             return
         if item.status != "online" and item.registKey and item.address:
             self._pending_wake_id = item.id
+            self._log.info(
+                "пробуждение: %s (%s), ключ %s, статус %s",
+                item.name, item.address, item.registKey, item.status,
+            )
             self.toast.emit("Бужу консоль…")
             threading.Thread(
                 target=self._wake_worker,
@@ -444,10 +448,14 @@ class AppController(QObject):
     def _wake_worker(self, console_id: str, address: str, regist_key: str) -> None:
         from .discovery import send_wakeup, wait_ready
 
+        self._log = get_logger("senor.app")
         try:
             send_wakeup(address, regist_key)
+            self._log.info("wake отправлен на %s", address)
             ok = wait_ready(address, timeout=25.0)
-        except Exception:  # noqa: BLE001
+            self._log.info("wake результат для %s: %s", address, ok)
+        except Exception as exc:  # noqa: BLE001
+            self._log.warning("wake ошибка: %s", exc)
             ok = False
         self.wakeFinished.emit(console_id, ok)
 
