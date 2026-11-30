@@ -345,6 +345,18 @@ Item {
                                             : App.settings.theme === "oled" ? 2 : 0
                                 onActivated: (i) => App.settings.theme = ["dark", "light", "oled"][i]
                             }
+
+                            Rectangle { Layout.fillWidth: true; height: 1; color: Theme.strokeSoft; Layout.topMargin: Theme.spaceXs }
+
+                            SettingRow {
+                                Layout.fillWidth: true
+                                title: qsTr("Анимации интерфейса")
+                                subtitle: qsTr("Плавные переходы и подсветка загрузки")
+                                AppSwitch {
+                                    checked: App.settings.animations
+                                    onToggled: App.settings.animations = checked
+                                }
+                            }
                         }
                     }
 

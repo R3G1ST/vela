@@ -100,6 +100,35 @@ ApplicationWindow {
     }
 
     property int onboardingStep: 0
+    property real pageOpacity: 1
+    property real pageOffset: 0
+
+    onPageChanged: {
+        if (!App.settings.animations)
+            return;
+        app.pageOpacity = 0;
+        app.pageOffset = 8;
+        pageFade.restart();
+        pageRise.restart();
+    }
+
+    NumberAnimation {
+        id: pageFade
+        target: app
+        property: "pageOpacity"
+        to: 1
+        duration: 200
+        easing.type: Easing.OutCubic
+    }
+
+    NumberAnimation {
+        id: pageRise
+        target: app
+        property: "pageOffset"
+        to: 0
+        duration: 220
+        easing.type: Easing.OutCubic
+    }
 
     Component.onCompleted: {
         Theme.mode = App.settings.theme;
@@ -148,10 +177,16 @@ ApplicationWindow {
                 onActivated: (index) => app.show(["home", "stream", "psn", "settings"][index])
             }
 
-            StackLayout {
+            Item {
+                id: pageHost
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                currentIndex: app.pageOrder.indexOf(app.page)
+                opacity: app.pageOpacity
+                transform: Translate { y: app.pageOffset }
+
+                StackLayout {
+                    anchors.fill: parent
+                    currentIndex: app.pageOrder.indexOf(app.page)
 
                 HomePage {
                     onConnectClicked: App.play()
@@ -176,6 +211,7 @@ ApplicationWindow {
                 }
                 LogsPage {
                     onBackRequested: app.show("home")
+                }
                 }
             }
         }

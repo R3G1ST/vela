@@ -220,6 +220,8 @@ EN = {
     "Ничего не найдено": "Nothing found",
     "Оформление": "Appearance",
     "Переключатель": "Toggle",
+    "Анимации интерфейса": "Interface animations",
+    "Плавные переходы и подсветка загрузки": "Smooth transitions and loading shimmer",
     "Тёмная": "Dark",
     "Светлая": "Light",
     "Тема применяется сразу": "The theme is applied immediately",

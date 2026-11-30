@@ -25,6 +25,7 @@ DEFAULTS: dict[str, Any] = {
     "fullscreen": True,
     "language": "system",
     "theme": "dark",
+    "animations": True,
 }
 
 
@@ -179,6 +180,14 @@ class Settings(QObject):
     @theme.setter
     def theme(self, value: str) -> None:
         self.set("theme", value if value in ("dark", "light", "oled") else "dark")
+
+    @Property(bool, notify=changed)
+    def animations(self) -> bool:
+        return bool(self._values["animations"])
+
+    @animations.setter
+    def animations(self, value: bool) -> None:
+        self.set("animations", bool(value))
 
     @Property(bool, notify=changed)
     def mic(self) -> bool:

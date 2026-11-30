@@ -100,6 +100,19 @@ Item {
                     visible: root.step === 1
                     spacing: 8
 
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 8
+                        visible: App.discovery.busy
+                        Repeater {
+                            model: 2
+                            delegate: Skeleton {
+                                Layout.fillWidth: true
+                                height: 62
+                            }
+                        }
+                    }
+
                     Repeater {
                         model: App.consoles
                         delegate: Rectangle {
