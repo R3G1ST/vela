@@ -755,6 +755,13 @@ Item {
                                     compact: true
                                     onClicked: App.importFromChiaki()
                                 }
+                                AppButton {
+                                    text: qsTr("Открыть chiaki-ng")
+                                    icon: "exit"
+                                    compact: true
+                                    variant: "ghost"
+                                    onClicked: App.openChiaki()
+                                }
                             }
                             Rectangle { Layout.fillWidth: true; height: 1; color: Theme.strokeSoft }
 

@@ -221,6 +221,10 @@ EN = {
     "Оформление": "Appearance",
     "Переключатель": "Toggle",
     "О программе": "About",
+    "Имя консоли в chiaki-ng (если уже зарегистрирована)": "Console name in chiaki-ng (if already registered)",
+    "Открыть chiaki-ng": "Open chiaki-ng",
+    "Консоль не зарегистрирована в chiaki-ng. Зарегистрируйте её в chiaki-ng и укажите то же имя в Vela (поле «Имя в chiaki-ng»).":
+        "The console is not registered in chiaki-ng. Register it in chiaki-ng and use the same name in Vela (“Name in chiaki-ng”).",
     "Экспорт отчёта": "Export report",
     "срок неизвестен": "expiry unknown",
     "токен истёк": "token expired",

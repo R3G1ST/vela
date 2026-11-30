@@ -81,6 +81,21 @@ Dialog {
         }
 
         TextField {
+            id: chiakiField
+            Layout.fillWidth: true
+            placeholderText: qsTr("Имя консоли в chiaki-ng (если уже зарегистрирована)")
+            color: Theme.text
+            placeholderTextColor: Theme.textFaint
+            font.pixelSize: Theme.sizeBody
+            background: Rectangle {
+                radius: Theme.radiusSm
+                color: Theme.surfaceAlt
+                border.width: 1
+                border.color: chiakiField.activeFocus ? Theme.accent : Theme.strokeSoft
+            }
+        }
+
+        TextField {
             id: addressField
             Layout.fillWidth: true
             placeholderText: qsTr("192.168.1.42")
@@ -108,9 +123,10 @@ Dialog {
                 text: qsTr("Добавить")
                 variant: "primary"
                 onClicked: {
-                    if (App.addConsole(nameField.text, root.modelName, addressField.text)) {
+                    if (App.addConsole(nameField.text, root.modelName, addressField.text, chiakiField.text)) {
                         nameField.text = "";
                         addressField.text = "";
+                        chiakiField.text = "";
                         root.close();
                     }
                 }

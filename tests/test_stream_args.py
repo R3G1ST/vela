@@ -21,3 +21,13 @@ def test_missing_parts_return_none():
     assert build_stream_args("", "PS5", "10.0.0.1") is None
     assert build_stream_args("chiaki", "", "10.0.0.1") is None
     assert build_stream_args("chiaki", "PS5", "") is None
+
+
+def test_console_chiaki_name_used(config_dir):
+    from vela.backend.consoles import ConsoleListModel
+
+    model = ConsoleListModel()
+    item = model.add("Гостиная PS5", "PS5", "192.168.1.42", chiaki_name="PS5-Living")
+    assert item.streamName == "PS5-Living"
+    other = model.add("Спальня", "PS4", "192.168.1.43")
+    assert other.streamName == "Спальня"

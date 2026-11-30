@@ -69,4 +69,4 @@ def test_launch_reports_fast_failure(config_dir, tmp_path, app):
     from PySide6.QtCore import QCoreApplication
 
     QCoreApplication.processEvents()
-    assert errors and "No configuration found" in errors[0]
+    assert errors and "не зарегистрирована" in errors[0]

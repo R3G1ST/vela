@@ -44,6 +44,7 @@ class Console(QObject):
         self._status = str(data.get("status") or "unknown")
         self._last_seen = str(data.get("last_seen") or "")
         self._demo = bool(data.get("demo", False))
+        self._chiaki_name = str(data.get("chiaki_name") or "")
 
     # --- свойства, доступные из QML -------------------------------------
     @Property(str, notify=changed)
@@ -73,6 +74,14 @@ class Console(QObject):
     @Property(bool, notify=changed)
     def demo(self) -> bool:
         return self._demo
+
+    @Property(str, notify=changed)
+    def chiakiName(self) -> str:
+        return self._chiaki_name
+
+    @Property(str, notify=changed)
+    def streamName(self) -> str:
+        return self._chiaki_name or self._name
 
     @Property(str, notify=changed)
     def statusLabel(self) -> str:
@@ -110,6 +119,7 @@ class Console(QObject):
             "status": self._status,
             "last_seen": self._last_seen,
             "demo": self._demo,
+            "chiaki_name": self._chiaki_name,
         }
 
 
@@ -168,10 +178,18 @@ class ConsoleListModel(QAbstractListModel):
         address: str = "",
         status: str = "unknown",
         demo: bool = False,
+        chiaki_name: str = "",
         save: bool = True,
     ) -> Console:
         item = Console(
-            {"name": name, "model": model_name, "address": address, "status": status, "demo": demo}
+            {
+                "name": name,
+                "model": model_name,
+                "address": address,
+                "status": status,
+                "demo": demo,
+                "chiaki_name": chiaki_name,
+            }
         )
         self._append(item, save=save)
         if self._current < 0:

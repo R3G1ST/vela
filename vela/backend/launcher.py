@@ -209,9 +209,10 @@ class Launcher(QObject):
         if not console.address:
             self.failed.emit(QCoreApplication.translate("backend", 'Укажите адрес консоли: без него chiaki-ng не запустится'))
             return False
+        stream_name = getattr(console, "streamName", None) or console.name
         args = build_stream_args(
             binary,
-            console.name,
+            stream_name,
             console.address,
             profile=self._settings.streamProfile if self._settings else "",
             fullscreen=bool(self._settings.fullscreen) if self._settings else False,
@@ -231,7 +232,7 @@ class Launcher(QObject):
         except OSError as exc:
             self.failed.emit(QCoreApplication.translate("backend", 'Не удалось запустить chiaki-ng: %1').replace("%1", str(exc)))
             return False
-        self.launched.emit(QCoreApplication.translate("backend", 'Запуск chiaki-ng для «%1»').replace("%1", console.name))
+        self.launched.emit(QCoreApplication.translate("backend", 'Запуск chiaki-ng для «%1»').replace("%1", stream_name))
         self._monitor_thread = threading.Thread(target=self._watch, args=(proc,), daemon=True)
         self._monitor_thread.start()
         return True
@@ -245,6 +246,11 @@ class Launcher(QObject):
         if proc.returncode != 0:
             lines = (err or out or "").strip().splitlines()
             text = lines[-1] if lines else f"chiaki-ng завершился с кодом {proc.returncode}"
+            if "No configuration found" in text:
+                text = QCoreApplication.translate(
+                    "backend",
+                    "Консоль не зарегистрирована в chiaki-ng. Зарегистрируйте её в chiaki-ng и укажите то же имя в Vela (поле «Имя в chiaki-ng»).",
+                )
             self.failed.emit(text[:300])
 
     def wait(self, timeout: float = 3.0) -> None:

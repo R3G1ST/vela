@@ -115,8 +115,8 @@ class AppController(QObject):
             self._engine.retranslate()
 
     # --- действия --------------------------------------------------------
-    @Slot(str, str, str, result=bool)
-    def addConsole(self, name: str, model_name: str, address: str) -> bool:
+    @Slot(str, str, str, str, result=bool)
+    def addConsole(self, name: str, model_name: str, address: str, chiaki_name: str = "") -> bool:
         name = name.strip()
         address = address.strip()
         if not name:
@@ -132,7 +132,7 @@ class AppController(QObject):
                 if existing and existing.address.strip().lower() == normalized:
                     self.toast.emit(QCoreApplication.translate("backend", 'Консоль с адресом %1 уже добавлена').replace("%1", address))
                     return False
-        item = self._consoles.add(name, model_name or "PS5", address)
+        item = self._consoles.add(name, model_name or "PS5", address, chiaki_name=chiaki_name)
         self._log.info("добавлена консоль %r (%s, %s)", name, model_name, address)
         self.toast.emit(QCoreApplication.translate("backend", 'Консоль «%1» добавлена').replace("%1", name))
         self._settings.save()
@@ -365,6 +365,20 @@ class AppController(QObject):
         self.toast.emit(f"Отчёт сохранён: {path}")
         self._log.info("диагностика экспортирована: %s", path)
         return path
+
+    @Slot()
+    def openChiaki(self) -> None:
+        binary = self._launcher.binary
+        if not binary:
+            self.toast.emit("chiaki-ng не найден")
+            return
+        import subprocess
+
+        try:
+            subprocess.Popen([binary])
+            self.toast.emit("Открываю chiaki-ng")
+        except OSError as exc:
+            self.toast.emit(f"Не удалось открыть chiaki-ng: {exc}")
 
     @Slot()
     def resetSettings(self) -> None:

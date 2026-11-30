@@ -32,3 +32,22 @@ def test_psn_slots(config_dir, app):
     assert controller.psn.hasToken is True
     controller.clearPsn()
     assert controller.psn.hasToken is False
+
+
+def test_open_chiaki(config_dir, app, monkeypatch):
+    monkeypatch.setenv("VELA_CHIAKI_BIN", "/bin/true")
+    controller = AppController()
+    toasts = []
+    controller.toast.connect(toasts.append)
+    controller.openChiaki()
+    assert toasts and "chiaki-ng" in toasts[0]
+
+
+def test_chiaki_name_persists(config_dir):
+    from vela.backend.consoles import ConsoleListModel
+
+    model = ConsoleListModel()
+    model.add("Дом", "PS5", "192.168.1.42", chiaki_name="PS5-Home")
+    again = ConsoleListModel()
+    assert again.at(0).chiakiName == "PS5-Home"
+    assert again.at(0).streamName == "PS5-Home"
