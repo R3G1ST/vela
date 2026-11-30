@@ -1,0 +1,144 @@
+"""Настройки приложения с сохранением в JSON."""
+from __future__ import annotations
+
+from typing import Any
+
+from PySide6.QtCore import Property, QObject, Signal
+
+from .store import load_json, save_json
+
+DEFAULTS: dict[str, Any] = {
+    "preset": "balanced",
+    "bitrate": 35,
+    "resolution": "1920x1080",
+    "fps": 60,
+    "hdr": True,
+    "zeroCopy": True,
+    "renderer": "vulkan",
+    "vsync": False,
+    "showStats": True,
+    "hideCursor": True,
+    "mic": False,
+    "rememberWindow": True,
+}
+
+
+class Settings(QObject):
+    changed = Signal(str)  # имя изменённого ключа
+    saved = Signal()
+
+    def __init__(self, parent: QObject | None = None) -> None:
+        super().__init__(parent)
+        stored = load_json("settings.json", {})
+        self._values = dict(DEFAULTS)
+        if isinstance(stored, dict):
+            self._values.update({k: v for k, v in stored.items() if k in DEFAULTS})
+
+    # --- общий доступ ----------------------------------------------------
+    def get(self, key: str) -> Any:
+        return self._values.get(key, DEFAULTS.get(key))
+
+    def set(self, key: str, value: Any) -> None:
+        if key not in DEFAULTS:
+            return
+        if self._values.get(key) == value:
+            return
+        self._values[key] = value
+        self.changed.emit(key)
+        self.save()
+
+    def save(self) -> None:
+        save_json("settings.json", self._values)
+        self.saved.emit()
+
+    def as_dict(self) -> dict[str, Any]:
+        return dict(self._values)
+
+    # --- свойства --------------------------------------------------------
+    @Property(str, notify=changed)
+    def preset(self) -> str:
+        return self._values["preset"]
+
+    @preset.setter
+    def preset(self, value: str) -> None:
+        self.set("preset", value)
+
+    @Property(int, notify=changed)
+    def bitrate(self) -> int:
+        return int(self._values["bitrate"])
+
+    @bitrate.setter
+    def bitrate(self, value: int) -> None:
+        self.set("bitrate", max(5, min(100, int(value))))
+
+    @Property(str, notify=changed)
+    def resolution(self) -> str:
+        return self._values["resolution"]
+
+    @resolution.setter
+    def resolution(self, value: str) -> None:
+        self.set("resolution", value)
+
+    @Property(int, notify=changed)
+    def fps(self) -> int:
+        return int(self._values["fps"])
+
+    @fps.setter
+    def fps(self, value: int) -> None:
+        self.set("fps", 30 if int(value) == 30 else 60)
+
+    @Property(bool, notify=changed)
+    def hdr(self) -> bool:
+        return bool(self._values["hdr"])
+
+    @hdr.setter
+    def hdr(self, value: bool) -> None:
+        self.set("hdr", bool(value))
+
+    @Property(bool, notify=changed)
+    def zeroCopy(self) -> bool:
+        return bool(self._values["zeroCopy"])
+
+    @zeroCopy.setter
+    def zeroCopy(self, value: bool) -> None:
+        self.set("zeroCopy", bool(value))
+
+    @Property(str, notify=changed)
+    def renderer(self) -> str:
+        return self._values["renderer"]
+
+    @renderer.setter
+    def renderer(self, value: str) -> None:
+        self.set("renderer", value)
+
+    @Property(bool, notify=changed)
+    def vsync(self) -> bool:
+        return bool(self._values["vsync"])
+
+    @vsync.setter
+    def vsync(self, value: bool) -> None:
+        self.set("vsync", bool(value))
+
+    @Property(bool, notify=changed)
+    def showStats(self) -> bool:
+        return bool(self._values["showStats"])
+
+    @showStats.setter
+    def showStats(self, value: bool) -> None:
+        self.set("showStats", bool(value))
+
+    @Property(bool, notify=changed)
+    def hideCursor(self) -> bool:
+        return bool(self._values["hideCursor"])
+
+    @hideCursor.setter
+    def hideCursor(self, value: bool) -> None:
+        self.set("hideCursor", bool(value))
+
+    @Property(bool, notify=changed)
+    def mic(self) -> bool:
+        return bool(self._values["mic"])
+
+    @mic.setter
+    def mic(self, value: bool) -> None:
+        self.set("mic", bool(value))

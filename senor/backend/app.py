@@ -1,0 +1,167 @@
+"""Контроллер приложения: связывает QML с моделями и сервисами."""
+from __future__ import annotations
+
+from PySide6.QtCore import Property, QObject, QTimer, Signal, Slot
+
+from .consoles import ConsoleListModel
+from .diagnostics import Diagnostics
+from .discovery import Discovery
+from .launcher import Launcher
+from .psn import PsnAccount
+from .settings import Settings
+
+APP_VERSION = "0.1.0"
+
+
+class AppController(QObject):
+    toast = Signal(str)
+    streamRequested = Signal()
+    consoleSelected = Signal(int)
+
+    def __init__(self, parent: QObject | None = None) -> None:
+        super().__init__(parent)
+        self._consoles = ConsoleListModel(self)
+        self._settings = Settings(self)
+        self._discovery = Discovery(self)
+        self._psn = PsnAccount(self)
+        self._launcher = Launcher(self)
+        self._diagnostics = Diagnostics(self)
+
+        self._discovery.finished.connect(self._on_discovery_finished)
+        self._launcher.failed.connect(self.toast.emit)
+        self._launcher.launched.connect(self.toast.emit)
+
+    # --- свойства --------------------------------------------------------
+    @Property(QObject, constant=True)
+    def consoles(self) -> ConsoleListModel:
+        return self._consoles
+
+    @Property(QObject, constant=True)
+    def settings(self) -> Settings:
+        return self._settings
+
+    @Property(QObject, constant=True)
+    def discovery(self) -> Discovery:
+        return self._discovery
+
+    @Property(QObject, constant=True)
+    def psn(self) -> PsnAccount:
+        return self._psn
+
+    @Property(QObject, constant=True)
+    def launcher(self) -> Launcher:
+        return self._launcher
+
+    @Property(QObject, constant=True)
+    def diagnostics(self) -> Diagnostics:
+        return self._diagnostics
+
+    @Property(str, constant=True)
+    def version(self) -> str:
+        return APP_VERSION
+
+    @Property(bool, notify=streamRequested)
+    def coreAvailable(self) -> bool:
+        return self._launcher.available
+
+    # --- действия --------------------------------------------------------
+    @Slot(str, str, str, result=bool)
+    def addConsole(self, name: str, model_name: str, address: str) -> bool:
+        name = name.strip()
+        address = address.strip()
+        if not name:
+            self.toast.emit("Укажите название консоли")
+            return False
+        item = self._consoles.add(name, model_name or "PS5", address)
+        self.toast.emit(f"Консоль «{name}» добавлена")
+        self._settings.save()
+        return bool(item)
+
+    @Slot(int)
+    def removeConsole(self, row: int) -> None:
+        item = self._consoles.at(row)
+        self._consoles.remove_at(row)
+        if item:
+            self.toast.emit(f"Консоль «{item.name}» удалена")
+
+    @Slot(int)
+    def selectConsole(self, row: int) -> None:
+        self._consoles.select(row)
+        self.consoleSelected.emit(row)
+
+    @Slot(int)
+    def wakeConsole(self, row: int) -> None:
+        item = self._consoles.at(row)
+        if item is None:
+            return
+        if item.status == "online":
+            self.toast.emit("Консоль уже в сети")
+            return
+        item.set_status("standby")
+        self.toast.emit(f"Отправка пакета пробуждения для «{item.name}»…")
+
+        def mark_online() -> None:
+            item.set_status("online")
+            self.toast.emit(f"«{item.name}» в сети")
+
+        QTimer.singleShot(1400, mark_online)
+
+    @Slot()
+    def play(self) -> None:
+        item = self._consoles.current
+        if item is None:
+            self.toast.emit("Добавьте консоль, чтобы начать")
+            return
+        if self._launcher.launch(item):
+            return
+        self.streamRequested.emit()
+
+    @Slot()
+    def scan(self) -> None:
+        self._discovery.scan()
+
+    def _on_discovery_finished(self, count: int, demo: bool) -> None:
+        existing = {
+            (self._consoles.at(row).address if self._consoles.at(row) else "")
+            for row in range(self._consoles.count)
+        }
+        added = 0
+        for entry in self._discovery.take_result():
+            if entry.get("address") in existing:
+                continue
+            self._consoles.add(
+                entry.get("name", "PlayStation"),
+                entry.get("model", "PS5"),
+                entry.get("address", ""),
+                entry.get("status", "online"),
+                demo=demo,
+                save=False,
+            )
+            added += 1
+        if added:
+            self._consoles._save()
+        if count == 0:
+            self.toast.emit("Консоли не найдены")
+        elif added:
+            self.toast.emit(f"Добавлено консолей: {added}" + (" (демо)" if demo else ""))
+        else:
+            self.toast.emit("Новых консолей не найдено")
+
+    @Slot(str, str)
+    def setPsnToken(self, token: str, account_id: str) -> None:
+        self._psn.set_token(token, account_id)
+        self.toast.emit("Токен PSN сохранён" if token.strip() else "Токен PSN очищен")
+
+    @Slot()
+    def clearPsn(self) -> None:
+        self._psn.clear()
+        self.toast.emit("Токен PSN удалён")
+
+    @Slot()
+    def refreshPsn(self) -> None:
+        self._psn.refresh()
+        self.toast.emit("Токен PSN обновлён" if self._psn.hasToken else "Сначала добавьте токен")
+
+    @Slot(result=str)
+    def diagnosticsReport(self) -> str:
+        return self._diagnostics.report

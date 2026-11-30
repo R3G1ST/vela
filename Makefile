@@ -1,0 +1,36 @@
+PYTHON ?= python3
+VENV ?= .venv
+BIN := $(VENV)/bin
+
+.PHONY: help venv install run test check shots lint clean
+
+help:
+	@echo "make install  — создать venv и поставить зависимости"
+	@echo "make run      — запустить приложение"
+	@echo "make test     — прогнать тесты"
+	@echo "make shots    — перегенерировать скриншоты"
+	@echo "make check    — тесты + смоук + скриншоты"
+
+venv:
+	$(PYTHON) -m venv $(VENV)
+	$(BIN)/pip install --quiet --upgrade pip
+
+install: venv
+	$(BIN)/pip install -e ".[dev]"
+
+run:
+	$(BIN)/python -m senor
+
+test:
+	QT_QPA_PLATFORM=offscreen QT_QUICK_CONTROLS_STYLE=Basic $(BIN)/python -m pytest -q
+
+shots:
+	$(BIN)/python tools/shots.py
+
+check: test shots
+
+lint:
+	$(BIN)/python -m compileall -q senor tests tools
+
+clean:
+	rm -rf $(VENV) .pytest_cache **/__pycache__

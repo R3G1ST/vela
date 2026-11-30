@@ -1,0 +1,68 @@
+# Senor
+
+Современный интерфейс Remote Play для PlayStation 5/4: русский по умолчанию,
+понятные настройки, нормальная работа с геймпада. Ядро протокола — chiaki-ng,
+Senor отвечает за опыт.
+
+![Главный экран](screenshots/01-home.png)
+
+## Статус
+
+**v0.1.0 — рабочий каркас продукта.** Интерфейс запускается, консоли
+добавляются и сохраняются, настройки применяются, поиск работает
+(через `chiaki-cli`, иначе демо-режим). Реальное видео появится после
+интеграции с ядром (эпик E2).
+
+## Запуск
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"
+senor
+# или
+python -m senor
+```
+
+Требуется Python 3.9+ и PySide6 (Qt 6.8+).
+
+## Разработка
+
+```bash
+make check     # тесты + смоук + скриншоты
+make test      # только pytest
+make shots     # перегенерировать screenshots/
+make run       # запустить приложение
+```
+
+## Что уже работает
+
+- Главный экран: карточки консолей, статусы, выбор, пустое состояние.
+- Добавление/удаление консолей, JSON-хранение в `~/.config/senor`.
+- Поиск в локальной сети (`chiaki-cli discover`), демо-фолбэк.
+- Настройки: пресеты, битрейт, разрешение, FPS, HDR, zero-copy, бэкенд, VSync,
+  статистика; валидация и автосохранение.
+- PSN: токен, Account ID, маска, статус.
+- Диагностика окружения.
+- Онбординг из трёх шагов, оверлей стрима (демо).
+- 18 автотестов + QML-смоук.
+
+## Скриншоты
+
+| | |
+|---|---|
+| ![](screenshots/01-home.png) | ![](screenshots/02-settings.png) |
+| ![](screenshots/03-stream.png) | ![](screenshots/04-psn.png) |
+| ![](screenshots/05-onboarding.png) | ![](screenshots/06-onboarding-step2.png) |
+
+## Документы студии
+
+- [`docs/STUDIO.md`](docs/STUDIO.md) — роли, процесс, quality gates
+- [`docs/PRODUCT.md`](docs/PRODUCT.md) — видение и границы релиза
+- [`docs/ROADMAP.md`](docs/ROADMAP.md) — M0.1 → M1.0
+- [`docs/BACKLOG.md`](docs/BACKLOG.md) — задачи и текущая итерация
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — слои и интеграция
+- [`docs/QA.md`](docs/QA.md) — тест-план и чек-лист приёмки
+
+## Лицензия
+
+AGPL-3.0-only. Ядро chiaki-ng распространяется на тех же условиях.

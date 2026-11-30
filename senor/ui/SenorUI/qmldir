@@ -1,0 +1,24 @@
+module SenorUI
+singleton Theme 1.0 Theme.qml
+Main 1.0 Main.qml
+
+Icon 1.0 components/Icon.qml
+AppButton 1.0 components/AppButton.qml
+IconButton 1.0 components/IconButton.qml
+Card 1.0 components/Card.qml
+StatusChip 1.0 components/StatusChip.qml
+AppSwitch 1.0 components/AppSwitch.qml
+AppSlider 1.0 components/AppSlider.qml
+AppComboBox 1.0 components/AppComboBox.qml
+SearchField 1.0 components/SearchField.qml
+NavRail 1.0 components/NavRail.qml
+GamepadHints 1.0 components/GamepadHints.qml
+SettingRow 1.0 components/SettingRow.qml
+Toast 1.0 components/Toast.qml
+AddConsoleDialog 1.0 components/AddConsoleDialog.qml
+
+HomePage 1.0 pages/HomePage.qml
+SettingsPage 1.0 pages/SettingsPage.qml
+StreamPage 1.0 pages/StreamPage.qml
+OnboardingPage 1.0 pages/OnboardingPage.qml
+PsnPage 1.0 pages/PsnPage.qml

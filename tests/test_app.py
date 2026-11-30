@@ -1,0 +1,34 @@
+from senor.backend.app import AppController
+
+
+def test_add_and_remove_console(config_dir, app):
+    controller = AppController()
+    assert controller.addConsole("  ", "PS5", "") is False
+    assert controller.addConsole("Гостиная", "PS5", "192.168.1.42") is True
+    assert controller.consoles.count == 1
+    controller.removeConsole(0)
+    assert controller.consoles.count == 0
+
+
+def test_discovery_result_is_added(config_dir, app, monkeypatch):
+    controller = AppController()
+    monkeypatch.setattr(
+        controller._discovery,
+        "take_result",
+        lambda: [{"name": "PS5", "model": "PS5", "address": "10.0.0.5", "status": "online"}],
+    )
+    controller._on_discovery_finished(1, False)
+    assert controller.consoles.count == 1
+    assert controller.consoles.at(0).address == "10.0.0.5"
+
+    # повторный вызов не дублирует консоль
+    controller._on_discovery_finished(1, False)
+    assert controller.consoles.count == 1
+
+
+def test_psn_slots(config_dir, app):
+    controller = AppController()
+    controller.setPsnToken("token", "aWQ6MQ==")
+    assert controller.psn.hasToken is True
+    controller.clearPsn()
+    assert controller.psn.hasToken is False

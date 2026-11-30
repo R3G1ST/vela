@@ -1,0 +1,32 @@
+"""Диагностика: сведения об окружении и путях конфигурации."""
+from __future__ import annotations
+
+import platform
+import sys
+
+from PySide6 import __version__ as pyside_version
+from PySide6.QtCore import QCoreApplication, Property, QObject, Signal
+
+from .discovery import find_cli
+from .store import config_dir
+
+
+class Diagnostics(QObject):
+    changed = Signal()
+
+    @Property(str, notify=changed)
+    def report(self) -> str:
+        app = QCoreApplication.applicationName() or "senor"
+        return "\n".join(
+            [
+                f"Приложение: {app}",
+                f"Python: {platform.python_version()} ({sys.executable})",
+                f"PySide6/Qt: {pyside_version}",
+                f"ОС: {platform.system()} {platform.release()} ({platform.machine()})",
+                f"Каталог конфигурации: {config_dir()}",
+                f"chiaki-cli: {find_cli() or 'не найден'}",
+            ]
+        )
+
+    def refresh(self) -> None:
+        self.changed.emit()
