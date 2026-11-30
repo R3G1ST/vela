@@ -50,6 +50,25 @@ def tcp_error(host: str, port: int = 9295, timeout: float = 0.5) -> int:
         sock.close()
 
 
+def local_network_access(host: str) -> str:
+    """ok / blocked / timeout — проверка права на локальную сеть (macOS TCC)."""
+    import errno
+
+    if not host:
+        return "unknown"
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        sock.settimeout(0.4)
+        sock.sendto(b"", (host, 9302))
+        return "ok"
+    except OSError as exc:
+        if exc.errno in (errno.EHOSTUNREACH, errno.ENETUNREACH, errno.EPERM):
+            return "blocked"
+        return "timeout"
+    finally:
+        sock.close()
+
+
 def tcp_probe(host: str, port: int = 9295, timeout: float = 0.5) -> bool:
     if not host:
         return False
@@ -96,6 +115,10 @@ def build_report(consoles: Any) -> str:
             err = tcp_error(item.address) if item.address else None
             lines.append(f"  {item.name}: IP {item.address or '—'}, MAC {mac or '—'}")
             lines.append(f"    MAC в ARP: {'да' if mac_seen else 'нет'}")
+            if item.address:
+                access = local_network_access(item.address)
+                text = {"ok": "есть", "blocked": "ЗАБЛОКИРОВАН macOS", "timeout": "нет ответа"}.get(access, "неизвестно")
+                lines.append(f"    Доступ к локальной сети: {text}")
             if item.address:
                 if err == 0:
                     lines.append("    Порт 9295: открыт")

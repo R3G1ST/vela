@@ -46,6 +46,7 @@ class Console(QObject):
         self._demo = bool(data.get("demo", False))
         self._chiaki_name = str(data.get("chiaki_name") or "")
         self._mac = str(data.get("mac") or "")
+        self._regist_key = str(data.get("regist_key") or "")
 
     # --- свойства, доступные из QML -------------------------------------
     @Property(str, notify=changed)
@@ -89,6 +90,10 @@ class Console(QObject):
         return self._mac
 
     @Property(str, notify=changed)
+    def registKey(self) -> str:
+        return self._regist_key
+
+    @Property(str, notify=changed)
     def statusLabel(self) -> str:
         return {
             "online": QCoreApplication.translate("backend", 'В сети'),
@@ -126,6 +131,7 @@ class Console(QObject):
             "demo": self._demo,
             "chiaki_name": self._chiaki_name,
             "mac": self._mac,
+            "regist_key": self._regist_key,
         }
 
 
@@ -186,6 +192,7 @@ class ConsoleListModel(QAbstractListModel):
         demo: bool = False,
         chiaki_name: str = "",
         mac: str = "",
+        regist_key: str = "",
         save: bool = True,
     ) -> Console:
         item = Console(
@@ -197,6 +204,7 @@ class ConsoleListModel(QAbstractListModel):
                 "demo": demo,
                 "chiaki_name": chiaki_name,
                 "mac": mac,
+                "regist_key": regist_key,
             }
         )
         self._append(item, save=save)

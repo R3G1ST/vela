@@ -57,7 +57,7 @@ app = BUNDLE(
     info_plist={
         "CFBundleName": "Vela",
         "CFBundleDisplayName": "Vela",
-        "CFBundleShortVersionString": "1.5.0",
+        "CFBundleShortVersionString": "1.5.1",
         "NSHighResolutionCapable": True,
         "NSLocalNetworkUsageDescription": "Vela ищет консоли PlayStation в локальной сети для подключения.",
         "LSMinimumSystemVersion": "12.0",

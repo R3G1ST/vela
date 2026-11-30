@@ -127,3 +127,17 @@ def test_broadcast_scan_collects(monkeypatch):
     result = discovery.broadcast_scan(timeout=0.05)
     assert len(result) == 1
     assert result[0]["address"] == "192.168.1.50"
+
+
+def test_wakeup_packet_credential():
+    from vela.backend.discovery import wakeup_packet
+
+    packet = wakeup_packet("edab4533")
+    assert b"WAKEUP" in packet
+    assert ("user-credential:%d" % int("edab4533", 16)).encode() in packet
+
+
+def test_wakeup_invalid_key():
+    from vela.backend.discovery import wakeup_packet
+
+    assert b"user-credential:0" in wakeup_packet("zzz")

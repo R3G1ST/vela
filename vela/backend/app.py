@@ -29,6 +29,7 @@ class AppController(QObject):
     networkReported = Signal(str)
     streamStarted = Signal()
     streamFinished = Signal(int)
+    wakeFinished = Signal(str, bool)
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
@@ -45,6 +46,7 @@ class AppController(QObject):
         self._engine = None
         self._psn_busy = False
         self._pending_play = False
+        self._pending_wake_id = ""
         self._auto_scan = QTimer(self)
         self._auto_scan.setInterval(120_000)
         self._auto_scan.timeout.connect(self._auto_scan_tick)
@@ -69,6 +71,7 @@ class AppController(QObject):
         self._launcher.failed.connect(self.toast.emit)
         self._launcher.launched.connect(self.toast.emit)
         self._launcher.streamFinished.connect(self.streamFinished.emit)
+        self.wakeFinished.connect(self._on_wake_finished)
         # Тихо подхватываем токен PSN из chiaki-ng при первом запуске.
         if not self._psn.hasToken:
             self._import_psn(quiet=True)
@@ -161,6 +164,7 @@ class AppController(QObject):
                 host.get("status") or "unknown",
                 chiaki_name=name,
                 mac=mac,
+                regist_key=host.get("regist_key") or "",
                 save=False,
             )
             existing_names.add(name.lower())
@@ -242,6 +246,15 @@ class AppController(QObject):
         item = self._consoles.current
         if item is None:
             self.toast.emit(QCoreApplication.translate("backend", 'Добавьте консоль, чтобы начать'))
+            return
+        if item.status != "online" and item.registKey and item.address:
+            self._pending_wake_id = item.id
+            self.toast.emit("Бужу консоль…")
+            threading.Thread(
+                target=self._wake_worker,
+                args=(item.id, item.address, item.registKey),
+                daemon=True,
+            ).start()
             return
         if not self._launcher.binary:
             self.toast.emit(QCoreApplication.translate("backend", 'Ядро chiaki-ng не найдено — демонстрационный режим'))
@@ -428,6 +441,36 @@ class AppController(QObject):
         self._log.warning("PSN: не удалось обновить токен: %s", message)
         self.toast.emit(f"Не удалось обновить токен: {message}")
 
+    def _wake_worker(self, console_id: str, address: str, regist_key: str) -> None:
+        from .discovery import send_wakeup, wait_ready
+
+        try:
+            send_wakeup(address, regist_key)
+            ok = wait_ready(address, timeout=25.0)
+        except Exception:  # noqa: BLE001
+            ok = False
+        self.wakeFinished.emit(console_id, ok)
+
+    @Slot(str, bool)
+    def _on_wake_finished(self, console_id: str, ok: bool) -> None:
+        item = None
+        for row in range(self._consoles.count):
+            candidate = self._consoles.at(row)
+            if candidate and candidate.id == console_id:
+                item = candidate
+                break
+        if item is None:
+            return
+        if ok:
+            item.set_status("online")
+            if getattr(self, "_pending_wake_id", "") == console_id:
+                self._pending_wake_id = ""
+                self.play()
+        else:
+            item.set_status("standby")
+            self._pending_wake_id = ""
+            self.toast.emit("Консоль не проснулась. Включите её вручную или проверьте сеть.")
+
     def _auto_scan_tick(self) -> None:
         if self._discovery.busy:
             return
@@ -468,7 +511,14 @@ class AppController(QObject):
     def networkReport(self) -> str:
         from .netcheck import build_report
 
-        return build_report(self._consoles)
+        report = build_report(self._consoles)
+        if "ЗАБЛОКИРОВАН macOS" in report:
+            report += (
+                "\n\nВАЖНО: macOS не даёт Vela доступ к локальной сети.\n"
+                "Откройте Системные настройки → Конфиденциальность и безопасность → "
+                "Локальная сеть и включите Vela, затем перезапустите приложение."
+            )
+        return report
 
     @Slot(result=str)
     def exportDiagnostics(self) -> str:

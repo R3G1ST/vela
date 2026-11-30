@@ -55,6 +55,13 @@ def _manual_entry(fields: dict[str, str]) -> dict[str, Any] | None:
     }
 
 
+def _regist_key(value: Any) -> str:
+    if not isinstance(value, (bytes, bytearray)):
+        return str(value or "").strip()
+    raw = bytes(value).split(b"\x00", 1)[0]
+    return raw.decode("ascii", errors="ignore").strip()
+
+
 def _normalize_mac(value: Any) -> str:
     if isinstance(value, (bytes, bytearray)):
         return bytes(value).hex().lower()
@@ -71,6 +78,7 @@ def _registered_entry(fields: dict[str, Any]) -> dict[str, Any] | None:
         "address": "",
         "status": "unknown",
         "mac": _normalize_mac(fields.get("server_mac")),
+        "regist_key": _regist_key(fields.get("rp_regist_key")),
     }
 
 

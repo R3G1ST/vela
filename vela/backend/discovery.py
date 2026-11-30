@@ -23,7 +23,9 @@ MAC_RE = re.compile(r"\b(?:[0-9a-f]{2}:){5}[0-9a-f]{2}\b", re.IGNORECASE)
 
 SCAN_TIMEOUT = 8.0
 POLL_INTERVAL = 0.1
-DISCOVERY_PORT = 987
+DISCOVERY_PORT_PS4 = 987
+DISCOVERY_PORT_PS5 = 9302
+DISCOVERY_PORTS = (DISCOVERY_PORT_PS5, DISCOVERY_PORT_PS4)
 SRCH_PACKET = b"SRCH * HTTP/1.1\ndevice-discovery-protocol-version:00030010\n\x00"
 BROADCAST_ADDR = "255.255.255.255"
 
@@ -86,11 +88,12 @@ def broadcast_scan(timeout: float = 2.5) -> list[dict[str, Any]]:
         sock.bind(("", 0))
         sock.settimeout(0.25)
         for target in broadcast_targets():
-            for _ in range(3):
-                try:
-                    sock.sendto(SRCH_PACKET, (target, DISCOVERY_PORT))
-                except OSError:
-                    continue
+            for port in DISCOVERY_PORTS:
+                for _ in range(3):
+                    try:
+                        sock.sendto(SRCH_PACKET, (target, port))
+                    except OSError:
+                        continue
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             try:
@@ -107,6 +110,52 @@ def broadcast_scan(timeout: float = 2.5) -> list[dict[str, Any]]:
     finally:
         sock.close()
     return list(found.values())
+
+
+def wakeup_packet(regist_key: str) -> bytes:
+    key = (regist_key or "").strip()
+    try:
+        credential = int(key, 16)
+    except ValueError:
+        credential = 0
+    return (
+        "WAKEUP * HTTP/1.1\n"
+        "client-type:vr\n"
+        "auth-type:R\n"
+        "model:w\n"
+        "app-type:r\n"
+        f"user-credential:{credential}\n"
+        "device-discovery-protocol-version:00030010\n"
+    ).encode() + b"\x00"
+
+
+def send_wakeup(host: str, regist_key: str) -> None:
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        sock.sendto(wakeup_packet(regist_key), (host, DISCOVERY_PORT_PS5))
+        sock.sendto(wakeup_packet(regist_key), (host, DISCOVERY_PORT_PS5))
+    finally:
+        sock.close()
+
+
+def wait_ready(host: str, timeout: float = 25.0) -> bool:
+    """Шлёт SRCH напрямую консоли, пока она не ответит 200 (в сети)."""
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        sock.settimeout(0.4)
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            sock.sendto(SRCH_PACKET, (host, DISCOVERY_PORT_PS5))
+            try:
+                data, _addr = sock.recvfrom(4096)
+            except socket.timeout:
+                continue
+            item = parse_response(data, host)
+            if item and item.get("status") == "online":
+                return True
+        return False
+    finally:
+        sock.close()
 
 
 def parse_output(text: str) -> list[dict[str, Any]]:
