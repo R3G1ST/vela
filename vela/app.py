@@ -9,7 +9,8 @@ from PySide6.QtCore import QCoreApplication, QUrl
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
-from .backend.app import APP_VERSION, AppController
+from .version import APP_VERSION
+from .backend.app import AppController
 from .backend.logging_setup import setup_logging
 from . import i18n
 from .backend.navigation import install as install_navigation

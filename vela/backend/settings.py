@@ -7,6 +7,21 @@ from PySide6.QtCore import Property, QObject, Signal
 
 from .store import load_json, save_json
 
+SETTINGS_VERSION = 2
+
+# Переименования ключей между версиями.
+LEGACY_KEYS = {
+    "bitrateMbps": "bitrate",
+    "fullScreen": "fullscreen",
+}
+
+ALLOWED = {
+    "theme": {"dark", "light", "oled"},
+    "language": {"system", "ru", "en"},
+    "renderer": {"vulkan", "opengl", "auto"},
+    "preset": {"quality", "balanced", "latency"},
+}
+
 DEFAULTS: dict[str, Any] = {
     "preset": "balanced",
     "bitrate": 35,
@@ -36,9 +51,55 @@ class Settings(QObject):
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
         stored = load_json("settings.json", {})
+        raw = dict(stored) if isinstance(stored, dict) else {}
+        migrated = self._migrate(raw)
+
         self._values = dict(DEFAULTS)
-        if isinstance(stored, dict):
-            self._values.update({k: v for k, v in stored.items() if k in DEFAULTS})
+        for key, value in migrated.items():
+            if key in DEFAULTS:
+                self._values[key] = self._coerce(key, value)
+
+        if migrated != raw:
+            self.save()
+
+    @staticmethod
+    def _migrate(raw: dict[str, Any]) -> dict[str, Any]:
+        data = dict(raw)
+        for old, new in LEGACY_KEYS.items():
+            if old in data:
+                if new not in data:
+                    data[new] = data[old]
+                data.pop(old, None)
+        version = data.get("_version", 1)
+        try:
+            version = int(version)
+        except (TypeError, ValueError):
+            version = 1
+        if version < SETTINGS_VERSION:
+            data["_version"] = SETTINGS_VERSION
+        return data
+
+    @staticmethod
+    def _coerce(key: str, value: Any) -> Any:
+        default = DEFAULTS[key]
+        try:
+            if isinstance(default, bool):
+                return bool(value)
+            if isinstance(default, int):
+                number = int(value)
+                if key == "bitrate":
+                    return max(5, min(100, number))
+                if key == "fps":
+                    return 30 if number == 30 else 60
+                return number
+            if isinstance(default, str):
+                text = str(value)
+                if key in ALLOWED and text not in ALLOWED[key]:
+                    return default
+                return text
+        except (TypeError, ValueError):
+            return default
+        return value
 
     # --- общий доступ ----------------------------------------------------
     def get(self, key: str) -> Any:
@@ -54,7 +115,9 @@ class Settings(QObject):
         self.save()
 
     def save(self) -> None:
-        save_json("settings.json", self._values)
+        data = dict(self._values)
+        data["_version"] = SETTINGS_VERSION
+        save_json("settings.json", data)
         self.saved.emit()
 
     def as_dict(self) -> dict[str, Any]:

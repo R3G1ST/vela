@@ -9,13 +9,12 @@ from .diagnostics import Diagnostics
 from .discovery import Discovery
 from .launcher import Launcher
 from .logs import Logs
+from .updates import UpdateChecker
+from ..version import APP_VERSION
 from .logging_setup import get_logger
 from .. import i18n
 from .psn import PsnAccount
 from .settings import Settings
-
-APP_VERSION = "0.1.0"
-
 
 class AppController(QObject):
     toast = Signal(str)
@@ -31,6 +30,7 @@ class AppController(QObject):
         self._launcher = Launcher(self._settings, self)
         self._diagnostics = Diagnostics(self)
         self._logs = Logs(self)
+        self._updates = UpdateChecker(parent=self)
         self._log = get_logger("vela.app")
         self._engine = None
 
@@ -70,6 +70,10 @@ class AppController(QObject):
     @Property(QObject, constant=True)
     def logs(self) -> Logs:
         return self._logs
+
+    @Property(QObject, constant=True)
+    def updates(self) -> UpdateChecker:
+        return self._updates
 
     @Property(str, constant=True)
     def version(self) -> str:

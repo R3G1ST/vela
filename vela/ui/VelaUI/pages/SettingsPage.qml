@@ -360,6 +360,60 @@ Item {
                         }
                     }
 
+                    // --- О программе ------------------------------------------
+                    Card {
+                        Layout.fillWidth: true
+                        visible: root.query === "" && root.categoryIndex === 0
+                        padding: Theme.spaceLg
+                        ColumnLayout {
+                            width: parent.width
+                            spacing: Theme.spaceSm
+
+                            Text {
+                                text: qsTr("О программе")
+                                color: Theme.text
+                                font.pixelSize: Theme.sizeH2
+                                font.weight: Font.DemiBold
+                            }
+                            Text {
+                                text: qsTr("Версия %1").arg(App.version)
+                                color: Theme.textDim
+                                font.pixelSize: Theme.sizeSmall
+                            }
+
+                            RowLayout {
+                                spacing: Theme.spaceSm
+                                AppButton {
+                                    text: qsTr("Проверить обновления")
+                                    icon: "refresh"
+                                    compact: true
+                                    enabled: App.updates.status !== "checking"
+                                    onClicked: App.updates.check()
+                                }
+                                StatusChip {
+                                    visible: App.updates.status === "available"
+                                    text: App.updates.statusText
+                                    tone: "success"
+                                }
+                                Text {
+                                    visible: App.updates.status !== "idle" && App.updates.status !== "available"
+                                    text: App.updates.statusText
+                                    color: App.updates.status === "error" ? Theme.warn : Theme.textFaint
+                                    font.pixelSize: Theme.sizeSmall
+                                }
+                                Item { Layout.fillWidth: true }
+                                AppButton {
+                                    visible: App.updates.status === "available"
+                                    text: qsTr("Скачать")
+                                    icon: "exit"
+                                    compact: true
+                                    variant: "primary"
+                                    onClicked: Qt.openUrlExternally(App.updates.releaseUrl)
+                                }
+                            }
+                        }
+                    }
+
                     // --- Пресеты ---------------------------------------------
                     Card {
                         Layout.fillWidth: true
