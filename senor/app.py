@@ -17,6 +17,9 @@ UI_DIR = Path(__file__).resolve().parent / "ui"
 
 def create_engine(controller: AppController) -> QQmlApplicationEngine:
     engine = QQmlApplicationEngine()
+    # Контроллер живёт ровно столько же, сколько движок: это убирает
+    # ошибки «App is null» при разрушении QML-сцены.
+    controller.setParent(engine)
     engine.addImportPath(str(UI_DIR))
     engine.rootContext().setContextProperty("App", controller)
     engine.load(QUrl.fromLocalFile(str(UI_DIR / "SenorUI" / "Main.qml")))

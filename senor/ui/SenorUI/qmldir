@@ -22,3 +22,4 @@ SettingsPage 1.0 pages/SettingsPage.qml
 StreamPage 1.0 pages/StreamPage.qml
 OnboardingPage 1.0 pages/OnboardingPage.qml
 PsnPage 1.0 pages/PsnPage.qml
+LogsPage 1.0 pages/LogsPage.qml

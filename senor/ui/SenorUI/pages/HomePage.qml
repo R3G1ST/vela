@@ -10,6 +10,7 @@ Item {
     signal settingsClicked()
     signal addClicked()
     signal psnClicked()
+    signal logsClicked()
 
     readonly property var current: App.consoles.current
     readonly property bool hasCurrent: App.consoles.currentIndex >= 0
@@ -387,7 +388,8 @@ Item {
                             model: [
                                 { icon: "wifi",  label: qsTr("Проверить сеть"),     hint: qsTr("NAT, PSN, задержка") },
                                 { icon: "shield", label: qsTr("Диагностика"),        hint: qsTr("Среда и конфигурация") },
-                                { icon: "gamepad", label: qsTr("Раскладка контроллера"), hint: qsTr("Кнопки и сенсор") }
+                                { icon: "gamepad", label: qsTr("Раскладка контроллера"), hint: qsTr("Кнопки и сенсор") },
+                                { icon: "info", label: qsTr("Логи"), hint: qsTr("Ошибки и диагностика") }
                             ]
                             delegate: Rectangle {
                                 required property var modelData
@@ -424,6 +426,7 @@ Item {
                                     onTapped: {
                                         if (index === 0) App.scan();
                                         else if (index === 1) diagnosticsDialog.open();
+                                        else if (index === 3) root.logsClicked();
                                     }
                                 }
                             }
@@ -487,6 +490,7 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 Item { Layout.fillWidth: true }
+                AppButton { text: qsTr("Логи"); icon: "info"; variant: "ghost"; onClicked: { diagnosticsDialog.close(); root.logsClicked(); } }
                 AppButton { text: qsTr("Закрыть"); variant: "ghost"; onClicked: diagnosticsDialog.close() }
             }
         }

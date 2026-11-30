@@ -7,6 +7,7 @@ Item {
     id: root
     property int categoryIndex: 0
     signal done()
+    signal logsRequested()
 
     readonly property var categories: [
         { icon: "sliders", name: qsTr("Общие") },
@@ -434,6 +435,12 @@ Item {
                                 font.pixelSize: Theme.sizeSmall
                                 wrapMode: Text.WordWrap
                                 Layout.fillWidth: true
+                            }
+                            AppButton {
+                                text: qsTr("Открыть логи")
+                                icon: "info"
+                                compact: true
+                                onClicked: root.logsRequested()
                             }
                         }
                     }

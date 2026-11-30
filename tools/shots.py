@@ -1,32 +1,27 @@
 #!/usr/bin/env python3
 """Скриншоты продукта для документации и регрессий.
 
+Каждый кадр снимается в отдельном процессе: QML-сцена после переключения
+на экран стрима не всегда отдаёт grabToImage, а отдельный процесс даёт
+стабильный результат.
+
 Запуск:
     QT_QPA_PLATFORM=cocoa python tools/shots.py
-    # или на headless Linux:
-    QT_QPA_PLATFORM=offscreen python tools/shots.py
-
-Создаёт временную конфигурацию с демо-консолями, чтобы скриншоты
-показывали продукт в осмысленном состоянии.
+    QT_QPA_PLATFORM=offscreen python tools/shots.py   # headless Linux
 """
 from __future__ import annotations
 
 import os
+import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
-os.environ.setdefault("SENOR_CONFIG_DIR", tempfile.mkdtemp(prefix="senor-shots-"))
-
-from PySide6.QtCore import QTimer, QUrl  # noqa: E402
-from PySide6.QtGui import QGuiApplication  # noqa: E402
-
-from senor.app import create_engine  # noqa: E402
-from senor.backend.app import AppController  # noqa: E402
 
 SHOTS = ROOT / "screenshots"
 
@@ -37,11 +32,38 @@ PAGES = [
     ("04-psn", "psn", 0),
     ("05-onboarding", "onboarding", 0),
     ("06-onboarding-step2", "onboarding", 1),
+    ("07-logs", "logs", 0),
 ]
 
 
-def main() -> int:
-    app = QGuiApplication(sys.argv)
+def seed_logs() -> None:
+    from senor.backend.logging_setup import log_path, setup_logging
+
+    setup_logging()
+    log_path().write_text(
+        "\n".join(
+            [
+                "2026-11-30 06:43:01,120 INFO senor.app: Senor 0.1.0: запуск",
+                "2026-11-30 06:43:01,340 INFO senor.app: добавлена консоль 'PlayStation 5' (PS5, 192.168.1.42)",
+                "2026-11-30 06:43:05,010 INFO senor.app: поиск консолей",
+                "2026-11-30 06:43:13,502 INFO senor.app: поиск завершён: найдено=2 demo=True",
+                "2026-11-30 06:44:02,887 WARNING senor.app: chiaki-cli не найден, используется демо-режим",
+                "2026-11-30 06:45:11,004 ERROR senor.launcher: ядро chiaki-ng не найдено",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+
+def render_one(name: str, page: str, step: int) -> int:
+    from PySide6.QtCore import QTimer
+    from PySide6.QtGui import QGuiApplication
+
+    from senor.app import create_engine
+    from senor.backend.app import AppController
+
+    app = QGuiApplication([sys.argv[0]])
     controller = AppController()
     if controller.consoles.count == 0:
         controller.addConsole("PlayStation 5", "PS5", "192.168.1.42")
@@ -55,39 +77,61 @@ def main() -> int:
     if not engine.rootObjects():
         print("QML не загрузился", file=sys.stderr)
         return 1
+
     window = engine.rootObjects()[0]
-    SHOTS.mkdir(exist_ok=True)
+    window.setProperty("page", page)
+    window.setProperty("onboardingStep", step)
 
-    state = {"i": 0}
+    path = str(SHOTS / f"{name}.png")
+    result = {"done": False}
 
-    def next_shot() -> None:
-        if state["i"] >= len(PAGES):
-            app.quit()
-            return
-        name, page, step = PAGES[state["i"]]
-        print("shooting", name, page, flush=True)
-        window.setProperty("page", page)
-        window.setProperty("onboardingStep", step)
-        QTimer.singleShot(450, lambda: grab(name))
-
-    def grab(name: str) -> None:
-        path = str(SHOTS / f"{name}.png")
+    def shoot() -> None:
         window.setProperty("shotPath", path)
 
-        def check() -> None:
-            if window.property("shotDone"):
-                print("saved", path, flush=True)
-                state["i"] += 1
-                QTimer.singleShot(200, next_shot)
-            else:
-                QTimer.singleShot(100, check)
-
+    def check() -> None:
+        if window.property("shotDone") or result["done"]:
+            print("saved", path, flush=True)
+            app.quit()
+            return
         QTimer.singleShot(100, check)
 
-    QTimer.singleShot(1200, next_shot)
-    # Страховка: не зависаем навсегда, если grabToImage не сработал.
-    QTimer.singleShot(45000, app.quit)
-    return app.exec()
+    QTimer.singleShot(700, shoot)
+    QTimer.singleShot(900, check)
+    QTimer.singleShot(4000, app.quit)  # страховка
+    app.exec()
+    return 0 if os.path.exists(path) else 2
+
+
+def main() -> int:
+    SHOTS.mkdir(exist_ok=True)
+
+    if "--one" in sys.argv:
+        idx = sys.argv.index("--one")
+        name, page, step = PAGES[int(sys.argv[idx + 1])]
+        return render_one(name, page, step)
+
+    config_dir = tempfile.mkdtemp(prefix="senor-shots-")
+    os.environ["SENOR_CONFIG_DIR"] = config_dir
+    seed_logs()
+
+    failed = []
+    for index, (name, page, step) in enumerate(PAGES):
+        print("shooting", name, page, flush=True)
+        env = dict(os.environ)
+        env["SENOR_CONFIG_DIR"] = config_dir
+        code = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve()), "--one", str(index)],
+            env=env,
+            check=False,
+        ).returncode
+        if code != 0:
+            failed.append(name)
+        time.sleep(0.15)
+
+    if failed:
+        print("не удалось снять:", ", ".join(failed), file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

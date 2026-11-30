@@ -7,6 +7,7 @@ from .consoles import ConsoleListModel
 from .diagnostics import Diagnostics
 from .discovery import Discovery
 from .launcher import Launcher
+from .logs import Logs
 from .logging_setup import get_logger
 from .psn import PsnAccount
 from .settings import Settings
@@ -27,6 +28,7 @@ class AppController(QObject):
         self._psn = PsnAccount(self)
         self._launcher = Launcher(self)
         self._diagnostics = Diagnostics(self)
+        self._logs = Logs(self)
         self._log = get_logger("senor.app")
 
         self._discovery.finished.connect(self._on_discovery_finished)
@@ -57,6 +59,10 @@ class AppController(QObject):
     @Property(QObject, constant=True)
     def diagnostics(self) -> Diagnostics:
         return self._diagnostics
+
+    @Property(QObject, constant=True)
+    def logs(self) -> Logs:
+        return self._logs
 
     @Property(str, constant=True)
     def version(self) -> str:

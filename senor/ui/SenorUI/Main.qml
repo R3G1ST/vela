@@ -22,7 +22,7 @@ ApplicationWindow {
     }
 
     property string page: "home"           // home | stream | psn | settings | onboarding
-    readonly property var pageOrder: ["home", "stream", "psn", "settings", "onboarding"]
+    readonly property var pageOrder: ["home", "stream", "psn", "settings", "onboarding", "logs"]
 
     // Для инструментов и скриншотов
     property string shotPath: ""
@@ -86,6 +86,7 @@ ApplicationWindow {
                     onSettingsClicked: app.show("settings")
                     onAddClicked: addConsoleDialog.open()
                     onPsnClicked: app.show("psn")
+                    onLogsClicked: app.show("logs")
                 }
                 StreamPage {
                     onExitClicked: app.show("home")
@@ -94,11 +95,15 @@ ApplicationWindow {
                 PsnPage { }
                 SettingsPage {
                     onDone: app.show("home")
+                    onLogsRequested: app.show("logs")
                 }
                 OnboardingPage {
                     step: app.onboardingStep
                     onFinished: app.show("home")
                     onScanRequested: App.scan()
+                }
+                LogsPage {
+                    onBackRequested: app.show("home")
                 }
             }
         }

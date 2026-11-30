@@ -19,7 +19,7 @@ def test_qml_loads_and_switches_pages(config_dir, app):
     assert engine.rootObjects(), "QML-корень не загрузился"
     window = engine.rootObjects()[0]
 
-    for page in ("home", "settings", "stream", "psn", "onboarding"):
+    for page in ("home", "settings", "stream", "psn", "onboarding", "logs"):
         window.setProperty("page", page)
         _spin(60)
         assert window.property("page") == page
