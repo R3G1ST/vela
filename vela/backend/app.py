@@ -1,6 +1,8 @@
 """Контроллер приложения: связывает QML с моделями и сервисами."""
 from __future__ import annotations
 
+import threading
+
 from PySide6.QtCore import Property, QCoreApplication, QObject, QTimer, Signal, Slot
 
 from . import chiaki_import
@@ -21,6 +23,9 @@ class AppController(QObject):
     toast = Signal(str)
     streamRequested = Signal()
     consoleSelected = Signal(int)
+    psnRefreshed = Signal(str, str, int)
+    psnRefreshFailed = Signal(str)
+    psnBusyChanged = Signal()
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
@@ -35,6 +40,10 @@ class AppController(QObject):
         self._controllers = ControllersInfo(self)
         self._log = get_logger("vela.app")
         self._engine = None
+        self._psn_busy = False
+        self._psn_thread = None
+        self.psnRefreshed.connect(self._apply_psn_refresh)
+        self.psnRefreshFailed.connect(self._fail_psn_refresh)
 
         if self._settings.lastConsole:
             self._consoles.select_id(self._settings.lastConsole)
@@ -275,6 +284,58 @@ class AppController(QObject):
     @Slot(result=bool)
     def importPsnFromChiaki(self) -> bool:
         return self._import_psn(quiet=False)
+
+    @Property(bool, notify=psnBusyChanged)
+    def psnRefreshing(self) -> bool:
+        return self._psn_busy
+
+    @Slot()
+    def refreshPsn(self) -> None:
+        if self._psn_busy:
+            return
+        if not self._psn.hasToken:
+            self.toast.emit("Сначала добавьте токен PSN")
+            return
+        token = self._psn.refreshToken
+        if not token:
+            self.toast.emit("Нет refresh_token — войдите в PSN заново")
+            return
+        self._psn_busy = True
+        self.psnBusyChanged.emit()
+        self._psn_thread = threading.Thread(target=self._refresh_psn_worker, args=(token,), daemon=True)
+        self._psn_thread.start()
+
+    def _refresh_psn_worker(self, token: str) -> None:
+        try:
+            from .psn_login import refresh_access_token
+
+            data = refresh_access_token(token)
+            self.psnRefreshed.emit(
+                data.get("access_token", ""),
+                data.get("refresh_token", ""),
+                int(data.get("expires_in") or 0),
+            )
+        except Exception as exc:  # noqa: BLE001 - сообщаем пользователю текст
+            self.psnRefreshFailed.emit(str(exc))
+
+    @Slot(str, str, int)
+    def _apply_psn_refresh(self, access_token: str, refresh_token: str, expires_in: int) -> None:
+        self._psn.update_tokens(access_token, refresh_token, expires_in)
+        self._psn_busy = False
+        self.psnBusyChanged.emit()
+        self._log.info("PSN: токен обновлён")
+        self.toast.emit("Токен PSN обновлён")
+
+    @Slot(str)
+    def _fail_psn_refresh(self, message: str) -> None:
+        self._psn_busy = False
+        self.psnBusyChanged.emit()
+        self._log.warning("PSN: не удалось обновить токен: %s", message)
+        self.toast.emit(f"Не удалось обновить токен: {message}")
+
+    def waitPsn(self, timeout: float = 5.0) -> None:
+        if self._psn_thread is not None:
+            self._psn_thread.join(timeout)
 
     @Slot()
     def openPsnLogin(self) -> None:

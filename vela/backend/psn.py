@@ -31,6 +31,10 @@ class PsnAccount(QObject):
         return bool(self._token)
 
     @Property(str, notify=changed)
+    def refreshToken(self) -> str:
+        return self._refresh_token
+
+    @Property(str, notify=changed)
     def accountId(self) -> str:
         if not self._account_id:
             return "—"
@@ -79,6 +83,13 @@ class PsnAccount(QObject):
             # вывести, поэтому оставляем прежний или пустой.
             self._account_id = self._account_id
         self._updated_at = time.time() if token else 0
+        self._save()
+
+    def update_tokens(self, access_token: str, refresh_token: str = "", expires_in: int = 0) -> None:
+        self._token = access_token or self._token
+        if refresh_token:
+            self._refresh_token = refresh_token
+        self._updated_at = time.time()
         self._save()
 
     def clear(self) -> None:

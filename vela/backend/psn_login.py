@@ -118,6 +118,37 @@ def exchange_code(code: str, timeout: float = 20.0) -> dict[str, Any]:
     }
 
 
+def refresh_access_token(refresh_token: str, timeout: float = 20.0) -> dict[str, Any]:
+    """Обновляет access_token по refresh_token (без повторного входа)."""
+    if not refresh_token:
+        raise RuntimeError("нет refresh_token — войдите в PSN заново")
+    body = urllib.parse.urlencode(
+        {
+            "grant_type": "refresh_token",
+            "refresh_token": refresh_token,
+            "scope": SCOPE,
+            "redirect_uri": REDIRECT,
+        }
+    ).encode()
+    request = urllib.request.Request(
+        TOKEN_URL,
+        data=body,
+        headers={
+            "Authorization": f"Basic {_basic_auth()}",
+            "Content-Type": "application/x-www-form-urlencoded",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if not payload.get("access_token"):
+        raise RuntimeError("PSN не вернул access_token")
+    return {
+        "access_token": payload["access_token"],
+        "refresh_token": payload.get("refresh_token", refresh_token),
+        "expires_in": int(payload.get("expires_in") or 0),
+    }
+
+
 def code_from_redirect(url: str) -> str | None:
     """Достаёт code из redirect-URL, если он там есть."""
     if not url.startswith(REDIRECT):

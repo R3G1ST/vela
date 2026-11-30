@@ -109,6 +109,12 @@ Item {
                             onClicked: App.openPsnLogin()
                         }
                         AppButton {
+                            text: qsTr("Обновить токен")
+                            icon: "refresh"
+                            enabled: App.psn.hasToken && !App.psnRefreshing
+                            onClicked: App.refreshPsn()
+                        }
+                        AppButton {
                             text: qsTr("Добавить токен")
                             icon: "plus"
                             onClicked: tokenDialog.open()
