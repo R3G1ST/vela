@@ -174,7 +174,9 @@ ApplicationWindow {
         function onToast(message) { toast.show(message); }
         function onStreamStarted() { app.hide(); }
         function onStreamFinished(code) {
-            app.show();
+            app.visible = true;
+            app.raise();
+            app.requestActivate();
             app.show("home");
         }
         function onNetworkReported(report) {

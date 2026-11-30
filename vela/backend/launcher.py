@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import logging
 import os
 import plistlib
 import re
@@ -283,6 +284,9 @@ class Launcher(QObject):
             return
         if proc.returncode != 0:
             lines = (err or out or "").strip().splitlines()
+            logging.getLogger("vela.launcher").warning(
+                "chiaki завершился с кодом %s: %s", proc.returncode, (lines[-1] if lines else "")
+            )
             text = lines[-1] if lines else f"chiaki-ng завершился с кодом {proc.returncode}"
             if "No configuration found" in text:
                 text = QCoreApplication.translate(
