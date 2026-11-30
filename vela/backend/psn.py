@@ -79,12 +79,6 @@ class PsnAccount(QObject):
         self._updated_at = 0
         self._save()
 
-    def refresh(self) -> None:
-        if not self._token:
-            return
-        self._updated_at = time.time()
-        self._save()
-
     @staticmethod
     def encode_account_id(numeric_id: str) -> str:
         """Кодирует числовой PSN ID в Account-ID (base64 от 'id:<id>')."""

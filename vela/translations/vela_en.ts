@@ -341,6 +341,15 @@
     </message>
     <message>
         <location filename="../ui/VelaUI/pages/HomePage.qml" line="351" />
+        <source>Импорт из chiaki-ng</source>
+        <translation>Import from chiaki-ng</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="476" />
+        <source>Vela %1 · Remote Play</source>
+        <translation>Vela %1 · Remote Play</translation>
+    </message>
+    <message>
         <source>Обновить токен</source>
         <translation>Refresh token</translation>
     </message>
@@ -417,9 +426,8 @@
         <translation>Errors and diagnostics</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="476" />
         <source>Vela 0.1 · прототип продукта</source>
-        <translation>Vela 0.1 · product prototype</translation>
+        <translation type="vanished">Vela 0.1 · product prototype</translation>
     </message>
     <message>
         <location filename="../ui/VelaUI/pages/HomePage.qml" line="499" />
@@ -659,82 +667,95 @@
         <translation>Account ID</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="96" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="95" />
+        <source>Токен действует ограниченное время. Чтобы продлить доступ, создайте новый токен в chiaki-ng и сохраните его здесь.</source>
+        <translation>The token expires after a while. To extend access, create a new token in chiaki-ng and save it here.</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="106" />
         <source>Добавить токен</source>
         <translation>Add token</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="102" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="112" />
         <source>Импорт из chiaki-ng</source>
         <translation>Import from chiaki-ng</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="107" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="204" />
+        <source>Где взять: chiaki-ng → Settings → Config → «Login to PSN» → «Create PSN Automatic Remote Connection Token». Скопируйте токен и вставьте сюда.</source>
+        <translation>Where to get it: chiaki-ng → Settings → Config → “Login to PSN” → “Create PSN Automatic Remote Connection Token”. Copy the token and paste it here.</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="211" />
+        <source>Токен не отправляется никуда, кроме консоли, и хранится только на этом устройстве.</source>
+        <translation>The token is only sent to your console and stays on this device.</translation>
+    </message>
+    <message>
         <source>Обновить</source>
         <translation>Refresh</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="112" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="117" />
         <source>Выйти</source>
         <translation>Sign out</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="130" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="135" />
         <source>Зачем это нужно</source>
         <translation>Why this matters</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="137" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="142" />
         <source>Автоматическая регистрация консоли по аккаунту PSN</source>
         <translation>Automatic console registration with your PSN account</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="138" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="143" />
         <source>Подключение из любой сети без проброса портов</source>
         <translation>Connect from any network without port forwarding</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="139" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="144" />
         <source>Список ваших консолей PS5 и PS4</source>
         <translation>Your PS5 and PS4 consoles</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="159" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="164" />
         <source>Токен хранится только на этом устройстве.</source>
         <translation>The token is stored on this device only.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="172" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="177" />
         <source>Токен PSN</source>
         <translation>PSN token</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="191" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="196" />
         <source>Вставьте токен Remote Play из chiaki-ng</source>
         <translation>Paste the Remote Play token from chiaki-ng</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="199" />
         <source>Токен создаётся на сайте PlayStation в разделе Remote Play и действует ограниченное время. Он не отправляется никуда, кроме консоли.</source>
         <translation>The token is created on the PlayStation website under Remote Play and expires after a while. It is never sent anywhere except your console.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="207" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="219" />
         <source>Токен</source>
         <translation>Token</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="221" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="233" />
         <source>Account ID (необязательно, base64)</source>
         <translation>Account ID (optional, base64)</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="236" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="248" />
         <source>Отмена</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="238" />
+        <location filename="../ui/VelaUI/pages/PsnPage.qml" line="250" />
         <source>Сохранить</source>
         <translation>Save</translation>
     </message>
@@ -1392,12 +1413,10 @@
         <translation>PSN token removed</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="292" />
         <source>Токен PSN обновлён</source>
         <translation>PSN token refreshed</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="292" />
         <source>Сначала добавьте токен</source>
         <translation>Add a token first</translation>
     </message>

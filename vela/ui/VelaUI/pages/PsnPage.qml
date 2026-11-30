@@ -89,6 +89,16 @@ Item {
                         Text { text: App.psn.accountId; color: Theme.textFaint; font.pixelSize: Theme.sizeSmall }
                     }
 
+                    Text {
+                        Layout.fillWidth: true
+                        Layout.topMargin: Theme.spaceXs
+                        text: qsTr("Токен действует ограниченное время. Чтобы продлить доступ, создайте новый токен в chiaki-ng и сохраните его здесь.")
+                        color: Theme.textFaint
+                        font.pixelSize: Theme.sizeCaption
+                        wrapMode: Text.WordWrap
+                        lineHeight: 1.3
+                    }
+
                     Row {
                         Layout.topMargin: Theme.spaceSm
                         spacing: Theme.spaceSm
@@ -102,11 +112,6 @@ Item {
                             text: qsTr("Импорт из chiaki-ng")
                             icon: "plus"
                             onClicked: App.importPsnFromChiaki()
-                        }
-                        AppButton {
-                            text: qsTr("Обновить")
-                            icon: "refresh"
-                            onClicked: App.refreshPsn()
                         }
                         AppButton {
                             text: qsTr("Выйти")
@@ -196,9 +201,16 @@ Item {
             Text {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
-                text: qsTr("Токен создаётся на сайте PlayStation в разделе Remote Play и действует ограниченное время. Он не отправляется никуда, кроме консоли.")
+                text: qsTr("Где взять: chiaki-ng → Settings → Config → «Login to PSN» → «Create PSN Automatic Remote Connection Token». Скопируйте токен и вставьте сюда.")
                 color: Theme.textDim
                 font.pixelSize: Theme.sizeSmall
+            }
+            Text {
+                Layout.fillWidth: true
+                wrapMode: Text.WordWrap
+                text: qsTr("Токен не отправляется никуда, кроме консоли, и хранится только на этом устройстве.")
+                color: Theme.textFaint
+                font.pixelSize: Theme.sizeCaption
             }
 
             TextField {

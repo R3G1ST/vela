@@ -286,11 +286,6 @@ class AppController(QObject):
         self._psn.clear()
         self.toast.emit(QCoreApplication.translate("backend", 'Токен PSN удалён'))
 
-    @Slot()
-    def refreshPsn(self) -> None:
-        self._psn.refresh()
-        self.toast.emit(QCoreApplication.translate("backend", 'Токен PSN обновлён') if self._psn.hasToken else QCoreApplication.translate("backend", 'Сначала добавьте токен'))
-
     @Slot(result=str)
     def diagnosticsReport(self) -> str:
         return self._diagnostics.report

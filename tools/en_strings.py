@@ -221,6 +221,12 @@ EN = {
     "Оформление": "Appearance",
     "Переключатель": "Toggle",
     "О программе": "About",
+    "Токен действует ограниченное время. Чтобы продлить доступ, создайте новый токен в chiaki-ng и сохраните его здесь.":
+        "The token expires after a while. To extend access, create a new token in chiaki-ng and save it here.",
+    "Где взять: chiaki-ng → Settings → Config → «Login to PSN» → «Create PSN Automatic Remote Connection Token». Скопируйте токен и вставьте сюда.":
+        "Where to get it: chiaki-ng → Settings → Config → “Login to PSN” → “Create PSN Automatic Remote Connection Token”. Copy the token and paste it here.",
+    "Токен не отправляется никуда, кроме консоли, и хранится только на этом устройстве.":
+        "The token is only sent to your console and stays on this device.",
     "Профиль настроек": "Settings profile",
     "Разные наборы параметров для разных телевизоров и сценариев":
         "Different sets of settings for different TVs and scenarios",

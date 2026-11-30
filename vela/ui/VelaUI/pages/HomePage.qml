@@ -347,11 +347,11 @@ Item {
                             }
                             Item { Layout.fillWidth: true }
                             IconButton {
-                                icon: "refresh"
-                                tip: qsTr("Обновить токен")
+                                icon: "plus"
+                                tip: qsTr("Импорт из chiaki-ng")
                                 implicitWidth: 34
                                 implicitHeight: 34
-                                onClicked: App.refreshPsn()
+                                onClicked: App.importPsnFromChiaki()
                             }
                         }
 
