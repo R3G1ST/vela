@@ -17,6 +17,7 @@ SettingRow 1.0 components/SettingRow.qml
 Skeleton 1.0 components/Skeleton.qml
 Toast 1.0 components/Toast.qml
 AddConsoleDialog 1.0 components/AddConsoleDialog.qml
+EditConsoleDialog 1.0 components/EditConsoleDialog.qml
 
 HomePage 1.0 pages/HomePage.qml
 SettingsPage 1.0 pages/SettingsPage.qml

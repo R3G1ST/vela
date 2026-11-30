@@ -218,6 +218,49 @@
     </message>
 </context>
 <context>
+    <name>EditConsoleDialog</name>
+    <message>
+        <location filename="../ui/VelaUI/components/EditConsoleDialog.qml" line="8" />
+        <source>Изменить консоль</source>
+        <translation>Edit console</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/components/EditConsoleDialog.qml" line="35" />
+        <source>Параметры консоли</source>
+        <translation>Console settings</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/components/EditConsoleDialog.qml" line="44" />
+        <source>Адрес можно оставить пустым — Vela подставит его после поиска по MAC.</source>
+        <translation>The address can be left empty — Vela will fill it after a MAC-based scan.</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/components/EditConsoleDialog.qml" line="52" />
+        <source>Название</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/components/EditConsoleDialog.qml" line="67" />
+        <source>IP-адрес, например 192.168.1.42</source>
+        <translation>IP address, e.g. 192.168.1.42</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/components/EditConsoleDialog.qml" line="82" />
+        <source>Имя в chiaki-ng</source>
+        <translation>Name in chiaki-ng</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/components/EditConsoleDialog.qml" line="99" />
+        <source>Отмена</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/components/EditConsoleDialog.qml" line="104" />
+        <source>Сохранить</source>
+        <translation>Save</translation>
+    </message>
+</context>
+<context>
     <name>GamepadHints</name>
     <message>
         <location filename="../ui/VelaUI/components/GamepadHints.qml" line="10" />
@@ -243,201 +286,206 @@
 <context>
     <name>HomePage</name>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="19" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="20" />
         <source>В сети</source>
         <translation>Online</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="20" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="21" />
         <source>Спящий режим</source>
         <translation>Rest mode</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="21" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="22" />
         <source>Не в сети</source>
         <translation>Offline</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="22" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="23" />
         <source>Неизвестно</source>
         <translation>Unknown</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="39" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="40" />
         <source>Мои консоли</source>
         <translation>My consoles</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="45" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="46" />
         <source>Remote Play для PlayStation 5 и PlayStation 4</source>
         <translation>Remote Play for PlayStation 5 and PlayStation 4</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="55" />
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="276" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="56" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="284" />
         <source>Найти консоль</source>
         <translation>Find console</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="59" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="60" />
         <source>Добавить консоль</source>
         <translation>Add console</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="119" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="120" />
         <source>Отменить</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="119" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="120" />
         <source>Найти консоли</source>
         <translation>Find consoles</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="222" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="223" />
         <source>адрес не указан</source>
         <translation>address not set</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="231" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="232" />
         <source>Играть</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="237" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="238" />
         <source>Разбудить</source>
         <translation>Wake up</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="243" />
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="306" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="244" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="314" />
         <source>Настройки стрима</source>
         <translation>Stream settings</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="259" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="250" />
+        <source>Изменить консоль</source>
+        <translation>Edit console</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="267" />
         <source>Пока нет консолей</source>
         <translation>No consoles yet</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="268" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="276" />
         <source>Добавьте PlayStation вручную или найдите её в локальной сети.</source>
         <translation>Add your PlayStation manually or find it on the local network.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="276" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="284" />
         <source>Отменить поиск</source>
         <translation>Cancel scan</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="282" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="290" />
         <source>Добавить вручную</source>
         <translation>Add manually</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="319" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="327" />
         <source> Мбит/с</source>
         <translation> Mbps</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="343" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="351" />
         <source>Аккаунт PSN</source>
         <translation>PSN account</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="351" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="359" />
         <source>Импорт из chiaki-ng</source>
         <translation>Import from chiaki-ng</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="476" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="484" />
         <source>Vela %1 · Remote Play</source>
         <translation>Vela %1 · Remote Play</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="361" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="369" />
         <source>Подключено</source>
         <translation>Connected</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="361" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="369" />
         <source>Не подключено</source>
         <translation>Not connected</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="365" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="373" />
         <source>Добавьте токен</source>
         <translation>Add a token</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="372" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="380" />
         <source>Автоматическая регистрация и игра вне домашней сети без проброса портов.</source>
         <translation>Automatic registration and play outside your home network without port forwarding.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="381" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="389" />
         <source>Управление аккаунтом</source>
         <translation>Manage account</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="396" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="404" />
         <source>Быстрые действия</source>
         <translation>Quick actions</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="404" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="412" />
         <source>Проверить сеть</source>
         <translation>Check network</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="404" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="412" />
         <source>NAT, PSN, задержка</source>
         <translation>NAT, PSN, latency</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="405" />
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="485" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="413" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="493" />
         <source>Диагностика</source>
         <translation>Diagnostics</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="405" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="413" />
         <source>Среда и конфигурация</source>
         <translation>Environment and configuration</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="406" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="414" />
         <source>Раскладка контроллера</source>
         <translation>Controller layout</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="406" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="414" />
         <source>Кнопки и сенсор</source>
         <translation>Buttons and touchpad</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="407" />
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="522" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="415" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="530" />
         <source>Логи</source>
         <translation>Logs</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="407" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="415" />
         <source>Ошибки и диагностика</source>
         <translation>Errors and diagnostics</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="499" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="507" />
         <source>Сведения о среде</source>
         <translation>Environment details</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="524" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="532" />
         <source>Экспорт отчёта</source>
         <translation>Export report</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="529" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="537" />
         <source>Закрыть</source>
         <translation>Close</translation>
     </message>
@@ -1343,174 +1391,174 @@
 <context>
     <name>backend</name>
     <message>
-        <location filename="../backend/app.py" line="52" />
-        <location filename="../backend/discovery.py" line="133" />
+        <location filename="../backend/app.py" line="59" />
+        <location filename="../backend/discovery.py" line="193" />
         <source>Поиск отменён</source>
         <translation>Scan cancelled</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="123" />
+        <location filename="../backend/app.py" line="172" />
         <source>Укажите название консоли</source>
         <translation>Enter a console name</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="126" />
+        <location filename="../backend/app.py" line="175" />
         <source>Некорректный адрес: нужен IP или имя хоста</source>
         <translation>Invalid address: an IP or host name is required</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="133" />
+        <location filename="../backend/app.py" line="182" />
         <source>Консоль с адресом %1 уже добавлена</source>
         <translation>A console with address %1 already exists</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="137" />
+        <location filename="../backend/app.py" line="186" />
         <source>Консоль «%1» добавлена</source>
         <translation>Console “%1” added</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="147" />
+        <location filename="../backend/app.py" line="196" />
         <source>Консоль «%1» удалена</source>
         <translation>Console “%1” removed</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="160" />
+        <location filename="../backend/app.py" line="219" />
         <source>Консоль уже в сети</source>
         <translation>The console is already online</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="163" />
+        <location filename="../backend/app.py" line="222" />
         <source>Отправка пакета пробуждения для «%1»…</source>
         <translation>Sending a wake-up packet to “%1”…</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="167" />
+        <location filename="../backend/app.py" line="226" />
         <source>«%1» в сети</source>
         <translation>“%1” is online</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="175" />
+        <location filename="../backend/app.py" line="234" />
         <source>Добавьте консоль, чтобы начать</source>
         <translation>Add a console to get started</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="178" />
+        <location filename="../backend/app.py" line="237" />
         <location filename="../backend/launcher.py" line="227" />
         <source>Ядро chiaki-ng не найдено — демонстрационный режим</source>
         <translation>chiaki-ng core not found — demo mode</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="182" />
+        <location filename="../backend/app.py" line="241" />
         <source>Укажите адрес консоли, чтобы запустить стрим</source>
         <translation>Enter the console address to start streaming</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="220" />
+        <location filename="../backend/app.py" line="290" />
         <source>Консоли не найдены</source>
         <translation>No consoles found</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="222" />
+        <location filename="../backend/app.py" line="292" />
         <source>Добавлено консолей: %1</source>
         <translation>Consoles added: %1</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="222" />
+        <location filename="../backend/app.py" line="292" />
         <source> (демо)</source>
         <translation> (demo)</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="224" />
+        <location filename="../backend/app.py" line="294" />
         <source>Новых консолей не найдено</source>
         <translation>No new consoles found</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="230" />
+        <location filename="../backend/app.py" line="300" />
         <source>Конфигурация chiaki-ng не найдена</source>
         <translation>chiaki-ng configuration not found</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="266" />
+        <location filename="../backend/app.py" line="336" />
         <source>Импортировано консолей: %1</source>
         <translation>Consoles imported: %1</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="268" />
+        <location filename="../backend/app.py" line="338" />
         <source>Новых консолей в конфигурации chiaki-ng нет</source>
         <translation>No new consoles in the chiaki-ng configuration</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="276" />
+        <location filename="../backend/app.py" line="346" />
         <source>В конфигурации chiaki-ng токен PSN не найден</source>
         <translation>No PSN token found in the chiaki-ng configuration</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="281" />
+        <location filename="../backend/app.py" line="351" />
         <source>Токен PSN импортирован из chiaki-ng</source>
         <translation>PSN token imported from chiaki-ng</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="392" />
+        <location filename="../backend/app.py" line="462" />
         <source>Токен PSN сохранён</source>
         <translation>PSN token saved</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="392" />
+        <location filename="../backend/app.py" line="462" />
         <source>Токен PSN очищен</source>
         <translation>PSN token cleared</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="397" />
+        <location filename="../backend/app.py" line="467" />
         <source>Токен PSN удалён</source>
         <translation>PSN token removed</translation>
     </message>
     <message>
-        <location filename="../backend/consoles.py" line="89" />
+        <location filename="../backend/consoles.py" line="94" />
         <source>В сети</source>
         <translation>Online</translation>
     </message>
     <message>
-        <location filename="../backend/consoles.py" line="90" />
+        <location filename="../backend/consoles.py" line="95" />
         <source>Спящий режим</source>
         <translation>Rest mode</translation>
     </message>
     <message>
-        <location filename="../backend/consoles.py" line="91" />
+        <location filename="../backend/consoles.py" line="96" />
         <source>Не в сети</source>
         <translation>Offline</translation>
     </message>
     <message>
-        <location filename="../backend/consoles.py" line="92" />
+        <location filename="../backend/consoles.py" line="97" />
         <source>Неизвестно</source>
         <translation>Unknown</translation>
     </message>
     <message>
-        <location filename="../backend/discovery.py" line="80" />
+        <location filename="../backend/discovery.py" line="140" />
         <source>Готово к поиску</source>
         <translation>Ready to scan</translation>
     </message>
     <message>
-        <location filename="../backend/discovery.py" line="113" />
+        <location filename="../backend/discovery.py" line="173" />
         <source>Поиск консолей в локальной сети…</source>
         <translation>Scanning the local network for consoles…</translation>
     </message>
     <message>
-        <location filename="../backend/discovery.py" line="156" />
+        <location filename="../backend/discovery.py" line="215" />
         <source>Найдено консолей: %1 (демо-режим: chiaki-cli не найден)</source>
         <translation>Consoles found: %1 (demo mode: chiaki-cli not found)</translation>
     </message>
     <message>
-        <location filename="../backend/discovery.py" line="158" />
+        <location filename="../backend/discovery.py" line="217" />
         <source>Найдено консолей: %1</source>
         <translation>Consoles found: %1</translation>
     </message>
     <message>
-        <location filename="../backend/discovery.py" line="164" />
+        <location filename="../backend/discovery.py" line="223" />
         <source>Поиск занял слишком много времени. Попробуйте ещё раз.</source>
         <translation>The scan took too long. Please try again.</translation>
     </message>
     <message>
-        <location filename="../backend/discovery.py" line="170" />
+        <location filename="../backend/discovery.py" line="229" />
         <source>Ошибка поиска</source>
         <translation>Scan failed</translation>
     </message>

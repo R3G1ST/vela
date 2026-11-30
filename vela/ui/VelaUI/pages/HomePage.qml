@@ -12,6 +12,7 @@ Item {
     signal psnClicked()
     signal logsClicked()
     signal controllersClicked()
+    signal editClicked()
 
     readonly property var current: App.consoles.current
 
@@ -243,6 +244,13 @@ Item {
                                 text: qsTr("Настройки стрима")
                                 icon: "sliders"
                                 onClicked: root.settingsClicked()
+                            }
+                            IconButton {
+                                icon: "keyboard"
+                                tip: qsTr("Изменить консоль")
+                                implicitWidth: 38
+                                implicitHeight: 38
+                                onClicked: root.editClicked()
                             }
                         }
                     }

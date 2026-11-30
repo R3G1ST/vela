@@ -195,6 +195,16 @@ class AppController(QObject):
         if item:
             self.toast.emit(QCoreApplication.translate("backend", 'Консоль «%1» удалена').replace("%1", item.name))
 
+    @Slot(int, str, str, str, result=bool)
+    def editConsole(self, row: int, name: str, address: str, chiaki_name: str) -> bool:
+        if not is_valid_address(address):
+            self.toast.emit("Некорректный адрес: нужен IP или имя хоста")
+            return False
+        ok = self._consoles.update_console(row, name, address, chiaki_name)
+        if ok:
+            self.toast.emit("Консоль обновлена")
+        return ok
+
     @Slot(int)
     def selectConsole(self, row: int) -> None:
         self._consoles.select(row)

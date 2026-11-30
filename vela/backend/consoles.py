@@ -237,6 +237,19 @@ class ConsoleListModel(QAbstractListModel):
         self.changed.emit()
         self._save()
 
+    def update_console(
+        self,
+        row: int,
+        name: str,
+        address: str,
+        chiaki_name: str = "",
+    ) -> bool:
+        item = self.at(row)
+        if item is None:
+            return False
+        item.update(name=name.strip() or item.name, address=address.strip(), chiaki_name=chiaki_name.strip())
+        return True
+
     def select(self, row: int) -> None:
         if 0 <= row < len(self._items) and row != self._current:
             self._current = row

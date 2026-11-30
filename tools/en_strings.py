@@ -221,6 +221,13 @@ EN = {
     "Оформление": "Appearance",
     "Переключатель": "Toggle",
     "О программе": "About",
+    "Изменить консоль": "Edit console",
+    "Параметры консоли": "Console settings",
+    "Адрес можно оставить пустым — Vela подставит его после поиска по MAC.":
+        "The address can be left empty — Vela will fill it after a MAC-based scan.",
+    "IP-адрес, например 192.168.1.42": "IP address, e.g. 192.168.1.42",
+    "Название": "Name",
+    "Имя в chiaki-ng": "Name in chiaki-ng",
     "Регистрация консоли": "Console registration",
     "Ядро chiaki-ng встроено в Vela — устанавливать отдельно не нужно. Регистрация консоли выполняется один раз.":
         "The chiaki-ng core is bundled with Vela — no separate install needed. Console registration is a one-time step.",

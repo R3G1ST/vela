@@ -218,6 +218,7 @@ ApplicationWindow {
                     onPsnClicked: app.show("psn")
                     onLogsClicked: app.show("logs")
                     onControllersClicked: app.show("controllers")
+                    onEditClicked: editConsoleDialog.open()
                 }
                 StreamPage {
                     onExitClicked: app.show("home")
@@ -253,6 +254,10 @@ ApplicationWindow {
     }
 
     AddConsoleDialog { }
+    EditConsoleDialog {
+        id: editConsoleDialog
+        onOpened: load()
+    }
 
     Shortcut { sequence: "Ctrl+1"; onActivated: app.show("home") }
     Shortcut { sequence: "Ctrl+2"; onActivated: app.show("settings") }
