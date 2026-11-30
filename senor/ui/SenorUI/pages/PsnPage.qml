@@ -99,6 +99,11 @@ Item {
                             onClicked: tokenDialog.open()
                         }
                         AppButton {
+                            text: qsTr("Импорт из chiaki-ng")
+                            icon: "plus"
+                            onClicked: App.importPsnFromChiaki()
+                        }
+                        AppButton {
                             text: qsTr("Обновить")
                             icon: "refresh"
                             onClicked: App.refreshPsn()

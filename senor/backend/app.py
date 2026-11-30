@@ -36,6 +36,9 @@ class AppController(QObject):
         self._discovery.cancelled.connect(lambda: self.toast.emit("Поиск отменён"))
         self._launcher.failed.connect(self.toast.emit)
         self._launcher.launched.connect(self.toast.emit)
+        # Тихо подхватываем токен PSN из chiaki-ng при первом запуске.
+        if not self._psn.hasToken:
+            self._import_psn(quiet=True)
 
     # --- свойства --------------------------------------------------------
     @Property(QObject, constant=True)
@@ -226,6 +229,23 @@ class AppController(QObject):
         else:
             self.toast.emit("Новых консолей в конфигурации chiaki-ng нет")
         return added
+
+    def _import_psn(self, quiet: bool = False) -> bool:
+        data, path = chiaki_import.load_psn()
+        token = (data.get("token") or "").strip()
+        if path is None or not token:
+            if not quiet:
+                self.toast.emit("В конфигурации chiaki-ng токен PSN не найден")
+            return False
+        self._psn.set_token(token, data.get("account_id") or "")
+        self._log.info("токен PSN импортирован из %s", path)
+        if not quiet:
+            self.toast.emit("Токен PSN импортирован из chiaki-ng")
+        return True
+
+    @Slot(result=bool)
+    def importPsnFromChiaki(self) -> bool:
+        return self._import_psn(quiet=False)
 
     @Slot(str, str)
     def setPsnToken(self, token: str, account_id: str) -> None:

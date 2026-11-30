@@ -124,6 +124,48 @@ def parse_file(path: Path) -> list[dict[str, Any]]:
     return parse_ini(path)
 
 
+def parse_psn_ini(path: Path) -> dict[str, str]:
+    parser = configparser.RawConfigParser(strict=False)
+    try:
+        parser.read(path, encoding="utf-8")
+    except (OSError, configparser.Error):
+        return {}
+    if not parser.has_section("settings"):
+        return {}
+    return {
+        "token": parser.get("settings", "psn_auth_token", fallback=""),
+        "account_id": parser.get("settings", "psn_account_id", fallback=""),
+        "refresh_token": parser.get("settings", "psn_refresh_token", fallback=""),
+    }
+
+
+def parse_psn_plist(path: Path) -> dict[str, str]:
+    try:
+        with path.open("rb") as fh:
+            data = plistlib.load(fh)
+    except (OSError, plistlib.InvalidFileException, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    section = data.get("settings")
+    if not isinstance(section, dict):
+        return {}
+    return {
+        "token": str(section.get("psn_auth_token", "") or ""),
+        "account_id": str(section.get("psn_account_id", "") or ""),
+        "refresh_token": str(section.get("psn_refresh_token", "") or ""),
+    }
+
+
+def load_psn() -> tuple[dict[str, str], Path | None]:
+    path = find_config()
+    if path is None:
+        return {}, None
+    if path.suffix.lower() == ".plist":
+        return parse_psn_plist(path), path
+    return parse_psn_ini(path), path
+
+
 def load_hosts() -> tuple[list[dict[str, Any]], Path | None]:
     path = find_config()
     if path is None:
