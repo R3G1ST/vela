@@ -427,7 +427,12 @@
         <translation>Environment details</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="523" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="524" />
+        <source>Экспорт отчёта</source>
+        <translation>Export report</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="529" />
         <source>Закрыть</source>
         <translation>Close</translation>
     </message>
@@ -1430,17 +1435,17 @@
         <translation>PSN token imported from chiaki-ng</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="371" />
+        <location filename="../backend/app.py" line="378" />
         <source>Токен PSN сохранён</source>
         <translation>PSN token saved</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="371" />
+        <location filename="../backend/app.py" line="378" />
         <source>Токен PSN очищен</source>
         <translation>PSN token cleared</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="376" />
+        <location filename="../backend/app.py" line="383" />
         <source>Токен PSN удалён</source>
         <translation>PSN token removed</translation>
     </message>
@@ -1550,22 +1555,22 @@
         <translation>Token refreshed %1 h ago</translation>
     </message>
     <message>
-        <location filename="../backend/diagnostics.py" line="21" />
+        <location filename="../backend/diagnostics.py" line="26" />
         <source>Приложение</source>
         <translation>Application</translation>
     </message>
     <message>
-        <location filename="../backend/diagnostics.py" line="22" />
+        <location filename="../backend/diagnostics.py" line="27" />
         <source>Операционная система</source>
         <translation>Operating system</translation>
     </message>
     <message>
-        <location filename="../backend/diagnostics.py" line="23" />
+        <location filename="../backend/diagnostics.py" line="28" />
         <source>Каталог конфигурации</source>
         <translation>Config directory</translation>
     </message>
     <message>
-        <location filename="../backend/diagnostics.py" line="24" />
+        <location filename="../backend/diagnostics.py" line="29" />
         <source>не найден</source>
         <translation>not found</translation>
     </message>

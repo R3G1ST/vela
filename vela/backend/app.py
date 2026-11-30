@@ -359,6 +359,13 @@ class AppController(QObject):
             self._log.info("PSN: вход выполнен")
             self.toast.emit("Аккаунт PSN подключён")
 
+    @Slot(result=str)
+    def exportDiagnostics(self) -> str:
+        path = self._diagnostics.exportArchive()
+        self.toast.emit(f"Отчёт сохранён: {path}")
+        self._log.info("диагностика экспортирована: %s", path)
+        return path
+
     @Slot()
     def resetSettings(self) -> None:
         self._settings.reset()

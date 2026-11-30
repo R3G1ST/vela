@@ -221,6 +221,7 @@ EN = {
     "Оформление": "Appearance",
     "Переключатель": "Toggle",
     "О программе": "About",
+    "Экспорт отчёта": "Export report",
     "срок неизвестен": "expiry unknown",
     "токен истёк": "token expired",
     "истекает через %1 мин": "expires in %1 min",

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import base64
 import json
+import logging
 import os
 import struct
 import sys
@@ -312,5 +313,6 @@ class PsnLoginDialog:  # создаётся лениво, чтобы не тян
     def _on_exchange_err(self, message: str) -> None:
         self._busy = False
         self._code_handled = False
+        logging.getLogger("vela.psn").warning("PSN login failed: %s", message)
         self._status.setText(f"Не удалось войти: {message}")
         self._dialog.setWindowTitle("Вход в PSN — ошибка")

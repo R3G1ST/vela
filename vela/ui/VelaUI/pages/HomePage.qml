@@ -520,6 +520,12 @@ Item {
                 Layout.fillWidth: true
                 Item { Layout.fillWidth: true }
                 AppButton { text: qsTr("Логи"); icon: "info"; variant: "ghost"; onClicked: { diagnosticsDialog.close(); root.logsClicked(); } }
+                AppButton {
+                    text: qsTr("Экспорт отчёта")
+                    icon: "exit"
+                    variant: "primary"
+                    onClicked: { App.exportDiagnostics(); diagnosticsDialog.close(); }
+                }
                 AppButton { text: qsTr("Закрыть"); variant: "ghost"; onClicked: diagnosticsDialog.close() }
             }
         }
