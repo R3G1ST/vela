@@ -21,6 +21,8 @@ DEFAULTS: dict[str, Any] = {
     "mic": False,
     "rememberWindow": True,
     "binaryPath": "",
+    "streamProfile": "",
+    "fullscreen": True,
 }
 
 
@@ -143,6 +145,22 @@ class Settings(QObject):
     @binaryPath.setter
     def binaryPath(self, value: str) -> None:
         self.set("binaryPath", value.strip())
+
+    @Property(str, notify=changed)
+    def streamProfile(self) -> str:
+        return self._values["streamProfile"]
+
+    @streamProfile.setter
+    def streamProfile(self, value: str) -> None:
+        self.set("streamProfile", value.strip())
+
+    @Property(bool, notify=changed)
+    def fullscreen(self) -> bool:
+        return bool(self._values["fullscreen"])
+
+    @fullscreen.setter
+    def fullscreen(self, value: bool) -> None:
+        self.set("fullscreen", bool(value))
 
     @Property(bool, notify=changed)
     def mic(self) -> bool:

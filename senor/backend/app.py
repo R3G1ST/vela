@@ -134,9 +134,15 @@ class AppController(QObject):
         if item is None:
             self.toast.emit("Добавьте консоль, чтобы начать")
             return
-        if self._launcher.launch(item):
+        if not self._launcher.binary:
+            self.toast.emit("Ядро chiaki-ng не найдено — демонстрационный режим")
+            self.streamRequested.emit()
             return
-        self.streamRequested.emit()
+        if not item.address:
+            self.toast.emit("Укажите адрес консоли, чтобы запустить стрим")
+            return
+        self._log.info("запуск стрима: %s (%s)", item.name, item.address)
+        self._launcher.launch(item)
 
     @Slot()
     def scan(self) -> None:

@@ -392,6 +392,40 @@ Item {
 
                             SettingRow {
                                 Layout.fillWidth: true
+                                title: qsTr("Профиль chiaki-ng")
+                                subtitle: qsTr("Имя профиля настроек. Пусто — профиль по умолчанию")
+                                TextField {
+                                    id: profileField
+                                    width: 220
+                                    text: App.settings.streamProfile
+                                    placeholderText: qsTr("по умолчанию")
+                                    color: Theme.text
+                                    placeholderTextColor: Theme.textFaint
+                                    font.pixelSize: Theme.sizeSmall
+                                    onEditingFinished: App.settings.streamProfile = text
+                                    background: Rectangle {
+                                        radius: Theme.radiusSm
+                                        color: Theme.surfaceAlt
+                                        border.width: 1
+                                        border.color: profileField.activeFocus ? Theme.accent : Theme.strokeSoft
+                                    }
+                                }
+                            }
+                            Rectangle { Layout.fillWidth: true; height: 1; color: Theme.strokeSoft }
+
+                            SettingRow {
+                                Layout.fillWidth: true
+                                title: qsTr("Полный экран при стриме")
+                                subtitle: qsTr("Запускать окно стрима развёрнутым")
+                                AppSwitch {
+                                    checked: App.settings.fullscreen
+                                    onToggled: App.settings.fullscreen = checked
+                                }
+                            }
+                            Rectangle { Layout.fillWidth: true; height: 1; color: Theme.strokeSoft }
+
+                            SettingRow {
+                                Layout.fillWidth: true
                                 title: qsTr("Импорт из chiaki-ng")
                                 subtitle: qsTr("Добавить консоли из конфигурации chiaki-ng")
                                 AppButton {

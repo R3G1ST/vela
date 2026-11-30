@@ -35,6 +35,32 @@ def _is_executable_file(path: str | Path) -> bool:
     return p.is_file() and os.access(p, os.X_OK)
 
 
+def build_stream_args(
+    binary: str,
+    name: str,
+    address: str,
+    profile: str = "",
+    fullscreen: bool = False,
+    opengl: bool = False,
+) -> list[str] | None:
+    """Собирает команду `chiaki stream`, совместимую с chiaki-ng.
+
+    Возвращает None, если не хватает адреса: без него CLI не запустится.
+    """
+    name = (name or "").strip()
+    address = (address or "").strip()
+    if not binary or not name or not address:
+        return None
+    args = [binary, "stream", name, address]
+    if profile:
+        args += ["--profile", profile]
+    if fullscreen:
+        args.append("--fullscreen")
+    if opengl:
+        args.append("--opengl")
+    return args
+
+
 def resolve_binary(env_value: str, custom: str, which=shutil.which,
                    exists=_is_executable_file, bundles=None) -> str:
     if env_value and exists(env_value):
@@ -82,11 +108,22 @@ class Launcher(QObject):
             return False
         binary = self.binary
         if not binary:
-            self.failed.emit("Ядро chiaki-ng не найдено — запущен демонстрационный стрим")
+            self.failed.emit("Ядро chiaki-ng не найдено — демонстрационный режим")
             return False
-        args = [binary]
-        if console.address:
-            args += ["--host", console.address]
+        if not console.address:
+            self.failed.emit("Укажите адрес консоли: без него chiaki-ng не запустится")
+            return False
+        args = build_stream_args(
+            binary,
+            console.name,
+            console.address,
+            profile=self._settings.streamProfile if self._settings else "",
+            fullscreen=bool(self._settings.fullscreen) if self._settings else False,
+            opengl=(self._settings.renderer == "opengl") if self._settings else False,
+        )
+        if args is None:
+            self.failed.emit("Не удалось собрать команду запуска")
+            return False
         try:
             subprocess.Popen(args, close_fds=True)
         except OSError as exc:
