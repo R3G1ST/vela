@@ -172,7 +172,7 @@ ApplicationWindow {
         target: App
         function onStreamRequested() { app.show("stream"); }
         function onToast(message) { toast.show(message); }
-        function onStreamStarted() { app.hide(); }
+        function onStreamStarted() { /* окно стрима само перекрывает Vela */ }
         function onStreamFinished(code) {
             app.visible = true;
             app.raise();
