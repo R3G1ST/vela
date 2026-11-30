@@ -14,6 +14,10 @@ Item {
     readonly property var searchIndex: [
         { cat: 0, title: qsTr("Язык интерфейса"), hint: qsTr("Общие") },
         { cat: 0, title: qsTr("Оформление"), hint: qsTr("Общие") },
+        { cat: 0, title: qsTr("Профиль настроек"), hint: qsTr("Общие") },
+        { cat: 0, title: qsTr("Анимации интерфейса"), hint: qsTr("Общие") },
+        { cat: 0, title: qsTr("Проверить обновления"), hint: qsTr("Общие") },
+        { cat: 0, title: qsTr("Документация"), hint: qsTr("Общие") },
         { cat: 0, title: qsTr("Качество стрима"), hint: qsTr("Общие") },
         { cat: 1, title: qsTr("Битрейт"), hint: qsTr("Видео") },
         { cat: 1, title: qsTr("Разрешение"), hint: qsTr("Видео") },
@@ -459,6 +463,13 @@ Item {
                                     font.pixelSize: Theme.sizeSmall
                                 }
                                 Item { Layout.fillWidth: true }
+                                AppButton {
+                                    text: qsTr("Документация")
+                                    icon: "info"
+                                    compact: true
+                                    variant: "ghost"
+                                    onClicked: Qt.openUrlExternally("https://github.com/R3G1ST/vela/blob/main/docs/USER-GUIDE.md")
+                                }
                                 AppButton {
                                     visible: App.updates.status === "available"
                                     text: qsTr("Скачать")

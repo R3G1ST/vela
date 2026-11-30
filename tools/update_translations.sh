@@ -9,6 +9,7 @@ lupdate \
     vela/ui/VelaUI/components/*.qml \
     vela/ui/VelaUI/pages/*.qml \
     vela/backend/*.py \
+    -no-obsolete \
     -ts vela/translations/vela_en.ts
 
 python3 tools/apply_en.py

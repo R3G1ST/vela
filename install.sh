@@ -38,6 +38,9 @@ fi
 echo "Скачиваю: $URL"
 curl -fL --retry 3 -o "$PKG" "$URL"
 
+echo "Закрываю запущенную Vela, если она открыта…"
+osascript -e 'tell application "Vela" to quit' >/dev/null 2>&1 || true
+
 echo "Устанавливаю (потребуется пароль администратора)…"
 sudo installer -pkg "$PKG" -target / -allowUntrusted
 
