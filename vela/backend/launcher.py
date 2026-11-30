@@ -256,6 +256,13 @@ class Launcher(QObject):
             self.failed.emit(QCoreApplication.translate("backend", 'Не удалось собрать команду запуска'))
             return False
         try:
+            from .chiaki_import import set_hw_decoder
+
+            if self._settings is not None:
+                set_hw_decoder(self._settings.hwDecoder)
+        except Exception:  # noqa: BLE001
+            pass
+        try:
             proc = subprocess.Popen(
                 args,
                 stdout=subprocess.PIPE,

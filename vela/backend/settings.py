@@ -21,6 +21,7 @@ ALLOWED = {
     "renderer": {"vulkan", "opengl", "auto"},
     "preset": {"quality", "balanced", "latency"},
     "windowMode": {"windowed", "fullscreen", "zoom", "stretch"},
+    "hwDecoder": {"none", "auto", "videotoolbox"},
 }
 
 DEFAULTS: dict[str, Any] = {
@@ -40,6 +41,7 @@ DEFAULTS: dict[str, Any] = {
     "streamProfile": "",
     "fullscreen": True,
     "windowMode": "fullscreen",
+    "hwDecoder": "none",
     "language": "system",
     "theme": "dark",
     "animations": True,
@@ -300,6 +302,14 @@ class Settings(QObject):
     @windowMode.setter
     def windowMode(self, value: str) -> None:
         self.set("windowMode", value if value in ALLOWED["windowMode"] else "fullscreen")
+
+    @Property(str, notify=changed)
+    def hwDecoder(self) -> str:
+        return self._values["hwDecoder"]
+
+    @hwDecoder.setter
+    def hwDecoder(self, value: str) -> None:
+        self.set("hwDecoder", value if value in ALLOWED["hwDecoder"] else "none")
 
     @Property(bool, notify=changed)
     def fullscreen(self) -> bool:

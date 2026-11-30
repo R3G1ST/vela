@@ -722,6 +722,20 @@ Item {
 
                             SettingRow {
                                 Layout.fillWidth: true
+                                title: qsTr("Аппаратный декодер")
+                                subtitle: qsTr("VideoToolbox на macOS может падать — по умолчанию программный")
+                                AppComboBox {
+                                    width: 220
+                                    model: [qsTr("Программный (стабильно)"), "VideoToolbox", qsTr("Авто")]
+                                    currentIndex: App.settings.hwDecoder === "videotoolbox" ? 1
+                                                : App.settings.hwDecoder === "auto" ? 2 : 0
+                                    onActivated: (i) => App.settings.hwDecoder =
+                                        ["none", "videotoolbox", "auto"][i]
+                                }
+                            }
+
+                            SettingRow {
+                                Layout.fillWidth: true
                                 title: qsTr("Режим окна стрима")
                                 subtitle: qsTr("Как вписывать картинку в экран Mac")
                                 AppComboBox {

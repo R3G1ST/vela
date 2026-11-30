@@ -221,6 +221,11 @@ EN = {
     "Оформление": "Appearance",
     "Переключатель": "Toggle",
     "О программе": "About",
+    "Аппаратный декодер": "Hardware decoder",
+    "VideoToolbox на macOS может падать — по умолчанию программный":
+        "VideoToolbox may crash on macOS — software decoding is the default",
+    "Программный (стабильно)": "Software (stable)",
+    "Авто": "Auto",
     "Режим окна стрима": "Stream window mode",
     "Как вписывать картинку в экран Mac": "How to fit the picture on the Mac screen",
     "Полный экран (с полосами)": "Fullscreen (letterboxed)",

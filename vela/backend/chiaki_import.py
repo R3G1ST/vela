@@ -203,6 +203,32 @@ def parse_psn_plist(path: Path) -> dict[str, str]:
     }
 
 
+def set_hw_decoder(value: str) -> bool:
+    """Пишет настройку декодера в конфигурацию ядра (plist/INI)."""
+    path = find_config()
+    if path is None:
+        return False
+    try:
+        if path.suffix.lower() == ".plist":
+            with path.open("rb") as fh:
+                data = plistlib.load(fh)
+            if not isinstance(data, dict):
+                return False
+            data["settings.hw_decoder"] = value
+            path.write_bytes(plistlib.dumps(data))
+            return True
+        parser = configparser.RawConfigParser(strict=False)
+        parser.read(path, encoding="utf-8")
+        if not parser.has_section("settings"):
+            parser.add_section("settings")
+        parser.set("settings", "hw_decoder", value)
+        with path.open("w", encoding="utf-8") as fh:
+            parser.write(fh)
+        return True
+    except (OSError, ValueError, configparser.Error):
+        return False
+
+
 def load_controller_ids() -> tuple[list[str], Path | None]:
     """Возвращает VID:PID контроллеров с сохранённой раскладкой."""
     path = find_config()
