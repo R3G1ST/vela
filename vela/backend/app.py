@@ -9,6 +9,7 @@ from .diagnostics import Diagnostics
 from .discovery import Discovery
 from .launcher import Launcher
 from .logs import Logs
+from .controllers import ControllersInfo
 from .updates import UpdateChecker
 from ..version import APP_VERSION
 from .logging_setup import get_logger
@@ -31,6 +32,7 @@ class AppController(QObject):
         self._diagnostics = Diagnostics(self)
         self._logs = Logs(self)
         self._updates = UpdateChecker(parent=self)
+        self._controllers = ControllersInfo(self)
         self._log = get_logger("vela.app")
         self._engine = None
 
@@ -74,6 +76,10 @@ class AppController(QObject):
     @Property(QObject, constant=True)
     def updates(self) -> UpdateChecker:
         return self._updates
+
+    @Property(QObject, constant=True)
+    def controllers(self) -> ControllersInfo:
+        return self._controllers
 
     @Property(str, constant=True)
     def version(self) -> str:

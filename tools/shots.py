@@ -34,6 +34,7 @@ PAGES = [
     ("06-onboarding-step2", "onboarding", 1, "dark"),
     ("07-logs", "logs", 0, "dark"),
     ("08-light-home", "home", 0, "light"),
+    ("09-controllers", "controllers", 0, "dark"),
 ]
 
 

@@ -11,6 +11,7 @@ Item {
     signal addClicked()
     signal psnClicked()
     signal logsClicked()
+    signal controllersClicked()
 
     readonly property var current: App.consoles.current
 
@@ -453,6 +454,7 @@ Item {
                                     onTapped: {
                                         if (index === 0) App.scan();
                                         else if (index === 1) diagnosticsDialog.open();
+                                        else if (index === 2) root.controllersClicked();
                                         else if (index === 3) root.logsClicked();
                                     }
                                 }

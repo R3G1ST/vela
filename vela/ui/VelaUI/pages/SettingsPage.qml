@@ -9,6 +9,7 @@ Item {
     property string query: ""
     signal done()
     signal logsRequested()
+    signal controllersRequested()
 
     readonly property var searchIndex: [
         { cat: 0, title: qsTr("Язык интерфейса"), hint: qsTr("Общие") },
@@ -764,6 +765,13 @@ Item {
                                 icon: "info"
                                 compact: true
                                 onClicked: root.logsRequested()
+                            }
+                            AppButton {
+                                visible: root.categoryIndex === 6
+                                text: qsTr("Открыть экран контроллеров")
+                                icon: "gamepad"
+                                compact: true
+                                onClicked: root.controllersRequested()
                             }
                         }
                     }

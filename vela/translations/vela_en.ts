@@ -27,6 +27,21 @@
         <source>Проверить обновления</source>
         <translation>Check for updates</translation>
     </message>
+    <message>
+        <location filename="../backend/controllers.py" line="31" />
+        <source>Конфигурация chiaki-ng не найдена</source>
+        <translation>chiaki-ng configuration not found</translation>
+    </message>
+    <message>
+        <location filename="../backend/controllers.py" line="33" />
+        <source>Сохранённых раскладок нет — используется раскладка по умолчанию</source>
+        <translation>No saved layouts — the default layout is used</translation>
+    </message>
+    <message>
+        <location filename="../backend/controllers.py" line="34" />
+        <source>Сохранённых раскладок: %1</source>
+        <translation>Saved layouts: %1</translation>
+    </message>
 </context>
 <context>
     <name>AddConsoleDialog</name>
@@ -75,6 +90,129 @@
     </message>
 </context>
 <context>
+    <name>ControllersPage</name>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="10" />
+        <source>Крест</source>
+        <translation>Cross</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="10" />
+        <source>Подтверждение</source>
+        <translation>Confirm</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="11" />
+        <source>Круг</source>
+        <translation>Circle</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="11" />
+        <source>Отмена, назад</source>
+        <translation>Cancel, back</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="12" />
+        <source>Квадрат</source>
+        <translation>Square</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="12" />
+        <source>Действие в игре</source>
+        <translation>In-game action</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="13" />
+        <source>Треугольник</source>
+        <translation>Triangle</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="13" />
+        <source>Меню</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="14" />
+        <source>Верхний левый триггер</source>
+        <translation>Left upper trigger</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="15" />
+        <source>Верхний правый триггер</source>
+        <translation>Right upper trigger</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="16" />
+        <source>Нижний левый триггер</source>
+        <translation>Left lower trigger</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="17" />
+        <source>Нижний правый триггер</source>
+        <translation>Right lower trigger</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="18" />
+        <source>Нажатие левого стика</source>
+        <translation>Left stick click</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="19" />
+        <source>Нажатие правого стика</source>
+        <translation>Right stick click</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="20" />
+        <source>Пауза, меню игры</source>
+        <translation>Pause, game menu</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="21" />
+        <source>Тачпад</source>
+        <translation>Touchpad</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="34" />
+        <source>Контроллеры</source>
+        <translation>Controllers</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="40" />
+        <source>Раскладка берётся из chiaki-ng и профиля ядра</source>
+        <translation>The layout comes from chiaki-ng and the core profile</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="47" />
+        <source>Назад</source>
+        <translation>Back</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="69" />
+        <source>Раскладка из chiaki-ng</source>
+        <translation>Layout from chiaki-ng</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="93" />
+        <source>Обновить</source>
+        <translation>Refresh</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="99" />
+        <source>Открыть конфигурацию</source>
+        <translation>Open configuration</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="111" />
+        <source>Изменить назначение кнопок можно в chiaki-ng (Settings → Controllers) или через Steam Input. Vela запускает ядро с вашим профилем.</source>
+        <translation>You can change button assignments in chiaki-ng (Settings → Controllers) or via Steam Input. Vela launches the core with your profile.</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/ControllersPage.qml" line="130" />
+        <source>Кнопки по умолчанию</source>
+        <translation>Default buttons</translation>
+    </message>
+</context>
+<context>
     <name>GamepadHints</name>
     <message>
         <location filename="../ui/VelaUI/components/GamepadHints.qml" line="10" />
@@ -100,196 +238,196 @@
 <context>
     <name>HomePage</name>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="18" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="19" />
         <source>В сети</source>
         <translation>Online</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="19" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="20" />
         <source>Спящий режим</source>
         <translation>Rest mode</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="20" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="21" />
         <source>Не в сети</source>
         <translation>Offline</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="21" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="22" />
         <source>Неизвестно</source>
         <translation>Unknown</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="38" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="39" />
         <source>Мои консоли</source>
         <translation>My consoles</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="44" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="45" />
         <source>Remote Play для PlayStation 5 и PlayStation 4</source>
         <translation>Remote Play for PlayStation 5 and PlayStation 4</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="54" />
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="275" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="55" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="276" />
         <source>Найти консоль</source>
         <translation>Find console</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="58" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="59" />
         <source>Добавить консоль</source>
         <translation>Add console</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="118" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="119" />
         <source>Отменить</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="118" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="119" />
         <source>Найти консоли</source>
         <translation>Find consoles</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="221" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="222" />
         <source>адрес не указан</source>
         <translation>address not set</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="230" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="231" />
         <source>Играть</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="236" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="237" />
         <source>Разбудить</source>
         <translation>Wake up</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="242" />
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="305" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="243" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="306" />
         <source>Настройки стрима</source>
         <translation>Stream settings</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="258" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="259" />
         <source>Пока нет консолей</source>
         <translation>No consoles yet</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="267" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="268" />
         <source>Добавьте PlayStation вручную или найдите её в локальной сети.</source>
         <translation>Add your PlayStation manually or find it on the local network.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="275" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="276" />
         <source>Отменить поиск</source>
         <translation>Cancel scan</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="281" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="282" />
         <source>Добавить вручную</source>
         <translation>Add manually</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="318" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="319" />
         <source> Мбит/с</source>
         <translation> Mbps</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="342" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="343" />
         <source>Аккаунт PSN</source>
         <translation>PSN account</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="350" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="351" />
         <source>Обновить токен</source>
         <translation>Refresh token</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="360" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="361" />
         <source>Подключено</source>
         <translation>Connected</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="360" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="361" />
         <source>Не подключено</source>
         <translation>Not connected</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="364" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="365" />
         <source>Добавьте токен</source>
         <translation>Add a token</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="371" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="372" />
         <source>Автоматическая регистрация и игра вне домашней сети без проброса портов.</source>
         <translation>Automatic registration and play outside your home network without port forwarding.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="380" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="381" />
         <source>Управление аккаунтом</source>
         <translation>Manage account</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="395" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="396" />
         <source>Быстрые действия</source>
         <translation>Quick actions</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="403" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="404" />
         <source>Проверить сеть</source>
         <translation>Check network</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="403" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="404" />
         <source>NAT, PSN, задержка</source>
         <translation>NAT, PSN, latency</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="404" />
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="483" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="405" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="485" />
         <source>Диагностика</source>
         <translation>Diagnostics</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="404" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="405" />
         <source>Среда и конфигурация</source>
         <translation>Environment and configuration</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="405" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="406" />
         <source>Раскладка контроллера</source>
         <translation>Controller layout</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="405" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="406" />
         <source>Кнопки и сенсор</source>
         <translation>Buttons and touchpad</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="406" />
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="520" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="407" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="522" />
         <source>Логи</source>
         <translation>Logs</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="406" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="407" />
         <source>Ошибки и диагностика</source>
         <translation>Errors and diagnostics</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="474" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="476" />
         <source>Vela 0.1 · прототип продукта</source>
         <translation>Vela 0.1 · product prototype</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="497" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="499" />
         <source>Сведения о среде</source>
         <translation>Environment details</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/HomePage.qml" line="521" />
+        <location filename="../ui/VelaUI/pages/HomePage.qml" line="523" />
         <source>Закрыть</source>
         <translation>Close</translation>
     </message>
@@ -612,26 +750,25 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="14" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="15" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="16" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="53" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="17" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="54" />
         <source>Общие</source>
         <translation>General</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="17" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="18" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="19" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="20" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="21" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="54" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="513" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="22" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="55" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="514" />
         <source>Видео</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="22" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="23" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="24" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="25" />
@@ -640,413 +777,419 @@
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="28" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="29" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="30" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="55" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="31" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="56" />
         <source>Поток</source>
         <translation>Stream</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="56" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="57" />
         <source>Аудио и Wi-Fi</source>
         <translation>Audio &amp; Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="31" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="57" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="32" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="58" />
         <source>Консоли</source>
         <translation>Consoles</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="15" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="331" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="16" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="332" />
         <source>Оформление</source>
         <translation>Appearance</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="31" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="32" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="33" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="34" />
         <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="35" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="36" />
         <source>Раздел</source>
         <translation>Section</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="32" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="58" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="33" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="59" />
         <source>Клавиши</source>
         <translation>Keys</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="33" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="59" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="34" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="60" />
         <source>Контроллеры</source>
         <translation>Controllers</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="34" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="60" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="35" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="61" />
         <source>Удалённая игра</source>
         <translation>Remote play</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="35" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="36" />
         <source>Логи</source>
         <translation>Logs</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="61" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="62" />
         <source>Дополнительно</source>
         <translation>Advanced</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="65" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="66" />
         <source>Качество</source>
         <translation>Quality</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="65" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="66" />
         <source>1080p · 60 FPS · 60 Мбит/с</source>
         <translation>1080p · 60 FPS · 60 Mbps</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="66" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="67" />
         <source>Баланс</source>
         <translation>Balanced</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="66" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="67" />
         <source>1080p · 60 FPS · 35 Мбит/с</source>
         <translation>1080p · 60 FPS · 35 Mbps</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="67" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="68" />
         <source>Задержка</source>
         <translation>Latency</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="67" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="68" />
         <source>720p · 60 FPS · 20 Мбит/с</source>
         <translation>720p · 60 FPS · 20 Mbps</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="106" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="107" />
         <source>Настройки</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="162" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="379" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="163" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="380" />
         <source>Версия %1</source>
         <translation>Version %1</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="197" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="198" />
         <source>Поиск настроек</source>
         <translation>Search settings</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="200" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="201" />
         <source>Изменения сохраняются автоматически</source>
         <translation>Changes are saved automatically</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="203" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="204" />
         <source>Сбросить</source>
         <translation>Reset</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="209" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="210" />
         <source>Готово</source>
         <translation>Done</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="14" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="241" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="771" />
+        <source>Открыть экран контроллеров</source>
+        <translation>Open controllers screen</translation>
+    </message>
+    <message>
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="15" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="242" />
         <source>Язык интерфейса</source>
         <translation>Interface language</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="247" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="248" />
         <source>Применяется сразу, без перезапуска</source>
         <translation>Applied immediately, no restart needed</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="253" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="254" />
         <source>Системный</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="253" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="254" />
         <source>Русский</source>
         <translation>Russian</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="16" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="427" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="17" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="428" />
         <source>Качество стрима</source>
         <translation>Stream quality</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="433" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="434" />
         <source>Выберите готовый профиль — остальные параметры подстроятся автоматически.</source>
         <translation>Choose a preset — the other settings will adjust automatically.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="17" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="522" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="18" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="523" />
         <source>Битрейт</source>
         <translation>Bitrate</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="523" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="524" />
         <source>Больше — лучше картинка, но выше требования к сети</source>
         <translation>Higher means a better picture but more network bandwidth</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="527" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="528" />
         <source> Мбит/с</source>
         <translation> Mbps</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="18" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="544" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="19" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="545" />
         <source>Разрешение</source>
         <translation>Resolution</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="545" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="546" />
         <source>Родное разрешение консоли</source>
         <translation>The console's native resolution</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="19" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="557" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="20" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="558" />
         <source>Частота кадров</source>
         <translation>Frame rate</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="558" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="559" />
         <source>60 FPS рекомендуется для большинства игр</source>
         <translation>60 FPS is recommended for most games</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="20" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="570" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="21" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="571" />
         <source>HDR</source>
         <translation>HDR</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="571" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="572" />
         <source>Требуется HDR-дисплей и поддержка со стороны консоли</source>
         <translation>Requires an HDR display and console support</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="21" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="581" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="22" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="582" />
         <source>Кодек видео</source>
         <translation>Video codec</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="582" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="583" />
         <source>HEVC эффективнее, H.264 совместимее</source>
         <translation>HEVC is more efficient, H.264 is more compatible</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="602" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="603" />
         <source>Поток и рендеринг</source>
         <translation>Streaming and rendering</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="26" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="611" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="27" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="612" />
         <source>Ядро chiaki-ng</source>
         <translation>chiaki-ng core</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="612" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="613" />
         <source>Путь к исполняемому файлу. Пусто — автоопределение</source>
         <translation>Path to the executable. Empty means auto-detect</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="617" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="618" />
         <source>авто</source>
         <translation>auto</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="28" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="634" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="29" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="635" />
         <source>Профиль chiaki-ng</source>
         <translation>chiaki-ng profile</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="635" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="636" />
         <source>Имя профиля настроек. Пусто — профиль по умолчанию</source>
         <translation>Settings profile name. Empty means the default profile</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="640" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="641" />
         <source>по умолчанию</source>
         <translation>default</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="29" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="657" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="30" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="658" />
         <source>Полный экран при стриме</source>
         <translation>Fullscreen when streaming</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="658" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="659" />
         <source>Запускать окно стрима развёрнутым</source>
         <translation>Start the stream window in fullscreen</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="27" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="668" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="28" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="669" />
         <source>Версия chiaki-ng</source>
         <translation>chiaki-ng version</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="670" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="671" />
         <source>Ядро не найдено или версия не определена</source>
         <translation>Core not found or version unknown</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="671" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="672" />
         <source>Совместимо</source>
         <translation>Compatible</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="673" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="674" />
         <source>неизвестна</source>
         <translation>unknown</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="30" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="682" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="31" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="683" />
         <source>Импорт из chiaki-ng</source>
         <translation>Import from chiaki-ng</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="683" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="684" />
         <source>Добавить консоли из конфигурации chiaki-ng</source>
         <translation>Add consoles from the chiaki-ng configuration</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="685" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="686" />
         <source>Импортировать</source>
         <translation>Import</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="22" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="695" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="23" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="696" />
         <source>Zero-copy</source>
         <translation>Zero-copy</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="696" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="697" />
         <source>Кадр минует лишние копии — минимальная задержка</source>
         <translation>Frames skip extra copies for minimal latency</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="23" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="706" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="24" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="707" />
         <source>Графический бэкенд</source>
         <translation>Graphics backend</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="707" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="708" />
         <source>Vulkan быстрее, OpenGL совместимее</source>
         <translation>Vulkan is faster, OpenGL is more compatible</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="710" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="711" />
         <source>Авто</source>
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="24" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="720" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="25" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="721" />
         <source>Вертикальная синхронизация</source>
         <translation>Vertical sync</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="721" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="722" />
         <source>Убирает разрывы, но может добавить кадр задержки</source>
         <translation>Removes tearing but may add a frame of latency</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="25" />
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="731" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="26" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="732" />
         <source>Статистика во время игры</source>
         <translation>In-game statistics</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="271" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="272" />
         <source>Результаты поиска</source>
         <translation>Search results</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="313" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="314" />
         <source>Ничего не найдено</source>
         <translation>Nothing found</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="337" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="338" />
         <source>Тема применяется сразу</source>
         <translation>The theme is applied immediately</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="343" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="344" />
         <source>Тёмная</source>
         <translation>Dark</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="343" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="344" />
         <source>Светлая</source>
         <translation>Light</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="353" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="354" />
         <source>Анимации интерфейса</source>
         <translation>Interface animations</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="354" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="355" />
         <source>Плавные переходы и подсветка загрузки</source>
         <translation>Smooth transitions and loading shimmer</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="373" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="374" />
         <source>О программе</source>
         <translation>About</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="387" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="388" />
         <source>Проверить обновления</source>
         <translation>Check for updates</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="407" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="408" />
         <source>Скачать</source>
         <translation>Download</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="732" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="733" />
         <source>Показывать FPS, битрейт и задержку поверх видео</source>
         <translation>Show FPS, bitrate and latency over the video</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="750" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="751" />
         <source>Раздел в разработке</source>
         <translation>Section in development</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="756" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="757" />
         <source>Этот раздел появится в следующих версиях. Приоритеты и сроки — в BACKLOG.md студии.</source>
         <translation>This section is coming in a future version. Priorities and dates are in the studio's BACKLOG.md.</translation>
     </message>
     <message>
-        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="763" />
+        <location filename="../ui/VelaUI/pages/SettingsPage.qml" line="764" />
         <source>Открыть логи</source>
         <translation>Open logs</translation>
     </message>
@@ -1107,134 +1250,134 @@
 <context>
     <name>backend</name>
     <message>
-        <location filename="../backend/app.py" line="38" />
+        <location filename="../backend/app.py" line="40" />
         <location filename="../backend/discovery.py" line="133" />
         <source>Поиск отменён</source>
         <translation>Scan cancelled</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="105" />
+        <location filename="../backend/app.py" line="111" />
         <source>Укажите название консоли</source>
         <translation>Enter a console name</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="108" />
+        <location filename="../backend/app.py" line="114" />
         <source>Некорректный адрес: нужен IP или имя хоста</source>
         <translation>Invalid address: an IP or host name is required</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="115" />
+        <location filename="../backend/app.py" line="121" />
         <source>Консоль с адресом %1 уже добавлена</source>
         <translation>A console with address %1 already exists</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="119" />
+        <location filename="../backend/app.py" line="125" />
         <source>Консоль «%1» добавлена</source>
         <translation>Console “%1” added</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="129" />
+        <location filename="../backend/app.py" line="135" />
         <source>Консоль «%1» удалена</source>
         <translation>Console “%1” removed</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="142" />
+        <location filename="../backend/app.py" line="148" />
         <source>Консоль уже в сети</source>
         <translation>The console is already online</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="145" />
+        <location filename="../backend/app.py" line="151" />
         <source>Отправка пакета пробуждения для «%1»…</source>
         <translation>Sending a wake-up packet to “%1”…</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="149" />
+        <location filename="../backend/app.py" line="155" />
         <source>«%1» в сети</source>
         <translation>“%1” is online</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="157" />
+        <location filename="../backend/app.py" line="163" />
         <source>Добавьте консоль, чтобы начать</source>
         <translation>Add a console to get started</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="160" />
+        <location filename="../backend/app.py" line="166" />
         <location filename="../backend/launcher.py" line="207" />
         <source>Ядро chiaki-ng не найдено — демонстрационный режим</source>
         <translation>chiaki-ng core not found — demo mode</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="164" />
+        <location filename="../backend/app.py" line="170" />
         <source>Укажите адрес консоли, чтобы запустить стрим</source>
         <translation>Enter the console address to start streaming</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="201" />
+        <location filename="../backend/app.py" line="207" />
         <source>Консоли не найдены</source>
         <translation>No consoles found</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="203" />
+        <location filename="../backend/app.py" line="209" />
         <source>Добавлено консолей: %1</source>
         <translation>Consoles added: %1</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="203" />
+        <location filename="../backend/app.py" line="209" />
         <source> (демо)</source>
         <translation> (demo)</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="205" />
+        <location filename="../backend/app.py" line="211" />
         <source>Новых консолей не найдено</source>
         <translation>No new consoles found</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="211" />
+        <location filename="../backend/app.py" line="217" />
         <source>Конфигурация chiaki-ng не найдена</source>
         <translation>chiaki-ng configuration not found</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="247" />
+        <location filename="../backend/app.py" line="253" />
         <source>Импортировано консолей: %1</source>
         <translation>Consoles imported: %1</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="249" />
+        <location filename="../backend/app.py" line="255" />
         <source>Новых консолей в конфигурации chiaki-ng нет</source>
         <translation>No new consoles in the chiaki-ng configuration</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="257" />
+        <location filename="../backend/app.py" line="263" />
         <source>В конфигурации chiaki-ng токен PSN не найден</source>
         <translation>No PSN token found in the chiaki-ng configuration</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="262" />
+        <location filename="../backend/app.py" line="268" />
         <source>Токен PSN импортирован из chiaki-ng</source>
         <translation>PSN token imported from chiaki-ng</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="272" />
+        <location filename="../backend/app.py" line="278" />
         <source>Токен PSN сохранён</source>
         <translation>PSN token saved</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="272" />
+        <location filename="../backend/app.py" line="278" />
         <source>Токен PSN очищен</source>
         <translation>PSN token cleared</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="277" />
+        <location filename="../backend/app.py" line="283" />
         <source>Токен PSN удалён</source>
         <translation>PSN token removed</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="282" />
+        <location filename="../backend/app.py" line="288" />
         <source>Токен PSN обновлён</source>
         <translation>PSN token refreshed</translation>
     </message>
     <message>
-        <location filename="../backend/app.py" line="282" />
+        <location filename="../backend/app.py" line="288" />
         <source>Сначала добавьте токен</source>
         <translation>Add a token first</translation>
     </message>

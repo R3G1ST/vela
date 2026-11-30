@@ -63,6 +63,7 @@ make run       # запустить приложение
 | ![](screenshots/03-stream.png) | ![](screenshots/04-psn.png) |
 | ![](screenshots/05-onboarding.png) | ![](screenshots/06-onboarding-step2.png) |
 | ![](screenshots/07-logs.png) | ![](screenshots/08-light-home.png) |
+| ![](screenshots/09-controllers.png) | |
 
 ## Документы студии
 

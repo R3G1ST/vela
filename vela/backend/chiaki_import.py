@@ -157,6 +157,41 @@ def parse_psn_plist(path: Path) -> dict[str, str]:
     }
 
 
+def load_controller_ids() -> tuple[list[str], Path | None]:
+    """Возвращает VID:PID контроллеров с сохранённой раскладкой."""
+    path = find_config()
+    if path is None:
+        return [], None
+    ids: list[str] = []
+    if path.suffix.lower() == ".plist":
+        try:
+            with path.open("rb") as fh:
+                data = plistlib.load(fh)
+        except (OSError, plistlib.InvalidFileException, ValueError):
+            return [], path
+        for fields in _walk_plist_array(data.get("controller_mappings") if isinstance(data, dict) else None):
+            vidpid = str(fields.get("vidpid") or "").strip()
+            if vidpid:
+                ids.append(vidpid)
+        return ids, path
+
+    parser = configparser.RawConfigParser(strict=False)
+    try:
+        parser.read(path, encoding="utf-8")
+    except (OSError, configparser.Error):
+        return [], path
+    if parser.has_section("controller_mappings"):
+        collected: dict[str, str] = {}
+        for key, value in parser.items("controller_mappings"):
+            if "\\" not in key:
+                continue
+            index, field = key.split("\\", 1)
+            if field == "vidpid":
+                collected[index] = str(value).strip()
+        ids = [value for value in collected.values() if value]
+    return ids, path
+
+
 def load_psn() -> tuple[dict[str, str], Path | None]:
     path = find_config()
     if path is None:
