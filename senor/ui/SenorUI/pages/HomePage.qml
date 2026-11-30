@@ -101,10 +101,10 @@ Item {
             Item { Layout.fillWidth: true }
 
             AppButton {
-                text: qsTr("Найти консоли")
-                icon: "wifi"
+                text: App.discovery.busy ? qsTr("Отменить") : qsTr("Найти консоли")
+                icon: App.discovery.busy ? "exit" : "wifi"
                 compact: true
-                onClicked: App.scan()
+                onClicked: App.discovery.busy ? App.cancelScan() : App.scan()
             }
         }
 
@@ -258,10 +258,10 @@ Item {
                             anchors.horizontalCenter: parent.horizontalCenter
                             spacing: Theme.spaceSm
                             AppButton {
-                                text: qsTr("Найти консоль")
-                                icon: "wifi"
+                                text: App.discovery.busy ? qsTr("Отменить поиск") : qsTr("Найти консоль")
+                                icon: App.discovery.busy ? "exit" : "wifi"
                                 variant: "primary"
-                                onClicked: App.scan()
+                                onClicked: App.discovery.busy ? App.cancelScan() : App.scan()
                             }
                             AppButton {
                                 text: qsTr("Добавить вручную")

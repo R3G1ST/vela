@@ -3,20 +3,26 @@
 Использует chiaki-cli (входит в chiaki-ng), если он установлен.
 Иначе возвращает демонстрационные консоли, чтобы интерфейс оставался
 работоспособным без собранного ядра.
+
+Поиск можно отменить, а по истечении таймаута возвращается понятная
+ошибка вместо зависшего состояния.
 """
 from __future__ import annotations
 
-import json
 import re
 import shutil
 import subprocess
 import threading
+import time
 from typing import Any
 
 from PySide6.QtCore import Property, QObject, Signal
 
 IP_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 MAC_RE = re.compile(r"\b(?:[0-9a-f]{2}:){5}[0-9a-f]{2}\b", re.IGNORECASE)
+
+SCAN_TIMEOUT = 8.0
+POLL_INTERVAL = 0.1
 
 DEMO_CONSOLES: list[dict[str, Any]] = [
     {"name": "PlayStation 5", "model": "PS5", "address": "192.168.1.42", "status": "online"},
@@ -64,6 +70,7 @@ def find_cli() -> str | None:
 class Discovery(QObject):
     started = Signal()
     finished = Signal(int, bool)  # количество, демо-режим
+    cancelled = Signal()
     statusChanged = Signal()
     failed = Signal(str)
 
@@ -73,6 +80,8 @@ class Discovery(QObject):
         self._status = "Готово к поиску"
         self._demo = False
         self._result: list[dict[str, Any]] = []
+        self._cancel = threading.Event()
+        self._thread: threading.Thread | None = None
 
     @Property(bool, notify=statusChanged)
     def busy(self) -> bool:
@@ -99,10 +108,31 @@ class Discovery(QObject):
         if self._busy:
             return
         self._busy = True
+        self._demo = False
+        self._cancel = threading.Event()
         self._status = "Поиск консолей в локальной сети…"
         self.statusChanged.emit()
         self.started.emit()
-        threading.Thread(target=self._run, daemon=True).start()
+        self._thread = threading.Thread(target=self._run, daemon=True)
+        self._thread.start()
+
+    def cancel(self) -> None:
+        """Просит текущий поиск остановиться."""
+        if not self._busy:
+            return
+        self._cancel.set()
+
+    def wait(self, timeout: float = 5.0) -> None:
+        thread = self._thread
+        if thread is not None:
+            thread.join(timeout)
+
+    def _finish_cancelled(self) -> None:
+        self._result = []
+        self._busy = False
+        self._status = "Поиск отменён"
+        self.statusChanged.emit()
+        self.cancelled.emit()
 
     def _run(self) -> None:
         try:
@@ -110,18 +140,14 @@ class Discovery(QObject):
             found: list[dict[str, Any]] = []
             demo = False
             if cli:
-                try:
-                    proc = subprocess.run(
-                        [cli, "discover"],
-                        capture_output=True,
-                        text=True,
-                        timeout=8,
-                        check=False,
-                    )
-                    found = parse_output(proc.stdout)
-                except (OSError, subprocess.SubprocessError):
-                    found = []
+                found = self._discover_once(cli) or []
+                if self._cancel.is_set():
+                    self._finish_cancelled()
+                    return
             if not found:
+                if self._cancel.is_set():
+                    self._finish_cancelled()
+                    return
                 found = [dict(item) for item in DEMO_CONSOLES]
                 demo = True
             self._result = found
@@ -131,15 +157,64 @@ class Discovery(QObject):
                 if demo
                 else f"Найдено консолей: {len(found)}"
             )
+            self._finished_ok(len(found), demo)
+        except TimeoutError:
+            self._result = []
+            self._busy = False
+            self._status = "Поиск занял слишком много времени. Попробуйте ещё раз."
+            self.statusChanged.emit()
+            self.finished.emit(0, False)
         except Exception as exc:  # pragma: no cover - защитный сценарий
             self._result = []
-            self._demo = False
+            self._busy = False
             self._status = "Ошибка поиска"
+            self.statusChanged.emit()
             self.failed.emit(str(exc))
         finally:
-            self._busy = False
-            self.statusChanged.emit()
-            self.finished.emit(len(self._result), self._demo)
+            self._thread = None
+
+    def _finished_ok(self, count: int, demo: bool) -> None:
+        self._busy = False
+        self.statusChanged.emit()
+        self.finished.emit(count, demo)
+
+    def _discover_once(self, cli: str) -> list[dict[str, Any]] | None:
+        """Запускает chiaki-cli discover с возможностью отмены.
+
+        Возвращает None, если поиск отменён, и бросает TimeoutError по таймауту.
+        """
+        proc = subprocess.Popen(
+            [cli, "discover"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
+        deadline = time.monotonic() + SCAN_TIMEOUT
+        try:
+            while proc.poll() is None:
+                if self._cancel.is_set():
+                    self._terminate(proc)
+                    return None
+                if time.monotonic() > deadline:
+                    self._terminate(proc)
+                    raise TimeoutError("chiaki-cli discover timeout")
+                time.sleep(POLL_INTERVAL)
+            output = proc.stdout.read() if proc.stdout else ""
+            return parse_output(output)
+        finally:
+            if proc.poll() is None:
+                self._terminate(proc)
+
+    @staticmethod
+    def _terminate(proc: subprocess.Popen) -> None:
+        try:
+            proc.terminate()
+            proc.wait(timeout=2)
+        except (OSError, subprocess.SubprocessError):
+            try:
+                proc.kill()
+            except OSError:
+                pass
 
     def take_result(self) -> list[dict[str, Any]]:
         result, self._result = self._result, []

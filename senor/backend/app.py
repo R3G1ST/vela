@@ -32,6 +32,7 @@ class AppController(QObject):
         self._log = get_logger("senor.app")
 
         self._discovery.finished.connect(self._on_discovery_finished)
+        self._discovery.cancelled.connect(lambda: self.toast.emit("Поиск отменён"))
         self._launcher.failed.connect(self.toast.emit)
         self._launcher.launched.connect(self.toast.emit)
 
@@ -140,6 +141,11 @@ class AppController(QObject):
     def scan(self) -> None:
         self._log.info("поиск консолей")
         self._discovery.scan()
+
+    @Slot()
+    def cancelScan(self) -> None:
+        self._log.info("отмена поиска")
+        self._discovery.cancel()
 
     def _on_discovery_finished(self, count: int, demo: bool) -> None:
         existing = {

@@ -146,12 +146,23 @@ Item {
                         border.color: Theme.stroke
                         Text {
                             anchors.centerIn: parent
-                            text: App.discovery.busy ? qsTr("Поиск…") : qsTr("Найти консоли в сети")
-                            color: Theme.textDim
+                            text: App.discovery.busy ? qsTr("Отменить поиск") : qsTr("Найти консоли в сети")
+                            color: App.discovery.busy ? Theme.accentHi : Theme.textDim
                             font.pixelSize: Theme.sizeSmall
                         }
-                        TapHandler { onTapped: root.scanRequested() }
+                        TapHandler {
+                            onTapped: App.discovery.busy ? App.cancelScan() : root.scanRequested()
+                        }
                     }
+                }
+
+                Text {
+                    Layout.fillWidth: true
+                    visible: root.step === 1
+                    text: App.discovery.status
+                    color: Theme.textFaint
+                    font.pixelSize: Theme.sizeCaption
+                    horizontalAlignment: Text.AlignHCenter
                 }
 
                 Item { Layout.fillHeight: true; Layout.minimumHeight: 4 }
