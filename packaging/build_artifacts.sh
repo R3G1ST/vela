@@ -18,6 +18,13 @@ if [ ! -d "$APP" ]; then
   exit 1
 fi
 
+# PyInstaller оставляет Helpers симлинком на несуществующий путь;
+# создаём корректную ссылку, чтобы xattr/codesign не падали.
+FRAMEWORK="$APP/Contents/Frameworks/PySide6/Qt/lib/QtWebEngineCore.framework"
+if [ -d "$FRAMEWORK/Versions/Resources/Helpers" ] && [ ! -e "$FRAMEWORK/Versions/A/Helpers" ]; then
+  ln -sfn ../Resources/Helpers "$FRAMEWORK/Versions/A/Helpers"
+fi
+
 echo "==> DMG"
 rm -rf dist/dmg
 mkdir -p dist/dmg
