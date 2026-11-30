@@ -271,5 +271,14 @@ class ConsoleListModel(QAbstractListModel):
         self.currentChanged.emit()
         self.changed.emit()
 
+    def remove_demo(self) -> int:
+        """Удаляет демонстрационные записи, оставшиеся от ранних версий."""
+        removed = 0
+        for row in range(len(self._items) - 1, -1, -1):
+            if self._items[row].demo:
+                self.remove_at(row)
+                removed += 1
+        return removed
+
     def _save(self) -> None:
         save_json("consoles.json", [item.to_dict() for item in self._items])

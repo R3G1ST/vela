@@ -48,6 +48,7 @@ class AppController(QObject):
         if self._settings.lastConsole:
             self._consoles.select_id(self._settings.lastConsole)
 
+        self._consoles.remove_demo()
         self._import_chiaki_hosts(quiet=True)
         if any(
             not (self._consoles.at(row).address if self._consoles.at(row) else True)

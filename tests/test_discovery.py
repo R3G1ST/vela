@@ -43,13 +43,13 @@ def test_scan_uses_broadcast(monkeypatch):
     assert service.take_result()[0]["address"] == "192.168.1.99"
 
 
-def test_scan_falls_back_to_demo(monkeypatch):
+def test_scan_without_results_is_empty(monkeypatch):
     monkeypatch.setattr(discovery, "broadcast_scan", lambda: [])
     service = discovery.Discovery()
     service._run()
-    assert service.demo is True
-    assert "демо" in service.status
-    assert len(service.take_result()) == len(discovery.DEMO_CONSOLES)
+    assert service.demo is False
+    assert "не найдены" in service.status
+    assert service.take_result() == []
 
 
 def test_cancel_stops_scan(monkeypatch, app):

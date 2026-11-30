@@ -27,11 +27,6 @@ DISCOVERY_PORT = 987
 SRCH_PACKET = b"SRCH * HTTP/1.1\ndevice-discovery-protocol-version:00030010\n"
 BROADCAST_ADDR = "255.255.255.255"
 
-DEMO_CONSOLES: list[dict[str, Any]] = [
-    {"name": "PlayStation 5", "model": "PS5", "address": "192.168.1.42", "status": "online"},
-    {"name": "PlayStation 4", "model": "PS4", "address": "192.168.1.57", "status": "standby"},
-]
-
 
 def parse_response(data: bytes, address: str) -> dict[str, Any] | None:
     """Разбирает ответ консоли на SRCH-запрос."""
@@ -203,20 +198,14 @@ class Discovery(QObject):
             if self._cancel.is_set():
                 self._finish_cancelled()
                 return
-            if not found:
-                if self._cancel.is_set():
-                    self._finish_cancelled()
-                    return
-                found = [dict(item) for item in DEMO_CONSOLES]
-                demo = True
             self._result = found
-            self._demo = demo
+            self._demo = False
             self._status = (
-                QCoreApplication.translate("backend", 'Найдено консолей: %1 (демо-режим: chiaki-cli не найден)').replace("%1", str(len(found)))
-                if demo
-                else QCoreApplication.translate("backend", 'Найдено консолей: %1').replace("%1", str(len(found)))
+                QCoreApplication.translate("backend", 'Найдено консолей: %1').replace("%1", str(len(found)))
+                if found
+                else QCoreApplication.translate("backend", 'Консоли не найдены. Проверьте, что консоль включена и в той же сети.')
             )
-            self._finished_ok(len(found), demo)
+            self._finished_ok(len(found), False)
         except TimeoutError:
             self._result = []
             self._busy = False
