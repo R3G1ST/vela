@@ -339,7 +339,7 @@
     <message>
         <location filename="../ui/VelaUI/pages/HomePage.qml" line="218" />
         <source>Адрес не указан</source>
-        <translation type="unfinished" />
+        <translation>Address not set</translation>
     </message>
     <message>
         <location filename="../ui/VelaUI/pages/HomePage.qml" line="233" />
@@ -1585,7 +1585,7 @@
     <message>
         <location filename="../backend/discovery.py" line="230" />
         <source>Консоли не найдены. Проверьте, что консоль включена, в той же сети и у Vela есть доступ к локальной сети.</source>
-        <translation type="unfinished" />
+        <translation>No consoles found. Make sure the console is on, on the same network, and Vela has local network access.</translation>
     </message>
     <message>
         <location filename="../backend/discovery.py" line="236" />

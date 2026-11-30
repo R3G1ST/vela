@@ -234,6 +234,9 @@ EN = {
         "The address can be left empty — Vela will fill it after a MAC-based scan.",
     "IP-адрес, например 192.168.1.42": "IP address, e.g. 192.168.1.42",
     "Название": "Name",
+    "Адрес не указан": "Address not set",
+    "Консоли не найдены. Проверьте, что консоль включена, в той же сети и у Vela есть доступ к локальной сети.":
+        "No consoles found. Make sure the console is on, on the same network, and Vela has local network access.",
     "Имя в chiaki-ng": "Name in chiaki-ng",
     "Регистрация консоли": "Console registration",
     "Ядро chiaki-ng встроено в Vela — устанавливать отдельно не нужно. Регистрация консоли выполняется один раз.":
