@@ -1,4 +1,4 @@
-from senor.backend.launcher import build_stream_args
+from vela.backend.launcher import build_stream_args
 
 
 def test_minimal_command():

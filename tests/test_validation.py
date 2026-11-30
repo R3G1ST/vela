@@ -1,5 +1,5 @@
-from senor.backend.app import AppController
-from senor.backend.consoles import is_valid_address
+from vela.backend.app import AppController
+from vela.backend.consoles import is_valid_address
 
 
 def test_valid_addresses():

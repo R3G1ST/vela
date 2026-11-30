@@ -1,7 +1,7 @@
 import logging
 
-from senor.backend.logs import Logs
-from senor.backend.logging_setup import log_path, setup_logging
+from vela.backend.logs import Logs
+from vela.backend.logging_setup import log_path, setup_logging
 
 
 def _write(lines):
@@ -19,9 +19,9 @@ def test_missing_file_is_empty(config_dir):
 def test_reads_tail_and_filters_by_level(config_dir):
     _write(
         [
-            "2026-11-30 10:00:00,000 INFO senor.app: старт",
-            "2026-11-30 10:00:01,000 WARNING senor.app: сеть",
-            "2026-11-30 10:00:02,000 ERROR senor.app: сбой",
+            "2026-11-30 10:00:00,000 INFO vela.app: старт",
+            "2026-11-30 10:00:01,000 WARNING vela.app: сеть",
+            "2026-11-30 10:00:02,000 ERROR vela.app: сбой",
         ]
     )
     logs = Logs()

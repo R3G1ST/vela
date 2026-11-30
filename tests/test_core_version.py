@@ -1,6 +1,6 @@
 import plistlib
 
-from senor.backend.launcher import (
+from vela.backend.launcher import (
     MIN_CORE_VERSION,
     compare_versions,
     parse_version,

@@ -1,4 +1,4 @@
-from senor.backend.app import AppController
+from vela.backend.app import AppController
 
 
 def test_add_and_remove_console(config_dir, app):

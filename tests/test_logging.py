@@ -1,6 +1,6 @@
 import logging
 
-from senor.backend import logging_setup
+from vela.backend import logging_setup
 
 
 def test_log_file_created(config_dir):
@@ -25,9 +25,9 @@ def test_rotation_settings(config_dir):
 def test_reconfigure_changes_path(config_dir, tmp_path, monkeypatch):
     logging_setup.setup_logging()
     first = logging_setup.log_path()
-    monkeypatch.setenv("SENOR_CONFIG_DIR", str(tmp_path / "other"))
+    monkeypatch.setenv("VELA_CONFIG_DIR", str(tmp_path / "other"))
     logging_setup.setup_logging()
     second = logging_setup.log_path()
     assert first != second
-    logging_setup.get_logger("senor.test").info("второй каталог")
+    logging_setup.get_logger("vela.test").info("второй каталог")
     assert "второй каталог" in second.read_text(encoding="utf-8")

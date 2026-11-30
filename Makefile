@@ -19,10 +19,10 @@ install: venv
 	$(BIN)/pip install -e ".[dev]"
 
 run:
-	$(BIN)/python -m senor
+	$(BIN)/python -m vela
 
 test:
-	QT_QPA_PLATFORM=offscreen QT_QUICK_CONTROLS_STYLE=Basic $(BIN)/python -m pytest -q --cov=senor --cov-report=term-missing:skip-covered
+	QT_QPA_PLATFORM=offscreen QT_QUICK_CONTROLS_STYLE=Basic $(BIN)/python -m pytest -q --cov=vela --cov-report=term-missing:skip-covered
 
 shots:
 	$(BIN)/python tools/shots.py
@@ -43,13 +43,13 @@ i18n-check:
 check: test shots shots-check
 
 lint:
-	$(BIN)/python -m compileall -q senor tests tools
+	$(BIN)/python -m compileall -q vela tests tools
 
 package:
-	$(BIN)/python -m PyInstaller --noconfirm --clean packaging/senor.spec
+	$(BIN)/python -m PyInstaller --noconfirm --clean packaging/vela.spec
 
 artifacts:
-	SENOR_VERSION=$$( $(BIN)/python -c "from senor.backend.app import APP_VERSION; print(APP_VERSION)" ) packaging/build_artifacts.sh
+	VELA_VERSION=$$( $(BIN)/python -c "from vela.backend.app import APP_VERSION; print(APP_VERSION)" ) packaging/build_artifacts.sh
 
 clean:
 	rm -rf $(VENV) .pytest_cache **/__pycache__ build dist .coverage coverage.xml

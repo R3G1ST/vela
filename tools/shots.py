@@ -38,18 +38,18 @@ PAGES = [
 
 
 def seed_logs() -> None:
-    from senor.backend.logging_setup import log_path, setup_logging
+    from vela.backend.logging_setup import log_path, setup_logging
 
     setup_logging()
     log_path().write_text(
         "\n".join(
             [
-                "2026-11-30 06:43:01,120 INFO senor.app: Senor 0.1.0: запуск",
-                "2026-11-30 06:43:01,340 INFO senor.app: добавлена консоль 'PlayStation 5' (PS5, 192.168.1.42)",
-                "2026-11-30 06:43:05,010 INFO senor.app: поиск консолей",
-                "2026-11-30 06:43:13,502 INFO senor.app: поиск завершён: найдено=2 demo=True",
-                "2026-11-30 06:44:02,887 WARNING senor.app: chiaki-cli не найден, используется демо-режим",
-                "2026-11-30 06:45:11,004 ERROR senor.launcher: ядро chiaki-ng не найдено",
+                "2026-11-30 06:43:01,120 INFO vela.app: Vela 0.1.0: запуск",
+                "2026-11-30 06:43:01,340 INFO vela.app: добавлена консоль 'PlayStation 5' (PS5, 192.168.1.42)",
+                "2026-11-30 06:43:05,010 INFO vela.app: поиск консолей",
+                "2026-11-30 06:43:13,502 INFO vela.app: поиск завершён: найдено=2 demo=True",
+                "2026-11-30 06:44:02,887 WARNING vela.app: chiaki-cli не найден, используется демо-режим",
+                "2026-11-30 06:45:11,004 ERROR vela.launcher: ядро chiaki-ng не найдено",
             ]
         )
         + "\n",
@@ -61,8 +61,8 @@ def render_one(name: str, page: str, step: int, theme: str = "dark") -> int:
     from PySide6.QtCore import QTimer
     from PySide6.QtGui import QGuiApplication
 
-    from senor.app import create_engine
-    from senor.backend.app import AppController
+    from vela.app import create_engine
+    from vela.backend.app import AppController
 
     app = QGuiApplication([sys.argv[0]])
     controller = AppController()
@@ -114,22 +114,22 @@ def main() -> int:
         name, page, step, theme = PAGES[int(sys.argv[idx + 1])]
         return render_one(name, page, step, theme)
 
-    config_dir = tempfile.mkdtemp(prefix="senor-shots-")
-    os.environ["SENOR_CONFIG_DIR"] = config_dir
-    os.environ["SENOR_CHIAKI_CONFIG"] = str(Path(config_dir) / "no-chiaki.conf")
+    config_dir = tempfile.mkdtemp(prefix="vela-shots-")
+    os.environ["VELA_CONFIG_DIR"] = config_dir
+    os.environ["VELA_CHIAKI_CONFIG"] = str(Path(config_dir) / "no-chiaki.conf")
     stub = Path(config_dir) / "chiaki-stub"
     stub.write_text("#!/bin/sh\necho 'chiaki-ng 1.10.1'\n")
     stub.chmod(0o755)
-    os.environ["SENOR_CHIAKI_BIN"] = str(stub)
+    os.environ["VELA_CHIAKI_BIN"] = str(stub)
     seed_logs()
 
     failed = []
     for index, (name, page, step, theme) in enumerate(PAGES):
         print("shooting", name, page, flush=True)
         env = dict(os.environ)
-        env["SENOR_CONFIG_DIR"] = config_dir
-        env["SENOR_CHIAKI_CONFIG"] = os.environ["SENOR_CHIAKI_CONFIG"]
-        env["SENOR_CHIAKI_BIN"] = os.environ["SENOR_CHIAKI_BIN"]
+        env["VELA_CONFIG_DIR"] = config_dir
+        env["VELA_CHIAKI_CONFIG"] = os.environ["VELA_CHIAKI_CONFIG"]
+        env["VELA_CHIAKI_BIN"] = os.environ["VELA_CHIAKI_BIN"]
         code = subprocess.run(
             [sys.executable, str(Path(__file__).resolve()), "--one", str(index)],
             env=env,

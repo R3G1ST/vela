@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Применяет английский словарь к senor/translations/senor_en.ts.
+"""Применяет английский словарь к vela/translations/vela_en.ts.
 
 Использование: python3 tools/apply_en.py
 """
@@ -12,7 +12,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from en_strings import EN  # noqa: E402
 
-TS = os.path.join(ROOT, "senor", "translations", "senor_en.ts")
+TS = os.path.join(ROOT, "vela", "translations", "vela_en.ts")
 
 
 def main() -> int:

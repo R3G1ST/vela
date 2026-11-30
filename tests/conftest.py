@@ -11,8 +11,8 @@ os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
 
 @pytest.fixture()
 def config_dir(monkeypatch):
-    path = tempfile.mkdtemp(prefix="senor-test-")
-    monkeypatch.setenv("SENOR_CONFIG_DIR", path)
+    path = tempfile.mkdtemp(prefix="vela-test-")
+    monkeypatch.setenv("VELA_CONFIG_DIR", path)
     return pathlib.Path(path)
 
 
@@ -24,7 +24,7 @@ def reset_language():
 
     instance = QCoreApplication.instance()
     if instance is not None:
-        from senor import i18n
+        from vela import i18n
 
         i18n.install(instance, "ru")
 

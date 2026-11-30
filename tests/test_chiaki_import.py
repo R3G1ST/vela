@@ -1,6 +1,6 @@
 import plistlib
 
-from senor.backend import chiaki_import
+from vela.backend import chiaki_import
 
 INI = """
 [registered_hosts]
@@ -58,14 +58,14 @@ def test_parse_plist(tmp_path):
 def test_env_override(tmp_path, monkeypatch):
     path = tmp_path / "custom.conf"
     path.write_text(INI, encoding="utf-8")
-    monkeypatch.setenv("SENOR_CHIAKI_CONFIG", str(path))
+    monkeypatch.setenv("VELA_CHIAKI_CONFIG", str(path))
     hosts, found = chiaki_import.load_hosts()
     assert found == path
     assert len(hosts) == 4
 
 
 def test_no_config(monkeypatch, tmp_path):
-    monkeypatch.delenv("SENOR_CHIAKI_CONFIG", raising=False)
+    monkeypatch.delenv("VELA_CHIAKI_CONFIG", raising=False)
     monkeypatch.setattr(chiaki_import, "candidates", lambda: [tmp_path / "none.conf"])
     hosts, found = chiaki_import.load_hosts()
     assert hosts == [] and found is None

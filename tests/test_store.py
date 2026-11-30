@@ -1,6 +1,6 @@
 import json
 
-from senor.backend.store import config_dir, load_json, save_json
+from vela.backend.store import config_dir, load_json, save_json
 
 
 def test_roundtrip(config_dir):

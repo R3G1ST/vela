@@ -1,6 +1,6 @@
-# Senor Studio — как устроена команда и процесс
+# Vela Studio — как устроена команда и процесс
 
-Senor Studio — виртуальная продуктовая команда, которая доводит Senor от
+Vela Studio — виртуальная продуктовая команда, которая доводит Vela от
 прототипа до релиза 1.0. Цикл повторяется до выполнения критериев релиза;
 останавливаться на «работает на демо» нельзя.
 
@@ -9,8 +9,8 @@ Senor Studio — виртуальная продуктовая команда, �
 | Роль | Ответственность | Артефакты |
 |---|---|---|
 | **Product Lead** | видение, приоритеты, приёмка, роадмап | `PRODUCT.md`, `ROADMAP.md`, `BACKLOG.md` |
-| **UX/UI Engineer (QML)** | дизайн-система, экраны, доступность, анимации | `senor/ui/`, `docs/design/` |
-| **Backend Engineer** | модели, хранение, интеграция с ядром chiaki-ng | `senor/backend/`, `tests/` |
+| **UX/UI Engineer (QML)** | дизайн-система, экраны, доступность, анимации | `vela/ui/`, `docs/design/` |
+| **Backend Engineer** | модели, хранение, интеграция с ядром chiaki-ng | `vela/backend/`, `tests/` |
 | **QA Engineer** | тест-план, регрессии, скриншот-тесты, приёмка | `QA.md`, `tests/`, `screenshots/` |
 | **Release/DevOps** | сборка, CI, пакеты, подпись, обновления | `.github/workflows/`, `pyproject.toml` |
 | **Localization** | ru/en, глоссарий, вычитка | `docs/L10N.md` |

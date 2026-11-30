@@ -1,7 +1,7 @@
 import os
 
-from senor.backend.launcher import Launcher, resolve_binary
-from senor.backend.settings import Settings
+from vela.backend.launcher import Launcher, resolve_binary
+from vela.backend.settings import Settings
 
 
 def _make_exe(path):
@@ -43,9 +43,9 @@ def test_launcher_uses_settings(config_dir, tmp_path):
 
 
 def test_launcher_unavailable(config_dir, monkeypatch):
-    monkeypatch.delenv("SENOR_CHIAKI_BIN", raising=False)
-    monkeypatch.setattr("senor.backend.launcher.PATH_CANDIDATES", ())
-    monkeypatch.setattr("senor.backend.launcher.bundle_candidates", lambda: [])
+    monkeypatch.delenv("VELA_CHIAKI_BIN", raising=False)
+    monkeypatch.setattr("vela.backend.launcher.PATH_CANDIDATES", ())
+    monkeypatch.setattr("vela.backend.launcher.bundle_candidates", lambda: [])
     launcher = Launcher(Settings())
     assert launcher.binary == ""
     assert launcher.available is False

@@ -3,7 +3,7 @@ import time
 import pytest
 from PySide6.QtCore import QCoreApplication
 
-from senor.backend import discovery
+from vela.backend import discovery
 
 
 def test_parse_plain_discovery_output():

@@ -1,4 +1,4 @@
-from senor.backend.consoles import ConsoleListModel
+from vela.backend.consoles import ConsoleListModel
 
 
 def test_add_select_and_persist(config_dir):

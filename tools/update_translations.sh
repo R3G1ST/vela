@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Пересборка английского каталога Senor.
+# Пересборка английского каталога Vela.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 lupdate \
-    senor/ui/SenorUI/*.qml \
-    senor/ui/SenorUI/components/*.qml \
-    senor/ui/SenorUI/pages/*.qml \
-    senor/backend/*.py \
-    -ts senor/translations/senor_en.ts
+    vela/ui/VelaUI/*.qml \
+    vela/ui/VelaUI/components/*.qml \
+    vela/ui/VelaUI/pages/*.qml \
+    vela/backend/*.py \
+    -ts vela/translations/vela_en.ts
 
 python3 tools/apply_en.py
-lrelease senor/translations/senor_en.ts -qm senor/translations/senor_en.qm
-echo "Готово: senor/translations/senor_en.qm"
+lrelease vela/translations/vela_en.ts -qm vela/translations/vela_en.qm
+echo "Готово: vela/translations/vela_en.qm"

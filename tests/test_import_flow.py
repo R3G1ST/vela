@@ -1,4 +1,4 @@
-from senor.backend.app import AppController
+from vela.backend.app import AppController
 
 
 def test_import_adds_and_dedupes(config_dir, app, tmp_path, monkeypatch):
@@ -8,7 +8,7 @@ def test_import_adds_and_dedupes(config_dir, app, tmp_path, monkeypatch):
         "[registered_hosts]\n1\\server_nickname=Спальня\n",
         encoding="utf-8",
     )
-    monkeypatch.setenv("SENOR_CHIAKI_CONFIG", str(path))
+    monkeypatch.setenv("VELA_CHIAKI_CONFIG", str(path))
 
     controller = AppController()
     assert controller.importFromChiaki() == 2
@@ -20,8 +20,8 @@ def test_import_adds_and_dedupes(config_dir, app, tmp_path, monkeypatch):
 
 
 def test_import_without_config(config_dir, app, monkeypatch):
-    monkeypatch.delenv("SENOR_CHIAKI_CONFIG", raising=False)
-    monkeypatch.setattr("senor.backend.chiaki_import.candidates", lambda: [])
+    monkeypatch.delenv("VELA_CHIAKI_CONFIG", raising=False)
+    monkeypatch.setattr("vela.backend.chiaki_import.candidates", lambda: [])
     controller = AppController()
     assert controller.importFromChiaki() == 0
     assert controller.consoles.count == 0

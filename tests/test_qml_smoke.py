@@ -1,8 +1,8 @@
 """Smoke-тест QML: интерфейс загружается и переключает экраны."""
 from PySide6.QtCore import QCoreApplication, QEventLoop, QTimer
 
-from senor.app import create_engine
-from senor.backend.app import AppController
+from vela.app import create_engine
+from vela.backend.app import AppController
 
 
 def _spin(ms: int = 120) -> None:

@@ -1,8 +1,8 @@
 from PySide6.QtCore import QCoreApplication
 
-from senor import i18n
-from senor.app import create_engine
-from senor.backend.app import AppController
+from vela import i18n
+from vela.app import create_engine
+from vela.backend.app import AppController
 
 
 def test_resolve_language():

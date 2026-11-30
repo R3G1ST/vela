@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Сборка macOS-приложения Senor.
+# Сборка macOS-приложения Vela.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-python -m PyInstaller --noconfirm --clean packaging/senor.spec
+python -m PyInstaller --noconfirm --clean packaging/vela.spec
 
 echo "Готово:"
-echo "  dist/Senor.app"
-echo "  dist/Senor/Senor"
+echo "  dist/Vela.app"
+echo "  dist/Vela/Vela"

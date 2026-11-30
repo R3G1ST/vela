@@ -1,4 +1,4 @@
-from senor.backend.settings import Settings
+from vela.backend.settings import Settings
 
 
 def test_defaults(config_dir):

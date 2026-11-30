@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "senor"
+name = "vela"
 version = "0.1.0"
-description = "Senor — современный интерфейс Remote Play для PlayStation"
+description = "Vela — современный интерфейс Remote Play для PlayStation"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "AGPL-3.0-only" }
@@ -15,21 +15,21 @@ dependencies = ["PySide6>=6.8"]
 dev = ["pytest>=8", "pytest-qt>=4.4"]
 
 [project.scripts]
-senor = "senor.app:main"
+vela = "vela.app:main"
 
 [tool.setuptools.packages.find]
-include = ["senor*"]
+include = ["vela*"]
 
 [tool.setuptools.package-data]
-senor = ["ui/**/*.qml", "ui/**/qmldir", "translations/*.qm", "translations/*.ts"]
+vela = ["ui/**/*.qml", "ui/**/qmldir", "translations/*.qm", "translations/*.ts"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q --cov=senor --cov-report=term-missing:skip-covered"
+addopts = "-q --cov=vela --cov-report=term-missing:skip-covered"
 
 [tool.coverage.run]
-source = ["senor"]
-omit = ["senor/__main__.py"]
+source = ["vela"]
+omit = ["vela/__main__.py"]
 
 [tool.coverage.report]
 fail_under = 80

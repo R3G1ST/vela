@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Английские переводы строк Senor (источник — русский)."""
+"""Английские переводы строк Vela (источник — русский)."""
 
 EN = {
     " (демо)": " (demo)",
@@ -17,8 +17,8 @@ EN = {
     "Remote Play для PlayStation 5 и PlayStation 4": "Remote Play for PlayStation 5 and PlayStation 4",
     "Remote Play для PlayStation 5 и PlayStation 4. Подключение по локальной сети или через PSN — без проводов и лишних настроек.":
         "Remote Play for PlayStation 5 and PlayStation 4. Connect over your local network or via PSN — no cables, no extra setup.",
-    "Senor 0.1 · прототип продукта": "Senor 0.1 · product prototype",
-    "Senor — Remote Play для PlayStation": "Senor — Remote Play for PlayStation",
+    "Vela 0.1 · прототип продукта": "Vela 0.1 · product prototype",
+    "Vela — Remote Play для PlayStation": "Vela — Remote Play for PlayStation",
     "Vulkan быстрее, OpenGL совместимее": "Vulkan is faster, OpenGL is more compatible",
     "Zero-copy": "Zero-copy",
     "«%1» в сети": "“%1” is online",
@@ -67,7 +67,7 @@ EN = {
         "Add your PlayStation manually or find it on the local network.",
     "Добавьте консоль, чтобы начать": "Add a console to get started",
     "Добавьте токен": "Add a token",
-    "Добро пожаловать в Senor": "Welcome to Senor",
+    "Добро пожаловать в Vela": "Welcome to Vela",
     "Дополнительно": "Advanced",
     "Задержка": "Latency",
     "Закрыть": "Close",

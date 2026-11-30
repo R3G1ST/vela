@@ -3,8 +3,8 @@
 ## Слои
 
 ```
-senor/
-  ui/SenorUI/          QML: тема, компоненты, экраны
+vela/
+  ui/VelaUI/          QML: тема, компоненты, экраны
   backend/             Python: модели, хранение, сервисы
   app.py               сборка QGuiApplication + QQmlApplicationEngine
 tools/shots.py         скриншоты и визуальная регрессия

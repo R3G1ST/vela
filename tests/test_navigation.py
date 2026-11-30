@@ -1,8 +1,8 @@
 from PySide6.QtCore import Q_ARG, QCoreApplication, QMetaObject
 from PySide6.QtGui import QGuiApplication
 
-from senor.app import create_engine
-from senor.backend.app import AppController
+from vela.app import create_engine
+from vela.backend.app import AppController
 
 
 def _focus_class():

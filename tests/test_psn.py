@@ -1,4 +1,4 @@
-from senor.backend.psn import PsnAccount
+from vela.backend.psn import PsnAccount
 
 
 def test_empty_by_default(config_dir):

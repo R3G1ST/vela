@@ -95,7 +95,7 @@ def compare(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Сравнение скриншотов Senor с эталоном")
+    parser = argparse.ArgumentParser(description="Сравнение скриншотов Vela с эталоном")
     parser.add_argument("--baseline", type=Path, default=BASELINE)
     parser.add_argument("--current", type=Path, default=CURRENT)
     parser.add_argument("--threshold", type=float, default=0.5, help="порог в процентах")

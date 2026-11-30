@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TS = ROOT / "senor" / "translations" / "senor_en.ts"
+TS = ROOT / "vela" / "translations" / "vela_en.ts"
 
 PLACEHOLDER = re.compile(r"%\d")
 MAX_RATIO = 1.6

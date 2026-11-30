@@ -2,9 +2,9 @@ from PySide6.QtCore import QEvent
 from PySide6.QtGui import QKeyEvent
 from PySide6.QtCore import QCoreApplication, QMetaObject, Qt
 
-from senor.app import create_engine
-from senor.backend.app import AppController
-from senor.backend.navigation import KeyRouter
+from vela.app import create_engine
+from vela.backend.app import AppController
+from vela.backend.navigation import KeyRouter
 
 
 def test_router_ignores_non_key(config_dir, app):
