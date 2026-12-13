@@ -1,0 +1,8 @@
+{
+  "name": "Vela",
+  "tagline": "Remote Play для PlayStation 5/4 — современный интерфейс для macOS",
+  "description": "Remote Play для PlayStation 5 и 4 на macOS: подключение по PSN, HDR, контроллеры DualSense и DualShock, встроенные логи и русский интерфейс.",
+  "category": "media",
+  "icon": "store/icon.png",
+  "screenshots": ["screenshots/01-home.png", "screenshots/03-stream.png", "screenshots/04-psn.png"]
+}
